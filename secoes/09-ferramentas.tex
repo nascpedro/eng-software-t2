@@ -54,13 +54,13 @@ Qwen 2.5 7B (Alibaba, executado localmente com Ollama)
 
 \subsection{Como as respostas foram geradas}
 
-\paragraph{Personas.} Foram definidas cinco personas, uma para cada opção da Questão~1: médico(a) veterinário(a), funcionário(a) de recepção, gestor(a), profissional de desenvolvimento e tutor(a). Cada uma é um arquivo de texto que descreve a rotina, as preocupações e as limitações da persona e traz regras de interpretação, entre elas: responder em primeira pessoa, poder discordar da pergunta, dizer ``não sei'' quando for o caso, não concordar automaticamente com as premissas do formulário e diferenciar o indispensável do desejável.
+\paragraph{Personas.} Foram definidas cinco personas, uma para cada opção da Questão~1: médico(a) veterinário(a), funcionário(a) de recepção, gestor(a), profissional de desenvolvimento e tutor(a). Cada uma é um texto que descreve a rotina, as preocupações e as limitações da persona e traz regras de interpretação, entre elas: responder em primeira pessoa, poder discordar da pergunta, dizer ``não sei'' quando for o caso, não concordar automaticamente com as premissas do formulário e diferenciar o indispensável do desejável.
 
 \paragraph{Execução.} Cada persona recebeu o questionário completo (as 11 perguntas) em uma única chamada ao modelo e devolveu um JSON com a resposta de cada pergunta. Nas perguntas com alternativas, o modelo devia copiar o texto exato da opção. Foram usadas duas vias de execução:
 
 \begin{itemize}
-  \item \textbf{Script em Python} (\texttt{src/simular\_questionario.py}) para o Gemini e o Ollama, com temperatura~0,9, pausa entre chamadas e limite de tempo por chamada.
-  \item \textbf{Subagentes do Claude Code} para os modelos Claude. Cada subagente leu apenas o arquivo da sua persona e o questionário, sem acesso às demais personas nem às respostas já geradas, e gravou o JSON de saída. Nessa via a temperatura não pôde ser controlada.
+  \item \textbf{Script em Python} para o Gemini e o Ollama, com temperatura~0,9, pausa entre chamadas e limite de tempo por chamada.
+  \item \textbf{Subagentes do Claude Code} para os modelos Claude. Cada subagente recebeu apenas o texto da sua persona e o questionário, sem acesso às demais personas nem às respostas já geradas, e gravou o JSON de saída. Nessa via a temperatura não pôde ser controlada.
 \end{itemize}
 
 Todas as execuções foram feitas em 05/12/2026.
