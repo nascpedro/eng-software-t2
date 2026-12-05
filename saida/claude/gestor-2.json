@@ -1,0 +1,65 @@
+{
+  "respostas": [
+    {
+      "id": "Q1",
+      "resposta": "Administro uma clínica veterinária pequena, cuido de finanças, equipe, atendimento e fornecedores. Não sou veterinário.",
+      "valor": "Gestor(a) da clínica"
+    },
+    {
+      "id": "Q2",
+      "resposta": "Eu não atendo animais, então meu contato com o atendimento é indireto. Acompanho a agenda do dia, se a equipe está dando conta, se os clientes reclamam e quanto entrou no caixa. Hoje tenho que juntar essas informações de lugares diferentes: a planilha de caixa, o caderno ou a agenda da recepção e o que os veterinários me contam. Na prática, para saber como foi a semana eu converso com as pessoas e cruzo tudo na mão.",
+      "valor": null
+    },
+    {
+      "id": "Q3",
+      "resposta": "A principal dificuldade é não ter uma visão única do que acontece. Para saber quantas consultas foram feitas, quantas faltas tivemos e quanto isso rendeu, eu gasto uma tarde cruzando planilhas, e nem sempre os números batem. Também às vezes não fica claro quem é responsável por quê, por exemplo quando um cliente diz que ninguém avisou da vacina. Mas não quero dezenas de indicadores, só os poucos que me ajudem a decidir.",
+      "valor": null
+    },
+    {
+      "id": "Q4",
+      "resposta": "Pelo que vejo, a recepção anota os dados do tutor e do animal numa ficha e numa planilha, e a agenda fica em um caderno e no WhatsApp da clínica. Remarcar e cancelar é feito por mensagem ou telefone, e a recepção ajusta onde lembrar. Os detalhes do dia a dia quem sabe melhor é a recepção, eu só vejo o resultado: horários duplicados de vez em quando e cadastros repetidos do mesmo animal.",
+      "valor": null
+    },
+    {
+      "id": "Q5",
+      "resposta": "Essa parte é mais com os veterinários e não vou opinar sobre o conteúdo clínico, que eu não domino. Do meu lado, preciso saber que a consulta aconteceu, quem atendeu e o que foi cobrado, para conferir com o caixa. E quero que o histórico possa ser encontrado rápido por qualquer pessoa autorizada, para não depender da memória de uma pessoa só. O que exatamente registrar deve ser definido com os veterinários.",
+      "valor": null
+    },
+    {
+      "id": "Q6",
+      "resposta": "Hoje, até onde sei, depende da recepção lembrar ou de alguém olhar a ficha, então algumas doses passam. Para mim isso pesa duas vezes: o animal fica sem proteção e a clínica perde retorno e receita. Um lembrete seria útil se chegasse na hora certa, pelo meio que o tutor já usa, e se a recepção não precisasse digitar nada a mais para ele sair. Também queria saber depois quantos voltaram depois do lembrete, para saber se vale a pena.",
+      "valor": null
+    },
+    {
+      "id": "Q7",
+      "resposta": "Acho que a recepção precisa mexer em cadastro e agenda, e os veterinários no registro das consultas e no histórico. Eu preciso ver os números e o que foi cobrado, sem necessariamente mexer nos prontuários. O que quero restrito é o financeiro, que só eu e talvez uma pessoa de confiança vejam, e a alteração do que já foi registrado numa consulta. Não sei detalhar mais do que isso, e não quero um controle tão pesado que atrapalhe a equipe no meio do atendimento.",
+      "valor": null
+    },
+    {
+      "id": "Q8",
+      "resposta": "O caso mais comum é a recepção marcando horários enquanto o veterinário consulta o histórico do animal que acabou de chegar, ou duas pessoas mexendo na agenda ao mesmo tempo. Hoje o problema é a versão errada: uma planilha aberta no computador de um e outra no de outro, e depois ninguém sabe qual vale. Não sei se acontece muitas vezes por dia numa clínica do nosso tamanho, mas quando acontece gera retrabalho e cliente irritado.",
+      "valor": null
+    },
+    {
+      "id": "Q9",
+      "resposta": "Para a primeira versão, eu priorizaria agenda, cadastro e histórico, que resolvem os problemas do dia a dia, e o controle de vacinas por causa do retorno do cliente. Lembretes automáticos e controle de acesso mais detalhado eu avaliaria depois, com o orçamento que temos. O uso em vários computadores é necessário se a recepção e o consultório precisarem ver a mesma agenda.",
+      "valor": [
+        "Cadastrar e atualizar dados de animais e tutores",
+        "Agendar, remarcar e cancelar consultas",
+        "Consultar o histórico dos animais",
+        "Controlar vacinas aplicadas e próximas doses",
+        "Permitir o uso simultâneo em diferentes computadores da clínica"
+      ]
+    },
+    {
+      "id": "Q10",
+      "resposta": "Eu escolheria a agenda e o cadastro, num lugar só e confiável. É onde mais perdemos tempo e dinheiro hoje: horário duplicado, falta sem aviso, cadastro repetido. Resolvendo isso, ganho também uma base para ver quantos atendimentos fazemos, o que me ajuda a decidir sobre o resto.",
+      "valor": null
+    },
+    {
+      "id": "Q11",
+      "resposta": "Podem ficar para depois os lembretes automáticos, relatórios mais elaborados e qualquer coisa que exija muito treinamento da equipe. Uma regra importante que não apareceu no questionário é a parte financeira: cobrança, caixa e fornecedores, que me preocupam bastante. Não sei se isso deve entrar neste sistema, mas queria que fosse falado antes de fechar o escopo. Também gostaria de ter uma ideia do custo de implantação e de manutenção.",
+      "valor": null
+    }
+  ]
+}

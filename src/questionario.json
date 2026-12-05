@@ -1,0 +1,76 @@
+[
+  {
+    "id": "Q1",
+    "texto": "Qual é a sua relação com clínicas veterinárias?",
+    "tipo": "escolha_unica",
+    "opcoes": [
+      "Médico(a) veterinário(a)",
+      "Funcionário(a) da clínica (recepção, assistência ou administrativo)",
+      "Gestor(a) da clínica",
+      "Profissional de desenvolvimento ou suporte",
+      "Tutor(a) de animal ou cliente da clínica"
+    ]
+  },
+  {
+    "id": "Q2",
+    "texto": "Como funciona hoje a parte do atendimento com que você tem contato?",
+    "tipo": "aberta"
+  },
+  {
+    "id": "Q3",
+    "texto": "Qual é a principal dificuldade que você encontra nessa rotina?",
+    "tipo": "aberta"
+  },
+  {
+    "id": "Q4",
+    "texto": "Como são feitos hoje o cadastro de animais e tutores e a marcação, remarcação ou cancelamento de consultas?",
+    "tipo": "aberta"
+  },
+  {
+    "id": "Q5",
+    "texto": "Durante uma consulta, o que precisa ser registrado e o que precisa ser encontrado no histórico do animal?",
+    "tipo": "aberta"
+  },
+  {
+    "id": "Q6",
+    "texto": "Como vocês acompanham as próximas doses de vacina? O que tornaria um lembrete útil para o tutor?",
+    "tipo": "aberta"
+  },
+  {
+    "id": "Q7",
+    "texto": "Que informações cada função da clínica precisa consultar ou alterar? Quais acessos deveriam ser restritos?",
+    "tipo": "aberta"
+  },
+  {
+    "id": "Q8",
+    "texto": "Em que situações várias pessoas precisam usar os mesmos registros ao mesmo tempo, e que problemas aparecem nessas situações?",
+    "tipo": "aberta"
+  },
+  {
+    "id": "Q9",
+    "texto": "Quais entregas seriam mais úteis para você na primeira versão do sistema?",
+    "tipo": "multipla_escolha",
+    "opcoes": [
+      "Cadastrar e atualizar dados de animais e tutores",
+      "Agendar, remarcar e cancelar consultas",
+      "Registrar informações das consultas",
+      "Consultar o histórico dos animais",
+      "Controlar vacinas aplicadas e próximas doses",
+      "Enviar lembretes de vacinação aos tutores",
+      "Controlar o acesso às informações de acordo com a função",
+      "Permitir o uso simultâneo em diferentes computadores da clínica",
+      "Nenhuma destas",
+      "Outro"
+    ]
+  },
+  {
+    "id": "Q10",
+    "texto": "Se apenas uma necessidade pudesse ser atendida primeiro, qual você escolheria e por quê?",
+    "tipo": "aberta"
+  },
+  {
+    "id": "Q11",
+    "texto": "O que poderia ficar para uma versão futura? Há alguma necessidade ou regra importante que ficou de fora?",
+    "tipo": "aberta"
+  }
+]
