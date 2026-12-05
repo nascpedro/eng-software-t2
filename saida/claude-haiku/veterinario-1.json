@@ -1,0 +1,64 @@
+{
+  "respostas": [
+    {
+      "id": "Q1",
+      "resposta": "Sou médica veterinária e atendo cães e gatos em uma clínica de pequeno porte, então vejo o sistema pelo lado do atendimento.",
+      "valor": "Médico(a) veterinário(a)"
+    },
+    {
+      "id": "Q2",
+      "resposta": "Atendo consultas e retornos ao longo do dia. Hoje o histórico fica espalhado: parte está nas anotações da consulta, parte em mensagens de WhatsApp com os tutores e parte com a recepção, que marca os horários e tem os contatos. Quando o animal volta, nem sempre encontro rapidamente o que foi feito na consulta anterior, o que foi indicado e o que o tutor relatou depois.",
+      "valor": null
+    },
+    {
+      "id": "Q3",
+      "resposta": "A maior dificuldade é a dispersão e a repetição. A mesma informação, como queixa, peso e o que foi feito, precisa ser anotada em mais de um lugar, e preencher formulários me tira da consulta. Quando algo importante está numa mensagem antiga ou no papel, perco tempo procurando ou dependo de alguém lembrar.",
+      "valor": null
+    },
+    {
+      "id": "Q4",
+      "resposta": "No dia a dia quem faz isso é a recepção, por telefone, WhatsApp e presencialmente, então não sei detalhar as etapas nem os campos que eles preenchem. Para mim o que importa é que o cadastro esteja completo e que eu consiga ver o histórico do animal sem precisar pedir a eles.",
+      "valor": null
+    },
+    {
+      "id": "Q5",
+      "resposta": "Na consulta preciso registrar a queixa do tutor, o exame clínico, a hipótese ou diagnóstico, os procedimentos feitos, os medicamentos administrados, as orientações dadas e o retorno combinado. No histórico preciso encontrar rapidamente as consultas anteriores, as vacinas aplicadas, as observações já registradas e os exames anteriores. Por exemplo, ao receber um retorno, quero abrir o último atendimento e ver numa tela só o que foi feito e o que ficou pendente.",
+      "valor": null
+    },
+    {
+      "id": "Q6",
+      "resposta": "Hoje o controle é bastante manual: a data da próxima dose fica anotada na ficha, e a recepção liga ou manda mensagem quando lembra. Às vezes o tutor esquece ou a mensagem se perde. Um lembrete seria útil se dissesse o nome do animal, o nome da vacina e a data prevista, pedisse confirmação e não fosse excessivo. Não sei definir os intervalos das doses; isso depende do protocolo da clínica, não do sistema.",
+      "valor": null
+    },
+    {
+      "id": "Q7",
+      "resposta": "A equipe clínica precisa ver e alterar o histórico completo, mas quem altera uma consulta deveria ser apenas o veterinário responsável por ela. A recepção precisa da agenda e dos dados de contato, não do conteúdo de exames e diagnósticos. Sobre a gestão, não sei quais informações o gestor precisa, pois não acompanho essa parte, então isso precisa ser confirmado com ele. Acho importante que o conteúdo clínico fique visível apenas para quem atende.",
+      "valor": null
+    },
+    {
+      "id": "Q8",
+      "resposta": "Acontece quando a recepção está remarcando ou atualizando o cadastro enquanto eu consulto o mesmo animal, ou quando dois profissionais registram a mesma consulta. O problema é ver informação desatualizada na tela, sobrescrever o que o outro escreveu e ter que perguntar a alguém quem já alterou. Em horários de pico isso aumenta a espera do tutor.",
+      "valor": null
+    },
+    {
+      "id": "Q9",
+      "resposta": "Escolhi as opções que resolvem a continuidade do atendimento e a dispersão de informações. Não marquei agendamento nem cadastro porque não são o que eu uso diretamente. Não marquei o envio de lembretes porque, antes disso, prefiro ter um controle confiável das vacinas dentro da clínica.",
+      "valor": [
+        "Registrar informações das consultas",
+        "Consultar o histórico dos animais",
+        "Controlar vacinas aplicadas e próximas doses",
+        "Permitir o uso simultâneo em diferentes computadores da clínica"
+      ]
+    },
+    {
+      "id": "Q10",
+      "resposta": "Eu escolheria consultar o histórico do animal de forma organizada, porque é a base da continuidade do atendimento. Se eu conseguir abrir a consulta anterior, as vacinas e as observações em poucos segundos, deixo de depender de anotações espalhadas e de lembrar de cabeça. Isso também reduz o tempo que preciso gastar preenchendo informações durante a consulta.",
+      "valor": null
+    },
+    {
+      "id": "Q11",
+      "resposta": "Poderia ficar para depois o envio automático de lembretes aos tutores, já que a recepção consegue fazer isso manualmente no começo. Controle de acesso muito detalhado também pode esperar, desde que a primeira versão não deixe o conteúdo clínico visível para quem não atende. Uma regra que não pode ficar de fora: campos obrigatórios sem relação com o atendimento não devem impedir o salvamento de uma consulta. Não sei quais exigências legais ou de registro se aplicam; isso depende do responsável técnico e do gestor.",
+      "valor": null
+    }
+  ]
+}

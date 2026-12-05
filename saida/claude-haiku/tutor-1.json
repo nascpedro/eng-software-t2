@@ -1,0 +1,63 @@
+{
+  "respostas": [
+    {
+      "id": "Q1",
+      "resposta": "Sou tutora de uma cadela adulta e uso a clínica para consultas periódicas e atendimentos ocasionais, sempre tentando encaixar isso no meu horário comercial.",
+      "valor": "Tutor(a) de animal ou cliente da clínica"
+    },
+    {
+      "id": "Q2",
+      "resposta": "Hoje o contato é quase todo por telefone ou mensagem para a recepção: eu peço um horário, a pessoa confere a agenda e me confirma. Quando há algum atendimento de urgência, eu ligo e explico o que está acontecendo, e eles me orientam se devo levar a cadela naquele momento. Não tenho nenhum aplicativo da clínica e não pretendo instalar um.",
+      "valor": null
+    },
+    {
+      "id": "Q3",
+      "resposta": "O maior problema é não ter clareza sobre o que já foi feito e sobre se o agendamento realmente ficou confirmado. Já aconteceu de eu achar que estava marcado e depois descobrir que não estava, e para conferir preciso ligar durante o expediente, quando estou no trabalho e não consigo atender a ligação com calma.",
+      "valor": null
+    },
+    {
+      "id": "Q4",
+      "resposta": "O cadastro da cadela e o meu foram feitos presencialmente, na primeira visita, e depois só confirmei dados quando a recepção pediu. Marcar, remarcar e cancelar eu faço por telefone ou mensagem; não lembro de ter recebido um comprovante ou uma confirmação escrita, então muitas vezes fico na dúvida. Um exemplo: remarquei uma consulta e não sabia se a mudança tinha sido registrada até chegar no dia.",
+      "valor": null
+    },
+    {
+      "id": "Q5",
+      "resposta": "Do meu lado, o que me importa é que fique claro o que foi feito na consulta, quais orientações foram dadas, se foi receitado algo e qual é a data de retorno ou da próxima visita. Quando preciso do histórico, não consigo consultar sozinha e tenho que pedir à recepção, o que atrasa. Não sei exatamente o que o veterinário precisa registrar tecnicamente, então essa parte fica com a clínica.",
+      "valor": null
+    },
+    {
+      "id": "Q6",
+      "resposta": "Não sei como a clínica controla as doses hoje; eu acompanho pela carteirinha e pela lembrança das datas. Um lembrete seria útil se chegasse uma única mensagem, alguns dias antes da data, dizendo qual vacina está prevista e como remarcar ou confirmar. Se eu receber várias mensagens ou lembretes repetidos, deixo de prestar atenção e acabo desligando.",
+      "valor": null
+    },
+    {
+      "id": "Q7",
+      "resposta": "Não sei dizer quais informações cada função precisa, porque não conheço o funcionamento interno da clínica. Como tutora, o que espero é que meus dados de contato e o histórico da minha cadela não fiquem expostos para qualquer pessoa, mas quais acessos devem ser restritos e para quem é uma decisão que não me cabe.",
+      "valor": null
+    },
+    {
+      "id": "Q8",
+      "resposta": "Pelo que percebo como cliente, o problema aparece quando duas pessoas da recepção tentam marcar ou remarcar o mesmo horário, ou quando um atendimento não aparece para quem está ao telefone comigo. Nesses casos eu recebo informações diferentes ou ouço que o horário ainda está sendo verificado. Não sei se isso acontece por falta de sincronização, então não posso afirmar a causa.",
+      "valor": null
+    },
+    {
+      "id": "Q9",
+      "resposta": "Escolheria as três opções que resolvem a minha principal dificuldade: poder marcar, remarcar e cancelar sem depender de ligação, consultar o histórico da minha cadela sem precisar pedir à recepção e receber um lembrete de vacinação curto e direto. As outras opções ou não me afetam como tutora ou são decisões internas da clínica, então não as marquei.",
+      "valor": [
+        "Agendar, remarcar e cancelar consultas",
+        "Consultar o histórico dos animais",
+        "Enviar lembretes de vacinação aos tutores"
+      ]
+    },
+    {
+      "id": "Q10",
+      "resposta": "Escolheria a confirmação clara do agendamento, porque é o que mais me causa preocupação e transtorno. Se eu puder ver que a consulta está marcada, com dia, horário e situação confirmada, já resolve boa parte da minha ansiedade, mesmo que o resto do sistema ainda não esteja pronto. Por exemplo, uma mensagem curta dizendo 'consulta confirmada para quinta, 10h' já me tranquilizaria.",
+      "valor": null
+    },
+    {
+      "id": "Q11",
+      "resposta": "Os lembretes automáticos de vacina podem ficar para depois, desde que o básico de agendamento funcione antes. Não sei se a clínica precisa de controles de acesso mais complexos ou de uso simultâneo nos computadores; isso não me afeta diretamente e não consigo avaliar. Uma regra que, para mim, é importante e que pode ter ficado de fora é que eu não seja obrigada a instalar aplicativo nem criar conta para usar serviços que uso poucas vezes.",
+      "valor": null
+    }
+  ]
+}

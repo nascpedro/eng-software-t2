@@ -1,0 +1,65 @@
+{
+  "respostas": [
+    {
+      "id": "Q1",
+      "resposta": "Sou desenvolvedor e vou participar da análise e da implementação do sistema. Tenho experiência com sistemas de gestão, mas não conheço por dentro a rotina de uma clínica veterinária.",
+      "valor": "Profissional de desenvolvimento ou suporte"
+    },
+    {
+      "id": "Q2",
+      "resposta": "Não atendo animais nem tutores. Meu contato com o atendimento é indireto: converso com a equipe e com a gestão para entender o fluxo, e depois vou dar suporte quando o sistema estiver em uso. Por enquanto o que sei vem de conversas iniciais, então trato quase tudo como hipótese até alguém da clínica confirmar. Por exemplo, ainda não sei se quem abre a ficha do animal é a recepção ou o veterinário.",
+      "valor": null
+    },
+    {
+      "id": "Q3",
+      "resposta": "A principal dificuldade é chegar a regras de negócio claras e verificáveis. As pessoas descrevem o caso comum, mas as exceções aparecem depois: um animal que troca de tutor, uma consulta remarcada três vezes, uma vacina aplicada fora da clínica. Se essas regras não forem definidas antes, acabo decidindo sozinho na hora de programar, o que gera retrabalho e discussão sobre se o sistema \"faz o que foi pedido\".",
+      "valor": null
+    },
+    {
+      "id": "Q4",
+      "resposta": "Não sei como é feito hoje, e essa é justamente uma das primeiras coisas que preciso observar, de preferência acompanhando a recepção por um dia. Preciso esclarecer com a clínica pontos como: um animal pode ter mais de um tutor, o que identifica um tutor sem duplicar cadastro, se cancelamento precisa de motivo e se existe limite de antecedência para remarcar. Do meu lado, a preocupação é não perder o histórico: cancelar ou remarcar não deveria apagar o registro original.",
+      "valor": null
+    },
+    {
+      "id": "Q5",
+      "resposta": "O conteúdo clínico em si quem define são os veterinários; não tenho como dizer quais campos são necessários. O que me preocupa é como esse registro se comporta: se pode ser alterado depois de fechado, se precisa guardar quem escreveu e quando, e se uma correção deve substituir ou complementar o que já existe. Também preciso saber o que o veterinário procura primeiro ao abrir o histórico, por exemplo alergias ou a última consulta, para definir o que aparece logo de início.",
+      "valor": null
+    },
+    {
+      "id": "Q6",
+      "resposta": "Não sei como a clínica acompanha isso hoje. Para o sistema calcular a próxima dose, alguém da área clínica teria que definir a regra para cada vacina, ou dizer se o veterinário informa a data manualmente, e isso não é uma decisão minha. Sobre o lembrete, precisaria saber por qual canal os tutores realmente respondem e se eles autorizam esse contato; enviar mensagem depende de um serviço externo, que tem custo e pode falhar, então seria preciso saber o que fazer quando o envio não chega.",
+      "valor": null
+    },
+    {
+      "id": "Q7",
+      "resposta": "Isso depende da gestão definir; consigo implementar, mas não decidir quem vê o quê. Minha hipótese é que a recepção precisa de cadastro e agenda, os veterinários do registro clínico e a gestão de uma visão geral, mas preciso confirmar se a recepção pode ler o prontuário e quem pode corrigir um registro clínico já fechado. Também acho importante registrar quem alterou cada informação, para conseguir investigar um erro depois.",
+      "valor": null
+    },
+    {
+      "id": "Q8",
+      "resposta": "Imagino situações como a recepção atualizando o telefone do tutor enquanto o veterinário escreve na ficha do mesmo animal, ou duas pessoas marcando o mesmo horário na agenda. O risco é uma alteração sobrescrever a outra sem ninguém perceber, ou um horário ficar com dois agendamentos. Ainda não sei com que frequência isso acontece nem quantos computadores a clínica usa ao mesmo tempo, e essa informação muda bastante o esforço de implementação.",
+      "valor": null
+    },
+    {
+      "id": "Q9",
+      "resposta": "Escolhi o que forma a base sobre a qual o resto depende e que dá para testar com a equipe numa primeira entrega. Vacinas e lembretes são importantes, mas dependem de regras clínicas e de um serviço externo que ainda não foram definidos.",
+      "valor": [
+        "Cadastrar e atualizar dados de animais e tutores",
+        "Agendar, remarcar e cancelar consultas",
+        "Registrar informações das consultas",
+        "Consultar o histórico dos animais",
+        "Controlar o acesso às informações de acordo com a função"
+      ]
+    },
+    {
+      "id": "Q10",
+      "resposta": "Escolheria o cadastro de animais e tutores, porque agenda, consultas, histórico e vacinas dependem dele. Se o cadastro nascer com duplicidades ou regras erradas, como um animal ligado ao tutor errado, todo o resto herda o problema e corrigir depois sai bem mais caro. Mesmo assim, a ordem final deveria ser validada com a gestão, porque pode haver uma dor mais urgente na clínica que eu não conheço.",
+      "valor": null
+    },
+    {
+      "id": "Q11",
+      "resposta": "O envio automático de lembretes poderia ficar para depois, desde que o controle das próximas doses já seja pensado na primeira versão para não precisar refazer. Sinto falta de perguntas sobre cópia de segurança e o que acontece se o sistema ficar fora do ar no meio do atendimento, e sobre como trazer os dados que a clínica já tem hoje. Também não apareceu quem vai validar cada entrega, e sem isso fica difícil dizer se o sistema atende ao que foi pedido.",
+      "valor": null
+    }
+  ]
+}

@@ -7,18 +7,30 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 perguntas = json.loads((RAIZ / "src/questionario.json").read_text(encoding="utf-8"))
 info = {p["id"]: p for p in perguntas}
 Q1_ESPERADA = {"veterinario": 0, "funcionario": 1, "gestor": 2, "dev": 3, "tutor": 4}
-PROVEDOR, MODELO = "claude-subagente", "claude-sonnet (subagente Claude Code)"
+# pasta em saida/  ->  (provedor no ID, descrição do modelo)
+FONTES = {
+    "claude": ("claude-subagente", "claude-sonnet (subagente Claude Code)"),
+    "claude-haiku": ("claude-haiku", "claude-haiku (subagente Claude Code)"),
+    "claude-opus": ("claude-opus", "claude-opus (subagente Claude Code)"),
+}
 saida = RAIZ / "saida"
 csv_p, jsonl_p = saida / "respostas.csv", saida / "respostas_brutas.jsonl"
 novo = not csv_p.exists()
 problemas = []
+ja = set()
+if jsonl_p.exists():
+    ja = {json.loads(l)["id"] for l in jsonl_p.read_text(encoding="utf-8").splitlines() if l.strip()}
 with open(csv_p, "a", encoding="utf-8", newline="") as cf, open(jsonl_p, "a", encoding="utf-8") as jf:
     w = csv.writer(cf)
     if novo:
         w.writerow(["id_resposta","fonte","modelo","persona","rodada","data_utc","pergunta_id","pergunta","resposta","valor"])
-    for f in sorted((saida / "claude").glob("*.json")):
+    arquivos = [(d, f) for d in FONTES for f in sorted((saida / d).glob("*.json"))]
+    for d, f in arquivos:
+        PROVEDOR, MODELO = FONTES[d]
         persona, rodada = f.stem.rsplit("-", 1)
         rid = f"SIM-{PROVEDOR}-{persona}-{rodada}"
+        if rid in ja:
+            continue
         dados = json.loads(f.read_text(encoding="utf-8"))
         ids = [r["id"] for r in dados["respostas"]]
         if ids != [p["id"] for p in perguntas]:

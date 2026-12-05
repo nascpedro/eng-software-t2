@@ -1,0 +1,64 @@
+{
+  "respostas": [
+    {
+      "id": "Q1",
+      "resposta": "Trabalho na recepção da clínica há cerca de três anos, atendendo tutores presencialmente e por telefone, então minha visão é a de quem organiza agendamentos e cadastros no dia a dia.",
+      "valor": "Funcionário(a) da clínica (recepção, assistência ou administrativo)"
+    },
+    {
+      "id": "Q2",
+      "resposta": "Os tutores chegam sem aviso ou ligam ao mesmo tempo em que a equipe me pede coisas, como confirmar um horário ou localizar um cadastro. Eu confiro se o tutor e o animal já estão cadastrados, vejo a agenda do veterinário, marco ou remarco o horário e, quando há cobrança, encaminho o caso para o setor responsável. Muitas vezes preciso anotar algo em papel ou em outra planilha para não perder a informação, e depois passar para o sistema.",
+      "valor": null
+    },
+    {
+      "id": "Q3",
+      "resposta": "A maior dificuldade é a falta de tempo: enquanto atendo uma pessoa chegam mensagens e pedidos internos, e eu perco o fio do atendimento. Também é difícil encontrar rapidamente o que está pendente, como um retorno não marcado ou um pagamento em aberto, o que gera retrabalho e faz o tutor esperar mais.",
+      "valor": null
+    },
+    {
+      "id": "Q4",
+      "resposta": "Hoje o cadastro é feito quando o tutor chega ou liga, e costumo descobrir duplicidades ou dados incompletos (telefone errado, nome do animal sem espécie, por exemplo) só na hora de marcar. A marcação depende da agenda do veterinário, que nem sempre está atualizada, então às vezes dois tutores acabam com o mesmo horário. Remarcações e cancelamentos chegam por telefone e nem sempre são anotados no mesmo lugar, o que gera conflitos.",
+      "valor": null
+    },
+    {
+      "id": "Q5",
+      "resposta": "Não registro nem defino as informações clínicas de uma consulta, isso é responsabilidade da equipe veterinária, então não sei detalhar o que precisa ser registrado do ponto de vista médico. Da minha parte, preciso que a consulta deixe claro quem compareceu, o pagamento, a data de retorno e se o tutor foi orientado sobre algo que envolva a recepção, e que eu consiga achar rapidamente a última visita do animal quando o tutor ligar.",
+      "valor": null
+    },
+    {
+      "id": "Q6",
+      "resposta": "Hoje o acompanhamento das próximas doses depende muito de a equipe lembrar e de eu ligar para o tutor, o que toma tempo nos horários de pico. Um lembrete seria útil se chegasse automaticamente ao tutor com o nome do animal, a data prevista e o telefone da clínica para confirmar, sem que eu precise ligar um a um. Não sei definir quais vacinas e intervalos devem ser usados: isso é decisão do veterinário.",
+      "valor": null
+    },
+    {
+      "id": "Q7",
+      "resposta": "A recepção precisa consultar a agenda, os dados cadastrais de tutores e animais e as pendências financeiras para atender e cobrar. Acho que a alteração de informações clínicas deveria ficar restrita aos veterinários, e o acesso a dados de cobrança deveria ser definido pela gestão, pois não me cabe decidir essa política. Para a recepção, o mais importante é conseguir editar o cadastro e a agenda, e não ter que pedir permissão para isso a cada vez.",
+      "valor": null
+    },
+    {
+      "id": "Q8",
+      "resposta": "Acontece com frequência quando estou no telefone e outra pessoa da equipe marca o mesmo horário ou atualiza o mesmo cadastro pelo computador ao lado. Os problemas são agendamentos conflitantes, tutor recebendo horário diferente de cada funcionário e dados sobrescritos ou cadastros duplicados, que depois exigem tempo para corrigir.",
+      "valor": null
+    },
+    {
+      "id": "Q9",
+      "resposta": "Escolhi as opções que eliminam os problemas que mais se repetem no meu dia: cadastro com dados confiáveis, agenda sem conflito e histórico fácil de consultar. Deixei de fora as vacinas e os lembretes porque, sem a definição do veterinário, não consigo avaliar se ajudariam nesta primeira versão.",
+      "valor": [
+        "Cadastrar e atualizar dados de animais e tutores",
+        "Agendar, remarcar e cancelar consultas",
+        "Consultar o histórico dos animais",
+        "Permitir o uso simultâneo em diferentes computadores da clínica"
+      ]
+    },
+    {
+      "id": "Q10",
+      "resposta": "Escolheria a agenda compartilhada e atualizada em tempo real, porque é ela que gera a maior parte do retrabalho e das reclamações: se eu marco um horário que outro colega já deu, tenho que desfazer tudo e explicar ao tutor. Com a agenda confiável, os demais problemas diminuem naturalmente.",
+      "valor": null
+    },
+    {
+      "id": "Q11",
+      "resposta": "Eu deixaria para depois os relatórios gerenciais, os lembretes automáticos de vacina e qualquer ajuste sofisticado de cobrança, pois não são o que mais me atrapalha no dia a dia. Não sei dizer quais regras clínicas ou de acesso são obrigatórias, isso precisa ser confirmado pelo veterinário responsável e pela gestão. Uma regra que não pode ficar de fora é a de não permitir que dois agendamentos ocupem o mesmo horário.",
+      "valor": null
+    }
+  ]
+}
