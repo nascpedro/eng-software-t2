@@ -2,6 +2,104 @@
 
 \instrucao{Liste cada ferramenta e justifique em qual parte da atividade foi usada e para quê. Se nenhuma foi usada, declare isso.}
 
+\subsection{Contexto: por que respostas simuladas por LLMs}
+
+O questionário \textit{Pesquisa sobre a rotina de clínicas veterinárias} (Seção~4) foi elaborado no Google Forms e enviado a um grupo de WhatsApp de médicos veterinários. Até o fechamento do prazo de entrega, \textbf{nenhuma resposta foi recebida}, e não havia tempo hábil para uma nova coleta com pessoas reais. \preencher{anexar print do envio no WhatsApp como evidência}
+
+Para não deixar a etapa de elicitação sem dados, o grupo decidiu usar modelos de linguagem (LLMs) para \textbf{simular} respostas ao mesmo questionário, a partir de personas. Essa decisão tem três consequências que valem para todo o relatório:
+
 \begin{itemize}
-  \item \preencher{Ferramenta -- uso e justificativa}
+  \item As respostas obtidas dessa forma são sempre identificadas como \textbf{simuladas} (identificadores iniciados em \texttt{SIM-}) e \textbf{nunca} são apresentadas como respostas de stakeholders reais.
+  \item Elas não substituem a elicitação com pessoas; funcionam como técnica complementar, ao lado da análise documental de sistemas existentes.
+  \item Requisitos que tenham origem apenas em respostas simuladas recebem estabilidade ``sujeito a mudanças'' e devem ser validados com o Grupo~5, avaliador do trabalho.
 \end{itemize}
+
+\subsection{Ferramentas utilizadas}
+
+\begin{longtable}{L{3.6cm} L{4.6cm} L{4.4cm}}
+\caption{Ferramentas de IA utilizadas na simulação das respostas}\label{tab:ferramentas-ia}\\
+\toprule
+\textbf{Ferramenta / modelo} & \textbf{Uso} & \textbf{Justificativa} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ferramenta / modelo} & \textbf{Uso} & \textbf{Justificativa} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+Claude Code (assistente de programação da Anthropic, modelo Claude Sonnet 5.5)
+& Ajustes no script de simulação, criação do conversor de resultados e dos scripts de validação, execução dos subagentes e conferência da estrutura dos dados.
+& Automatizar a coleta e padronizar o formato dos dados em prazo curto. \\
+\midrule
+Claude Sonnet, Haiku e Opus (executados como subagentes do Claude Code)
+& Responder o questionário no papel de cada persona.
+& Obter respostas sem depender de chaves de API ou contas externas, com modelos de portes diferentes. \\
+\midrule
+Gemini 3.5 Flash (Google, via API do Google AI Studio)
+& Responder o questionário no papel de cada persona.
+& Incluir um modelo de outro fornecedor, reduzindo a dependência de uma única família de modelos. \\
+\midrule
+Qwen 2.5 7B (Alibaba, executado localmente com Ollama)
+& Responder o questionário no papel de cada persona.
+& Incluir um modelo aberto de pequeno porte, executado no computador do próprio aluno, sem envio de dados a terceiros. \\
+\end{longtable}
+
+\preencher{Se outras ferramentas de IA ou de apoio foram usadas em outras etapas (redação, diagramas, protótipo, slides), listá-las aqui com o mesmo formato.}
+
+\subsection{Como as respostas foram geradas}
+
+\paragraph{Personas.} Foram definidas cinco personas, uma para cada opção da Questão~1: médica veterinária, funcionário(a) de recepção, gestor(a), profissional de desenvolvimento e tutor(a). Cada uma é um arquivo de texto (diretório \texttt{personas/}) que descreve a rotina, as preocupações e as limitações da persona e traz regras de interpretação, entre elas: responder em primeira pessoa, poder discordar da pergunta, dizer ``não sei'' quando for o caso, não concordar automaticamente com as premissas do formulário e diferenciar o indispensável do desejável. \preencher{informar quem escreveu as personas e se houve apoio de IA na redação}
+
+\paragraph{Execução.} Cada persona recebeu o questionário completo (as 11 perguntas) em uma única chamada ao modelo e devolveu um JSON com a resposta de cada pergunta. Nas perguntas com alternativas, o modelo devia copiar o texto exato da opção. Foram usadas duas vias de execução:
+
+\begin{itemize}
+  \item \textbf{Script em Python} (\texttt{src/simular\_questionario.py}) para o Gemini e o Ollama, com temperatura~0,9, pausa entre chamadas e limite de tempo por chamada.
+  \item \textbf{Subagentes do Claude Code} para os modelos Claude. Cada subagente leu apenas o arquivo da sua persona e o questionário, sem acesso às demais personas nem às respostas já geradas, e gravou o JSON de saída. Nessa via a temperatura não pôde ser controlada.
+\end{itemize}
+
+Todas as execuções foram feitas em 05/12/2026.
+
+\begin{table}[h]
+\centering
+\caption{Execuções realizadas (cada execução = uma persona respondendo o questionário completo)}\label{tab:execucoes}
+\begin{tabular}{L{5.2cm} C{2.4cm} C{2.0cm} C{2.0cm}}
+\toprule
+\textbf{Modelo} & \textbf{Execuções} & \textbf{Válidas} & \textbf{Inválidas} \\
+\midrule
+Claude Sonnet (subagente) & 10 & 10 & 0 \\
+Claude Haiku (subagente)  & 5  & 5  & 0 \\
+Claude Opus (subagente)   & 5  & 5  & 0 \\
+Gemini 3.5 Flash          & 10 & 10 & 0 \\
+Qwen 2.5 7B (Ollama)      & 10 & 5  & 5 \\
+\midrule
+\textbf{Total}            & \textbf{40} & \textbf{35} & \textbf{5} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Tratamento dos dados.} Os registros brutos, exatamente como devolvidos pelos modelos, estão em \texttt{saida/respostas\_brutas.jsonl}; a versão tabular está em \texttt{saida/respostas.csv}. No CSV foram feitas apenas correções de formato, todas registradas aqui:
+
+\begin{itemize}
+  \item Em 7 das 10 execuções do Qwen 2.5 7B, os identificadores das perguntas vieram como \texttt{1}, \texttt{2}, \ldots{} em vez de \texttt{Q1}, \texttt{Q2}, \ldots{}; foram normalizados (77 linhas).
+  \item Em algumas execuções do mesmo modelo, o texto de perguntas abertas veio no campo \texttt{valor} e a lista de opções da Questão~9 veio no campo \texttt{resposta}; os campos foram trocados de volta (11 linhas). O conteúdo das respostas não foi alterado.
+  \item Cinco execuções do Qwen 2.5 7B foram marcadas como \textbf{inválidas} (coluna \texttt{valida}) por terem a Questão~9 sem nenhuma opção ou três ou mais respostas abertas vazias ou muito curtas. Elas \textbf{não foram apagadas} e ficam fora das contagens e da análise.
+\end{itemize}
+
+\paragraph{Verificações feitas.} Conferiu-se, por script, que todas as execuções têm as 11 perguntas, que as opções marcadas nas Questões~1 e~9 existem no questionário e que a Questão~1 corresponde à persona de cada execução. \preencher{informar se e como o grupo leu e revisou manualmente as respostas abertas}
+
+\subsection{Limitações}
+
+\begin{itemize}
+  \item \textbf{Não são dados de pessoas reais.} As respostas refletem o que os modelos consideram plausível para cada persona, e não a experiência de profissionais e tutores.
+  \item \textbf{Circularidade.} As dores e preocupações de cada persona foram descritas no próprio texto da persona (por exemplo, a informação dispersa entre anotações e mensagens para a veterinária). Os modelos tendem a devolver esses temas com outras palavras, de modo que a concordância entre eles \textbf{não} confirma a necessidade.
+  \item \textbf{Pouca diversidade.} Há uma persona por papel e três famílias de modelos, sendo que três dos cinco modelos são da mesma família (Claude). Modelos treinados com dados parecidos tendem a concordar entre si.
+  \item \textbf{Alucinação e deriva de persona.} Os modelos podem inventar detalhes cotidianos (permitidos pelas regras das personas, mas fictícios) e, nos modelos menores, sair do papel; por exemplo, uma persona de tutor que escolheu como prioridade o controle de acesso por função, o que destoa do perfil.
+  \item \textbf{Contagens não são estatística.} Com uma persona por papel, as contagens da Questão~9 servem para apoiar a priorização e identificar divergências entre papéis, e não para estimar frequências.
+  \item \textbf{Reprodutibilidade parcial.} A temperatura dos modelos Claude executados como subagentes não foi controlada, e os modelos de API mudam com o tempo.
+\end{itemize}
+
+\subsection{Responsabilidade sobre o conteúdo}
+
+As ferramentas de IA foram usadas para gerar as respostas simuladas e automatizar o tratamento dos dados. A decisão de usar simulação, a definição das personas, a escolha de como tratar as respostas inválidas e todas as conclusões e requisitos derivados desses dados são de responsabilidade do grupo. \preencher{ajustar conforme o uso real}
