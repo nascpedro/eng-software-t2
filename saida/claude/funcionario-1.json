@@ -1,0 +1,63 @@
+{
+  "respostas": [
+    {
+      "id": "Q1",
+      "resposta": "Trabalho há três anos na recepção da clínica, atendendo clientes no balcão e por telefone.",
+      "valor": "Funcionário(a) da clínica (recepção, assistência ou administrativo)"
+    },
+    {
+      "id": "Q2",
+      "resposta": "Eu recebo o tutor na porta ou atendo o telefone, confiro o cadastro, marco ou remarco consulta, aviso a equipe quando o paciente chegou e ajudo na cobrança no fim. Tudo isso com interrupção: estou com um cliente no balcão e o telefone toca, ou a veterinária pede alguma coisa pelo WhatsApp da clínica. No fim do dia ainda tenho que lembrar o que ficou pendente.",
+      "valor": null
+    },
+    {
+      "id": "Q3",
+      "resposta": "O que mais me atrapalha é a desorganização das informações e a falta de tempo para achar o que está pendente. Já aconteceu de eu marcar um horário e descobrir depois que outra colega tinha marcado outro bicho no mesmo horário, e de o cliente ouvir uma orientação de mim e outra diferente de outra pessoa. Aí vira retrabalho e o cliente fica irritado.",
+      "valor": null
+    },
+    {
+      "id": "Q4",
+      "resposta": "Hoje o cadastro é feito na hora, perguntando nome do tutor, telefone e dados do animal, e às vezes fica faltando algo, como telefone ou endereço, que só percebo depois. A agenda é onde a gente marca, remarca e cancela, e quando o cliente liga para mudar o horário eu preciso olhar a disponibilidade enquanto converso. O problema é horário duplicado e cancelamento que não chega a todo mundo. Não sei detalhar bem como o histórico clínico é guardado, isso é mais com a equipe veterinária.",
+      "valor": null
+    },
+    {
+      "id": "Q5",
+      "resposta": "Isso é da parte clínica e eu não participo do registro da consulta, então não sei dizer o que o veterinário precisa anotar ou buscar. Do meu lado, só preciso saber se o animal já foi atendido, quais procedimentos foram feitos para cobrar, e se tem retorno para marcar.",
+      "valor": null
+    },
+    {
+      "id": "Q6",
+      "resposta": "Quando o tutor pergunta, eu tento ver quando foi a última vacina, mas nem sempre é fácil achar. Não tenho certeza de como a equipe clínica controla as próximas doses. Para o tutor, acho que o lembrete seria útil se tivesse o nome do animal e a data, e se fosse fácil de responder para já marcar o horário. Não gostaria que isso virasse mais uma tarefa manual para mim no balcão.",
+      "valor": null
+    },
+    {
+      "id": "Q7",
+      "resposta": "Na recepção eu preciso ver e mexer em cadastro, agenda e valores cobrados. Acho que não deveria alterar anotações clínicas, que são dos veterinários. Quem pode ver o quê de verdade é decisão da gestão, não minha, então só posso dizer o que uso no meu dia a dia.",
+      "valor": null
+    },
+    {
+      "id": "Q8",
+      "resposta": "A agenda é o principal: duas pessoas marcando ao mesmo tempo, eu no balcão e outra no telefone, e o mesmo horário ser dado para dois clientes. Também acontece de eu corrigir um cadastro enquanto outra pessoa está atualizando o mesmo e não ficar claro qual informação vale. Hoje a gente só descobre quando o cliente chega e há conflito.",
+      "valor": null
+    },
+    {
+      "id": "Q9",
+      "resposta": "Para a minha rotina o que mais ajuda é ter cadastro certo, agenda sem conflito e todo mundo vendo a mesma informação. Registro de consulta, histórico e vacinas são mais da equipe clínica, não saberia priorizar. Lembrete de vacinação seria bom, mas deixaria para depois.",
+      "valor": [
+        "Cadastrar e atualizar dados de animais e tutores",
+        "Agendar, remarcar e cancelar consultas",
+        "Permitir o uso simultâneo em diferentes computadores da clínica"
+      ]
+    },
+    {
+      "id": "Q10",
+      "resposta": "Escolheria a agenda sem conflito de horário, com marcação, remarcação e cancelamento que todo mundo veja atualizado. É o que mais gera problema todo dia, deixa o cliente chateado e me dá retrabalho. Se eu errar, preciso conseguir corrigir fácil.",
+      "valor": null
+    },
+    {
+      "id": "Q11",
+      "resposta": "Lembretes de vacina, relatórios e qualquer coisa mais elaborada de controle de acesso podem ficar para depois, desde que o básico funcione. O que não pode ficar de fora é ser simples de usar durante o atendimento, sem exigir muitos campos obrigatórios que me atrasem com o cliente na frente, e permitir desfazer ou corrigir um erro. Regras de cobrança e política da clínica eu não defino, isso é com a gestão.",
+      "valor": null
+    }
+  ]
+}

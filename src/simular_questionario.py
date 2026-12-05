@@ -15,8 +15,8 @@ Estrutura esperada:
 Uso:
   pip install openai --break-system-packages
   export GROQ_API_KEY=...  OPENROUTER_API_KEY=...  GEMINI_API_KEY=...   (todas gratuitas)
-  python simular_questionario.py --runs 2
-  python simular_questionario.py --so ollama   (só o modelo local)
+  python src/simular_questionario.py --runs 2
+  python src/simular_questionario.py --so ollama   (só o modelo local)
 
 Saídas:
   saida/respostas_brutas.jsonl   uma linha por (modelo, persona, rodada), com metadados
@@ -30,6 +30,8 @@ import pathlib
 import re
 import time
 from datetime import datetime, timezone
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
 
 from openai import OpenAI
 
@@ -119,9 +121,9 @@ def chamar(cliente, modelo, system, user, temperatura, tentativas=3):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--personas", default="personas")
-    ap.add_argument("--questionario", default="questionario.json")
-    ap.add_argument("--saida", default="saida")
+    ap.add_argument("--personas", default=str(RAIZ / "personas"))
+    ap.add_argument("--questionario", default=str(RAIZ / "src" / "questionario.json"))
+    ap.add_argument("--saida", default=str(RAIZ / "saida"))
     ap.add_argument("--runs", type=int, default=1, help="rodadas por modelo e persona")
     ap.add_argument("--temperatura", type=float, default=0.9)
     ap.add_argument("--pausa", type=float, default=5,
@@ -131,8 +133,10 @@ def main():
 
     perguntas = json.loads(pathlib.Path(args.questionario).read_text(encoding="utf-8"))
     textos = {p["id"]: p["texto"] for p in perguntas}
+    # ignora o template (contém o marcador [PERSONA]) e qualquer arquivo que não seja persona
     personas = sorted(
-        f for f in pathlib.Path(args.personas).iterdir() if f.suffix in (".md", ".txt")
+        f for f in pathlib.Path(args.personas).iterdir()
+        if f.suffix in (".md", ".txt") and "[PERSONA]" not in f.read_text(encoding="utf-8")
     )
     user_msg = montar_questionario(perguntas)
 
@@ -148,6 +152,9 @@ def main():
 
     for m in MODELOS:
         if args.so and m["nome"] not in args.so:
+            continue
+        if "TROQUE" in m["modelo"]:
+            print(f"pulando {m['nome']} (troque o ID do modelo em MODELOS)")
             continue
         chave = os.environ.get(m["env"]) if m["env"] else "ollama"
         if not chave:
