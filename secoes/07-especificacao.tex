@@ -4,57 +4,196 @@
 
 \subsection{Introdução e Objetivo do Sistema}
 
-\preencher{Finalidade do sistema e do documento.}
+Este documento especifica os requisitos funcionais e não funcionais da primeira versão (v1) do \textbf{Sistema de Gestão de Clínica Veterinária}, destinado a centralizar e organizar o fluxo de atendimento clínico de animais em clínicas de pequeno e médio porte.
+
+O objetivo do sistema é substituir controles dispersos (fichas em papel, planilhas e recados em mensagens) por uma plataforma web única que permita cadastrar animais e tutores sem duplicidade, gerenciar agendamentos sem conflitos de horário, registrar atendimentos clínicos de forma estruturada (padrão SOAP), consultar rapidamente o histórico do paciente, controlar protocolos vacinais com envio automático de lembretes aos tutores e operar simultaneamente em diferentes computadores da clínica com acesso controlado por perfil.
 
 \subsection{Escopo e Descrição Geral da Solução}
 
-\preencher{O que o sistema faz e o que não faz; visão geral dos módulos (cadastros, agenda, prontuário, vacinas, acessos).}
+A solução será disponibilizada como aplicação web multiusuário acessível pelos navegadores das estações da clínica, organizada em cinco módulos principais na v1:
+\begin{itemize}
+  \item \textbf{Cadastros:} registro único de tutores (com dados de contato e consentimento para notificações) vinculados a um ou mais animais;
+  \item \textbf{Agenda:} marcação, remarcação e cancelamento de consultas por profissional e horário, com prevenção automática de conflitos, histórico de cancelamentos e envio de confirmação ao tutor;
+  \item \textbf{Prontuário e Histórico Clínico:} registro enxuto de consultas no formato SOAP (\textit{Subjetivo, Objetivo, Avaliação e Plano}), alertas clínicos (alergias e temperamento) e consulta ao histórico unificado em linha do tempo cronológica;
+  \item \textbf{Vacinas e Lembretes:} registro de vacinas aplicadas, cálculo automático de próximas doses por protocolo vacinal e disparo automático de lembretes por e-mail;
+  \item \textbf{Acessos e Auditoria:} autenticação individual por colaborador, controle de acesso baseado em papéis (RBAC) e trilha básica de alterações em registros clínicos.
+\end{itemize}
+
+\noindent\textbf{Fora do escopo da v1:} integrações pagas de WhatsApp/SMS (RF10), armazenamento de laudos/imagens de exames (RF11) e relatórios gerenciais avançados (RF12) ficam planejados para a v2. Módulos financeiros/fiscais (caixa, fornecedores, estoque, NFC-e/NFS-e -- RF13), internação hospitalar, banho e tosa, hospedagem (\textit{boarding}) e aplicativo/portal com login para o tutor (RF14) permanecem fora do escopo atual.
 
 \subsection{Stakeholders e Perfis de Usuário}
 
-\begin{longtable}{L{3.2cm} L{5.3cm} L{4.0cm}}
+A Tabela~\ref{tab:perfis} define os perfis operacionais com login no sistema e o papel externo do tutor (que interage por notificações diretas, sem necessidade de conta ou aplicativo).
+
+\begin{longtable}{L{2.8cm} L{6.5cm} L{3.2cm}}
+\caption{Perfis de usuário e permissões de acesso}\label{tab:perfis}\\
 \toprule
 \textbf{Perfil} & \textbf{Descrição e permissões de acesso} & \textbf{Stakeholder(s)} \\
 \midrule
-\preencher{...} & \preencher{...} & \preencher{...} \\
+\endfirsthead
+\toprule
+\textbf{Perfil} & \textbf{Descrição e permissões de acesso} & \textbf{Stakeholder(s)} \\
+\midrule
+\endhead
 \bottomrule
+\endlastfoot
+
+Veterinário
+& Visualiza agenda do dia e cadastros de tutores/animais; cria, complementa e consulta prontuários SOAP, alertas clínicos, prescrições, solicitações de exames, histórico completo e registros de vacinas. Não gerencia contas de usuários.
+& Médicos veterinários \\
+\midrule
+Recepção
+& Cria, consulta e atualiza cadastros de tutores e animais; agenda, remarca e cancela consultas; visualiza status do atendimento e pendências de retorno. Não visualiza nem altera detalhes clínicos do prontuário.
+& Funcionários da clínica (recepção e assistência) \\
+\midrule
+Gestor
+& Gerencia contas e perfis de usuários (RBAC), configura protocolos vacinais e consulta visão operacional de cadastros, agenda, cancelamentos e trilha de auditoria. Não altera conteúdo clínico de prontuários.
+& Gestores da clínica \\
+\midrule
+Tutor (sem login)
+& Não possui conta no sistema; recebe confirmações de agendamento/remarcação/cancelamento e lembretes de vacinação por e-mail, com opção de descadastramento, mantendo atendimento humano para urgências.
+& Tutores / clientes da clínica \\
 \end{longtable}
 
 \subsection{Necessidades dos Stakeholders}
 
-\begin{longtable}{L{1.3cm} L{8.0cm} L{3.2cm}}
+\begin{longtable}{L{1.1cm} L{8.2cm} L{3.2cm}}
+\caption{Necessidades elicitadas dos stakeholders}\label{tab:necessidades}\\
 \toprule
 \textbf{ID} & \textbf{Necessidade} & \textbf{Origem (stakeholder)} \\
 \midrule
-N01 & \preencher{...} & \preencher{...} \\
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Necessidade} & \textbf{Origem (stakeholder)} \\
+\midrule
+\endhead
 \bottomrule
+\endlastfoot
+
+N01 & Manter cadastro único e confiável de tutores e múltiplos animais sem duplicidades, como base para os demais módulos. & Recepção, Gestores, Desenvolvedores \\
+\midrule
+N02 & Agendar, remarcar e cancelar consultas de forma compartilhada, impedindo horários duplicados e registrando cancelamentos. & Recepção, Gestores, Tutores \\
+\midrule
+N03 & Receber confirmação clara de agendamento, remarcação e cancelamento sem precisar instalar aplicativo ou criar conta. & Tutores \\
+\midrule
+N04 & Registrar rapidamente consultas (sintomas, exame, diagnóstico, prescrições, exames solicitados e retorno) sem excesso de campos obrigatórios, podendo complementar depois. & Médicos veterinários \\
+\midrule
+N05 & Consultar em poucos segundos o histórico unificado do animal (atendimentos, vacinas e alertas de alergia/temperamento). & Médicos veterinários, Tutores \\
+\midrule
+N06 & Controlar vacinas aplicadas e datas das próximas doses automaticamente, reduzindo esquecimentos e perda de retornos. & Médicos veterinários, Gestores \\
+\midrule
+N07 & Enviar lembretes automáticos e objetivos de vacinação aos tutores (sem trabalho manual na recepção, sem spam e com opção de descadastramento). & Tutores, Gestores, Recepção \\
+\midrule
+N08 & Separar acessos por função sem burocracia excessiva, proteger dados pessoais dos tutores (LGPD) e rastrear alterações em registros clínicos. & Gestores, Veterinários, Tutores, Desenvolvedores \\
+\midrule
+N09 & Permitir uso simultâneo em diferentes computadores da clínica sem sobrescrita de dados, com backup e disponibilidade estável. & Recepção, Veterinários, Gestores, Desenvolvedores \\
 \end{longtable}
 
 \subsection{Requisitos Funcionais}
 
-\begin{longtable}{L{1.3cm} L{8.2cm} L{3.0cm}}
+A Tabela~\ref{tab:rf-espec} detalha os nove requisitos funcionais que compõem a primeira versão (\textbf{RF01 a RF09}). Os requisitos adiados ou fora de escopo (\textbf{RF10 a RF14}) encontram-se justificados na Seção~6.3 (Tabela~\ref{tab:fora-v1}).
+
+\begin{longtable}{L{1.15cm} L{7.45cm} L{3.9cm}}
+\caption{Especificação dos requisitos funcionais da v1}\label{tab:rf-espec}\\
 \toprule
 \textbf{ID} & \textbf{Descrição} & \textbf{Critério de verificação} \\
 \midrule
-RF01 & \preencher{O sistema deve ...} & \preencher{como testar} \\
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Descrição} & \textbf{Critério de verificação} \\
+\midrule
+\endhead
 \bottomrule
+\endlastfoot
+
+RF01
+& O sistema deve permitir cadastrar, consultar, editar e inativar tutores (nome, CPF, telefone, e-mail e consentimento de contato) e vincular um ou mais animais (nome, espécie, raça, sexo, data de nascimento/idade aproximada e peso), impedindo duplicidade de tutor pelo CPF.
+& Testar inclusão de tutor com 2 animais; tentar recadastrar o mesmo CPF e verificar bloqueio com alerta de duplicidade; validar edição e inativação preservando o histórico. \\
+\midrule
+RF02
+& O sistema deve permitir agendar, remarcar e cancelar consultas informando animal, veterinário, data, hora e motivo, bloqueando automaticamente conflitos no mesmo horário para o mesmo profissional e mantendo o histórico de status (agendada, remarcada, cancelada, concluída).
+& Tentar agendar duas consultas para o mesmo veterinário no mesmo horário e verificar bloqueio; remarcar e cancelar uma consulta e confirmar atualização imediata na agenda e registro do status. \\
+\midrule
+RF03
+& O sistema deve disparar automaticamente um e-mail de confirmação ao tutor sempre que uma consulta for agendada, remarcada ou cancelada (quando houver e-mail cadastrado e consentimento), informando animal, data, hora, situação e telefone da clínica para urgências.
+& Criar, remarcar e cancelar uma consulta para tutor com e-mail válido e verificar o recebimento das mensagens com os dados corretos, sem exigir login do tutor. \\
+\midrule
+RF04
+& O sistema deve permitir ao perfil Veterinário registrar atendimentos no formato SOAP enxuto -- \textit{Subjetivo} (queixa/sintomas), \textit{Objetivo} (achados do exame físico), \textit{Avaliação} (diagnóstico) e \textit{Plano} (medicamentos prescritos, exames solicitados e retorno) -- além de alertas fixos do animal (alergias/temperamento), exigindo apenas animal, data e resumo clínico para salvamento e permitindo adendos posteriores.
+& Salvar uma consulta preenchendo apenas os campos mínimos obrigatórios e confirmar sucesso; registrar todos os blocos SOAP + alerta de alergia; adicionar um adendo posterior e validar que o texto original é preservado. \\
+\midrule
+RF05
+& O sistema deve apresentar o histórico unificado do animal em linha do tempo cronológica (do registro mais recente ao mais antigo), reunindo consultas SOAP, prescrições, exames solicitados, vacinas aplicadas e alertas clínicos em destaque no topo, com busca por nome do animal, nome do tutor ou CPF.
+& Buscar um animal por CPF do tutor e por nome; confirmar exibição dos alertas no topo e da linha do tempo ordenada com todos os atendimentos e vacinas previamente cadastrados. \\
+\midrule
+RF06
+& O sistema deve permitir registrar vacinas aplicadas (nome da vacina, data da aplicação, lote opcional e veterinário responsável) e calcular automaticamente a data prevista da próxima dose com base no intervalo em dias definido no protocolo vacinal, permitindo ajuste manual pelo veterinário.
+& Cadastrar protocolo de vacina com intervalo de 365 dias, registrar aplicação em data conhecida e verificar cálculo exato da próxima dose; testar sobrescrita manual da data pelo veterinário. \\
+\midrule
+RF07
+& O sistema deve enviar automaticamente lembretes de vacinação por e-mail aos tutores com consentimento ativo, em até 2 avisos configuráveis antes do vencimento (ex.: 15 e 3 dias antes), contendo nome do animal, vacina, data prevista, telefone da clínica e link/opção de descadastramento (\textit{opt-out}).
+& Simular vacina vencendo em 15 e 3 dias e confirmar disparo único em cada marco; acionar o \textit{opt-out} do tutor e verificar que nenhum novo lembrete é enviado. \\
+\midrule
+RF08
+& O sistema deve permitir ao perfil Gestor criar, editar e desativar contas individuais de usuários e atribuir um dos três perfis (Veterinário, Recepção ou Gestor), restringindo telas e operações conforme a Tabela~\ref{tab:perfis}.
+& Autenticar com cada um dos 3 perfis e verificar via testes funcionais que Recepção não acessa/edita prontuário clínico, Veterinário não gerencia usuários e Gestor não edita conteúdo clínico. \\
+\midrule
+RF09
+& O sistema deve registrar automaticamente, em trilha de auditoria imutável, o usuário autenticado, a data e a hora de cada criação ou adendo em prontuários e vacinas, bloqueando a exclusão física de registros clínicos.
+& Criar e complementar um prontuário com usuários distintos e verificar exibição de autor e carimbo de data/hora na trilha; tentar excluir fisicamente o registro clínico e confirmar bloqueio. \\
 \end{longtable}
 
 \subsection{Requisitos Não Funcionais}
 
-\noindent\preencher{Agrupe por categoria: desempenho, segurança/LGPD, usabilidade, disponibilidade, concorrência, etc.}
+Os requisitos não funcionais da v1 foram agrupados por categoria na Tabela~\ref{tab:rnf-espec}, com métricas objetivas de verificação.
 
-\begin{longtable}{L{1.5cm} L{2.4cm} L{5.0cm} L{3.6cm}}
+\begin{longtable}{L{1.3cm} L{2.25cm} L{5.35cm} L{3.6cm}}
+\caption{Especificação dos requisitos não funcionais da v1}\label{tab:rnf-espec}\\
 \toprule
 \textbf{ID} & \textbf{Categoria} & \textbf{Descrição} & \textbf{Critério de verificação} \\
 \midrule
-RNF01 & \preencher{Desempenho} & \preencher{...} & \preencher{métrica} \\
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Categoria} & \textbf{Descrição} & \textbf{Critério de verificação} \\
+\midrule
+\endhead
 \bottomrule
+\endlastfoot
+
+RNF01
+& Desempenho
+& A consulta ao histórico unificado do animal (RF05) deve responder em até 2~segundos para 95\% das requisições sob carga simultânea de até 10~usuários da clínica, exibindo alertas e as 3~últimas consultas sem rolagem excessiva.
+& Executar teste de carga com 10~sessões simultâneas consultando prontuários com 50+ registros e verificar percentil~95 (p95) $\le$ 2,0~s. \\
+\midrule
+RNF02
+& Concorrência
+& O sistema deve suportar operação simultânea em múltiplos computadores da clínica utilizando transações atômicas na agenda (bloqueio de horário duplicado) e controle de concorrência otimista em cadastros/prontuários, alertando o usuário caso o registro tenha sido alterado por outra sessão antes do salvamento.
+& Simular 2~sessões tentando agendar o mesmo horário (apenas 1~deve concluir) e 2~sessões editando o mesmo tutor simultaneamente (a segunda deve receber aviso de conflito sem sobrescrever silenciosamente). \\
+\midrule
+RNF03
+& Segurança e LGPD
+& Todo acesso deve exigir autenticação individual sobre HTTPS com senha armazenada em hash seguro (bcrypt ou Argon2), aplicação de RBAC no servidor (RF08), expiração de sessão por inatividade (30~min) e registro explícito de consentimento e \textit{opt-out} do tutor.
+& Inspecionar armazenamento de senhas (sem texto plano), testar acesso direto a rotas restritas por perfil não autorizado (retorno HTTP~403) e validar expiração de sessão após 30~min. \\
+\midrule
+RNF04
+& Usabilidade
+& Um usuário do perfil Recepção ou Veterinário deve conseguir concluir um agendamento padrão ou o registro de uma consulta SOAP enxuta em até 2~minutos após treinamento breve de no máximo 30~minutos, com no máximo 3~campos obrigatórios na consulta e desfazimento/edição simples de erros na agenda.
+& Realizar teste de usabilidade com 3~participantes simulando agendamento, correção de erro e registro de consulta, medindo tempo $\le$ 2~min e taxa de conclusão sem auxílio $\ge$ 90\%. \\
+\midrule
+RNF05
+& Confiabilidade
+& A base de dados deve possuir rotina automatizada de backup diário fora da estação local, com objetivo de ponto de recuperação (RPO) de até 24~horas e restauração testada integralmente sem perda de vínculo entre tutores, animais e prontuários.
+& Executar teste periódico de restauração do backup diário em ambiente de homologação e conferir integridade referencial de 100\% dos registros de teste. \\
+\midrule
+RNF06
+& Disponibilidade e Portabilidade
+& O sistema deve operar via navegadores web modernos (Chrome, Edge e Firefox) em Windows, Linux ou macOS sem instalação local, mantendo disponibilidade mínima de 99\% durante o horário comercial da clínica (segunda a sábado, das 8h às 19h).
+& Validar abertura e execução dos fluxos críticos nos 3~navegadores e monitorar disponibilidade mensal em ambiente de produção ($\ge$ 99\% no horário comercial). \\
 \end{longtable}
 
 \subsection{Matriz de Rastreabilidade: Stakeholders, Necessidades e Requisitos}
 
-\begin{longtable}{L{3.2cm} L{2.2cm} L{3.4cm} L{3.7cm}}
+\begin{longtable}{L{3.1cm} C{1.7cm} L{4.0cm} L{3.7cm}}
 \caption{Rastreabilidade stakeholder $\rightarrow$ necessidade $\rightarrow$ requisito}\label{tab:rastreabilidade}\\
 \toprule
 \textbf{Stakeholder} & \textbf{Necessidade} & \textbf{Requisitos funcionais} & \textbf{Requisitos não funcionais} \\
@@ -66,26 +205,58 @@ RNF01 & \preencher{Desempenho} & \preencher{...} & \preencher{métrica} \\
 \endhead
 \bottomrule
 \endlastfoot
-\preencher{...} & N01 & \preencher{RF01, RF02} & \preencher{RNF01} \\
+
+Recepção, Gestores, Desenvolvedores & N01 & RF01 & RNF02, RNF04 \\
+\midrule
+Recepção, Gestores, Tutores & N02 & RF02 & RNF02, RNF04, RNF06 \\
+\midrule
+Tutores & N03 & RF02, RF03 & RNF03, RNF06 \\
+\midrule
+Médicos veterinários & N04 & RF04, RF09 & RNF02, RNF04 \\
+\midrule
+Médicos veterinários, Tutores & N05 & RF05 & RNF01, RNF04 \\
+\midrule
+Médicos veterinários, Gestores & N06 & RF06 & RNF05 \\
+\midrule
+Tutores, Gestores, Recepção & N07 & RF06, RF07 & RNF03 \\
+\midrule
+Gestores, Veterinários, Tutores, Desenvolvedores & N08 & RF08, RF09 & RNF03 \\
+\midrule
+Recepção, Veterinários, Gestores, Desenvolvedores & N09 & RF02, RF08 & RNF02, RNF05, RNF06 \\
 \end{longtable}
 
 \subsection{Matriz de Rastreabilidade das Dependências entre Requisitos}
 
-\noindent Marque com \texttt{X} quando a linha depende da coluna.
+\noindent Marque com \texttt{X} quando o requisito da \textbf{linha} depende do requisito da \textbf{coluna} para funcionar.
 
 \begin{table}[H]
 \centering
-\caption{Dependências entre requisitos}\label{tab:dependencias}
-\begin{tabular}{c|cccc}
- & \textbf{RF01} & \textbf{RF02} & \textbf{RF03} & \textbf{RF04} \\
-\hline
-\textbf{RF01} & -- & & & \\
-\textbf{RF02} & \preencher{X} & -- & & \\
-\textbf{RF03} & & & -- & \\
-\textbf{RF04} & & & & -- \\
+\caption{Dependências entre requisitos funcionais da v1}\label{tab:dependencias}
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|ccccccccc}
+\toprule
+ & \textbf{RF01} & \textbf{RF02} & \textbf{RF03} & \textbf{RF04} & \textbf{RF05} & \textbf{RF06} & \textbf{RF07} & \textbf{RF08} & \textbf{RF09} \\
+\midrule
+\textbf{RF01} & -- &    &    &    &    &    &    & X  &    \\
+\textbf{RF02} & X  & -- &    &    &    &    &    & X  &    \\
+\textbf{RF03} & X  & X  & -- &    &    &    &    &    &    \\
+\textbf{RF04} & X  &    &    & -- &    &    &    & X  &    \\
+\textbf{RF05} & X  &    &    & X  & -- & X  &    & X  &    \\
+\textbf{RF06} & X  &    &    &    &    & -- &    & X  &    \\
+\textbf{RF07} & X  &    &    &    &    & X  & -- &    &    \\
+\textbf{RF08} &    &    &    &    &    &    &    & -- &    \\
+\textbf{RF09} &    &    &    & X  &    & X  &    & X  & -- \\
+\bottomrule
 \end{tabular}
+}
 \end{table}
 
 \subsection{Priorização e Composição da Primeira Versão}
 
-\noindent\preencher{Resumo final: requisitos da V1, em ordem de prioridade, consistente com a Seção 6.3.}
+Consistente com a Seção~6.3 e respeitando a matriz de dependências (Tabela~\ref{tab:dependencias}), a primeira versão (\textbf{RF01 a RF09} e \textbf{RNF01 a RNF06}) deve ser implementada em quatro incrementos ordenados:
+\begin{enumerate}
+  \item \textbf{Base estrutural e segurança:} \textbf{RF08} (contas e perfis RBAC) e \textbf{RF01} (cadastro único de tutores e animais), apoiados por \textbf{RNF03}, \textbf{RNF05} e \textbf{RNF06}.
+  \item \textbf{Agenda sem conflito e confirmação:} \textbf{RF02} (agendamento, remarcação e cancelamento atômicos) e \textbf{RF03} (confirmação automática por e-mail ao tutor), apoiados por \textbf{RNF02} e \textbf{RNF04}.
+  \item \textbf{Núcleo clínico e auditoria:} \textbf{RF04} (prontuário SOAP enxuto e alertas), \textbf{RF05} (histórico unificado em linha do tempo rápida) e \textbf{RF09} (trilha básica de auditoria clínica), apoiados por \textbf{RNF01}, \textbf{RNF02} e \textbf{RNF04}.
+  \item \textbf{Prevenção vacinal e lembretes:} \textbf{RF06} (protocolos vacinais e cálculo de próximas doses) e \textbf{RF07} (envio automático de lembretes por e-mail com \textit{opt-out}), apoiados por \textbf{RNF03}.
+\end{enumerate}

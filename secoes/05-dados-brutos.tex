@@ -4,44 +4,44 @@
 
 \subsection{Respostas dos Questionários}
 
-\noindent\textbf{Total de respostas:} 10 respostas (2 por perfil de stakeholder).\par
+\noindent\textbf{Total de respostas:} 40 execuções simuladas, das quais \textbf{35 foram consideradas válidas} após triagem automática (\texttt{src/marcar\_validas.py}).\par
 \noindent\textbf{Data da coleta:} 05/12/2026.\par
-\noindent\textbf{Observação metodológica:} Conforme documentado na Seção~9, as respostas do formulário \textit{Pesquisa sobre a rotina de clínicas veterinárias} foram obtidas por meio de simulação estruturada com personas representativas (2 desenvolvedores, 2 funcionários de recepção, 2 gestores, 2 tutores e 2 médicas veterinárias). Os registros integrais sem tratamento encontram-se preservados no repositório do projeto (\texttt{saida/respostas.csv} e \texttt{saida/respostas\_brutas.jsonl}).
+\noindent\textbf{Observação metodológica:} Conforme documentado na Seção~9, as respostas do formulário \textit{Pesquisa sobre a rotina de clínicas veterinárias} foram obtidas por simulação estruturada com personas representativas em cinco modelos de linguagem (10~via Claude Sonnet, 5~via Claude Haiku, 5~via Claude Opus, 10~via Gemini~3.5~Flash e 10~via Qwen~2.5~7B em Ollama local). Para controle de qualidade, foram descartadas 5~execuções do modelo local \texttt{qwen2.5:7b} (4~por apresentarem 3~ou mais respostas abertas excessivamente curtas, com menos de 15~caracteres, e 1~por deixar a questão~9 vazia), restando \textbf{35~respostas válidas} (8~desenvolvedores, 6~funcionários de recepção, 7~gestores, 7~tutores e 7~médicas veterinárias). Os registros integrais sem tratamento e a coluna de validação encontram-se preservados no repositório (\texttt{saida/respostas.csv} e \texttt{saida/respostas\_brutas.jsonl}).
 
-A Tabela~\ref{tab:q9-respostas} apresenta o consolidado quantitativo da questão~9 (\textit{``Quais entregas seriam mais úteis para você na primeira versão do sistema?''}), de múltipla escolha, e a Tabela~\ref{tab:respostas-abertas} sintetiza os principais relatos coletados nas questões abertas (Q2 a Q8, Q10 e Q11) agrupados por perfil.
+A Tabela~\ref{tab:q9-respostas} apresenta o consolidado quantitativo da questão~9 (\textit{``Quais entregas seriam mais úteis para você na primeira versão do sistema?''}) sobre as 35~respostas válidas, e a Tabela~\ref{tab:respostas-abertas} sintetiza os principais relatos coletados nas questões abertas (Q2 a Q8, Q10 e Q11) agrupados por perfil.
 
-\begin{longtable}{L{7.0cm} C{1.5cm} L{4.0cm}}
+\begin{longtable}{L{6.2cm} C{2.2cm} L{4.1cm}}
 \caption{Consolidado das respostas da Questão 9 (entregas mais úteis na v1)}\label{tab:q9-respostas}\\
 \toprule
-\textbf{Entrega listada no questionário} & \textbf{Votos (n=10)} & \textbf{Perfis que marcaram} \\
+\textbf{Entrega listada no questionário} & \textbf{Votos (n=35)} & \textbf{Perfis que marcaram} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Entrega listada no questionário} & \textbf{Votos (n=10)} & \textbf{Perfis que marcaram} \\
+\textbf{Entrega listada no questionário} & \textbf{Votos (n=35)} & \textbf{Perfis que marcaram} \\
 \midrule
 \endhead
 \bottomrule
 \endlastfoot
 
-Consultar o histórico dos animais & 9 / 10 & Devs (2), Rec. (1), Gest. (2), Tut. (2), Vets (2) \\
+Consultar o histórico dos animais & 33 / 35 (94,3\%) & Devs (8), Rec. (4), Gest. (7), Tut. (7), Vets (7) \\
 \midrule
-Agendar, remarcar e cancelar consultas & 8 / 10 & Devs (2), Rec. (2), Gest. (2), Tut. (2) \\
+Agendar, remarcar e cancelar consultas & 29 / 35 (82,9\%) & Devs (8), Rec. (6), Gest. (7), Tut. (7), Vet (1) \\
 \midrule
-Cadastrar e atualizar dados de animais e tutores & 7 / 10 & Devs (2), Rec. (2), Gest. (2), Vet (1) \\
+Cadastrar e atualizar dados de animais e tutores & 24 / 35 (68,6\%) & Devs (8), Rec. (6), Gest. (7), Tut. (1), Vets (2) \\
 \midrule
-Registrar informações das consultas & 4 / 10 & Devs (2), Vets (2) \\
+Registrar informações das consultas & 19 / 35 (54,3\%) & Devs (8), Gest. (3), Tut. (1), Vets (7) \\
 \midrule
-Controlar vacinas aplicadas e próximas doses & 3 / 10 & Vets (2), Gest. (1) \\
+Controlar vacinas aplicadas e próximas doses & 16 / 35 (45,7\%) & Devs (2), Rec. (1), Gest. (5), Tut. (1), Vets (7) \\
 \midrule
-Controlar o acesso às informações de acordo com a função & 3 / 10 & Devs (2), Gest. (1) \\
+Permitir o uso simultâneo em diferentes computadores & 16 / 35 (45,7\%) & Devs (2), Rec. (6), Gest. (4), Tut. (1), Vets (3) \\
 \midrule
-Permitir o uso simultâneo em diferentes computadores & 3 / 10 & Rec. (2), Gest. (1) \\
+Controlar o acesso às informações de acordo com a função & 14 / 35 (40,0\%) & Devs (8), Gest. (4), Tut. (1), Vet (1) \\
 \midrule
-Enviar lembretes de vacinação aos tutores & 2 / 10 & Tut. (2) \\
+Enviar lembretes de vacinação aos tutores & 11 / 35 (31,4\%) & Dev (1), Rec. (1), Gest. (1), Tut. (7), Vet (1) \\
 \end{longtable}
 
 \begin{longtable}{L{2.4cm} L{5.3cm} L{4.8cm}}
-\caption{Síntese dos dados brutos coletados nas questões abertas por perfil}\label{tab:respostas-abertas}\\
+\caption{Síntese dos dados brutos coletados nas questões abertas por perfil (respostas válidas)}\label{tab:respostas-abertas}\\
 \toprule
 \textbf{Perfil (Q1)} & \textbf{Dores e rotina atual (Q2--Q8)} & \textbf{Prioridade (Q10) e escopo futuro (Q11)} \\
 \midrule
@@ -53,25 +53,25 @@ Enviar lembretes de vacinação aos tutores & 2 / 10 & Tut. (2) \\
 \bottomrule
 \endlastfoot
 
-Médicas veterinárias (2)
-& Informação espalhada entre ficha, anotações soltas e recados por mensagem; retrabalho de redigitação com o tutor esperando. Na consulta (Q5), precisam registrar queixa, exame físico, conduta/medicações, vacinas e retorno, e consultar histórico + alertas (alergias, temperamento) em poucos segundos. Exigem rastro de quem alterou registro clínico (Q7) e temem sobrescrita em uso simultâneo (Q8).
+Médicas veterinárias (7)
+& Informação espalhada entre ficha, anotações soltas e recados por mensagem; retrabalho de redigitação com o tutor esperando. Na consulta (Q5), precisam registrar queixa, exame físico, conduta/medicações, vacinas e retorno, consultar histórico + alertas (alergias, temperamento) em poucos segundos e poder complementar o registro depois. Exigem rastro de quem alterou registro clínico (Q7) e temem sobrescrita em uso simultâneo (Q8).
 & \textbf{Q10:} Prontuário e histórico unificado com busca rápida. \textbf{Q11:} Lembretes automáticos, relatórios e financeiro podem esperar; não aceitam excesso de campos obrigatórios que atrasem a consulta. \\
 \midrule
-Funcionários de recepção (2)
-& Interrupções constantes entre balcão, telefone e WhatsApp; cadastros incompletos/duplicados; horários duplicados quando duas pessoas agendam ao mesmo tempo (Q8) e cancelamentos que não chegam à equipe. Não devem alterar registros clínicos (Q7), mas precisam ver pendências de cobrança/retorno.
-& \textbf{Q10:} Agenda sem conflito de horário (marcação, remarcação e cancelamento). \textbf{Q11:} Lembretes automáticos, relatórios e controle de acesso detalhado podem esperar; exigem simplicidade e facilidade para corrigir/desfazer erros. \\
+Funcionários de recepção (6)
+& Interrupções constantes entre balcão, telefone e WhatsApp; cadastros incompletos/duplicados; horários duplicados quando duas pessoas agendam ao mesmo tempo (Q8) e cancelamentos/pendências que não chegam à equipe. Não devem alterar registros clínicos (Q7), mas precisam ver pendências de retorno e cobrança.
+& \textbf{Q10:} Agenda compartilhada sem conflito de horário (marcação, remarcação e cancelamento). \textbf{Q11:} Lembretes automáticos, relatórios e controle de acesso detalhado podem esperar; exigem simplicidade e facilidade para corrigir/desfazer erros. \\
 \midrule
-Gestores da clínica (2)
-& Informações espalhadas entre caderno, WhatsApp e planilha de caixa; gasto de horas cruzando números manualmente; cadastros duplicados e horários conflitantes (Q4/Q8). Querem proteger dados financeiros e alterações clínicas, sem burocracia excessiva para equipe pequena (Q7).
-& \textbf{Q10:} Agenda e cadastro confiáveis em um só lugar. \textbf{Q11:} Lembretes automáticos, relatórios elaborados e integrações podem esperar; levantam preocupação com módulo financeiro (caixa/fornecedores) e custo de implantação. \\
+Gestores da clínica (7)
+& Informações espalhadas entre caderno, WhatsApp e planilha de caixa; gasto de horas cruzando números manualmente; cadastros duplicados e horários conflitantes (Q4/Q8). Querem proteger dados financeiros e alterações clínicas, registrar cancelamentos e evitar burocracia ou treinamentos longos (Q7/Q11).
+& \textbf{Q10:} Agenda e cadastro confiáveis em um só lugar. \textbf{Q11:} Lembretes automáticos, relatórios elaborados e integrações podem esperar; levantam preocupação com módulo financeiro (caixa/fornecedores), resumos mensais e custo de implantação. \\
 \midrule
-Tutores / clientes (2)
-& Insegurança sobre confirmação de horário marcado por mensagem; dificuldade de lembrar receitas, doses, orientações e datas de vacina (Q3/Q5). Querem lembrete direto no celular com vacina, data e forma de marcar, limitado a 1--2 avisos sem propaganda (Q6), e privacidade de dados pessoais (Q7).
-& \textbf{Q10:} Agendamento com confirmação clara. \textbf{Q11:} Rejeitam instalar aplicativo ou criar conta/senha para uma clínica usada poucas vezes ao ano; exigem canal humano direto em casos de urgência. \\
+Tutores / clientes (7)
+& Insegurança sobre confirmação de horário marcado por mensagem; dificuldade de lembrar receitas, doses, orientações e datas de vacina (Q3/Q5). Querem lembrete direto no celular com vacina, data e forma de marcar, limitado a 1--2 avisos sem propaganda e com opção de descadastramento (Q6/Q11), além de privacidade de dados pessoais (Q7).
+& \textbf{Q10:} Agendamento com confirmação clara (dia, horário e situação). \textbf{Q11:} Rejeitam instalar aplicativo ou criar conta/senha para uma clínica usada poucas vezes ao ano; exigem canal humano direto em casos de urgência. \\
 \midrule
-Desenvolvedores (2)
-& Falta de clareza sobre regras de negócio (duplicidade de tutor, múltiplos animais, regras de cancelamento, matriz de permissões e guarda legal de registros). Alertam para risco de sobrescrita e agendamento duplicado (Q8) e defendem RBAC e rastro de autor/data desde o início (Q5/Q7/Q9).
-& \textbf{Q10:} Cadastro de animais e tutores (base de dependência dos demais módulos). \textbf{Q11:} Lembretes automáticos e relatórios podem esperar; apontam necessidade de definir backup, migração de dados e critérios de verificação. \\
+Desenvolvedores (8)
+& Falta de clareza sobre regras de negócio (identificação única/duplicidade de tutor, múltiplos animais, regras de cancelamento, matriz de permissões e guarda legal de registros). Alertam para risco de sobrescrita e agendamento duplicado (Q8) e defendem RBAC e rastro de autor/data desde o início (Q5/Q7/Q9/Q11).
+& \textbf{Q10:} Cadastro de animais e tutores (base de dependência dos demais módulos). \textbf{Q11:} Lembretes automáticos e relatórios podem esperar; apontam necessidade de definir backup, disponibilidade, migração de dados e critérios de verificação. \\
 \end{longtable}
 
 \subsection{Benchmarking de Sistemas Consolidados (Análise Documental)}
