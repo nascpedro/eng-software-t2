@@ -4,14 +4,14 @@
 
 \subsection{Contexto: por que respostas simuladas por LLMs}
 
-O questionário \textit{Pesquisa sobre a rotina de clínicas veterinárias} (Seção~4) foi elaborado no Google Forms e enviado a um grupo de WhatsApp de médicos veterinários. Até o fechamento do prazo de entrega, \textbf{nenhuma resposta foi recebida}, e não havia tempo hábil para uma nova coleta com pessoas reais. \preencher{anexar print do envio no WhatsApp como evidência}
+O questionário \textit{Pesquisa sobre a rotina de clínicas veterinárias} (Seção~4) foi elaborado no Google Forms e enviado a um grupo de WhatsApp de médicos veterinários. Até o fechamento do prazo de entrega, \textbf{nenhuma resposta foi recebida}, e não havia tempo hábil para uma nova coleta com pessoas reais.
 
 Para não deixar a etapa de elicitação sem dados, o grupo decidiu usar modelos de linguagem (LLMs) para \textbf{simular} respostas ao mesmo questionário, a partir de personas. Essa decisão tem três consequências que valem para todo o relatório:
 
 \begin{itemize}
   \item As respostas obtidas dessa forma são sempre identificadas como \textbf{simuladas} (identificadores iniciados em \texttt{SIM-}) e \textbf{nunca} são apresentadas como respostas de stakeholders reais.
   \item Elas não substituem a elicitação com pessoas; funcionam como técnica complementar, ao lado da análise documental de sistemas existentes.
-  \item Requisitos que tenham origem apenas em respostas simuladas recebem estabilidade ``sujeito a mudanças'' e devem ser validados com o Grupo~5, avaliador do trabalho.
+  \item Requisitos que tenham origem apenas em respostas simuladas recebem estabilidade ``sujeito a mudanças''.
 \end{itemize}
 
 \subsection{Ferramentas utilizadas}
@@ -31,7 +31,7 @@ Para não deixar a etapa de elicitação sem dados, o grupo decidiu usar modelos
 
 Claude Code (assistente de programação da Anthropic, modelo Claude Sonnet 5.5)
 & Ajustes no script de simulação, criação do conversor de resultados e dos scripts de validação, execução dos subagentes e conferência da estrutura dos dados.
-& Automatizar a coleta e padronizar o formato dos dados em prazo curto. \\
+& Automatizar a coleta e padronizar o formato dos dados. \\
 \midrule
 Claude Sonnet, Haiku e Opus (executados como subagentes do Claude Code)
 & Responder o questionário no papel de cada persona.
