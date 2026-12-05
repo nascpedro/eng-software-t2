@@ -2,33 +2,89 @@
 
 \instrucao{Etapa 3.3. Apresente os dados sem tratamento, exatamente como foram obtidos (registros de entrevistas e observações, respostas de questionários, ideias do brainstorming, documentos consultados). Informe data, participantes e como cada dado contribuiu para entender o problema e identificar requisitos. Anexe material extenso em apêndice.}
 
-\subsection{Registros das Entrevistas}
-
-\noindent\textbf{Entrevista 1} -- Data: \preencher{dd/mm/aaaa}; entrevistado: \preencher{perfil/função}.
-
-\preencher{Transcrição ou registro das respostas.}
-
 \subsection{Respostas dos Questionários}
 
-\noindent Total de respostas: \preencher{n}.
+\noindent Total de respostas: \preencher{n}. Data da coleta: \preencher{dd/mm/aaaa}.\par
+\preencher{Inserir aqui as respostas brutas coletadas no Google Forms (organizadas por respondente/questão) assim que forem consolidadas no repositório.}
 
-\preencher{Respostas por questão (tabela ou gráfico) ou link para o anexo.}
+\subsection{Benchmarking de Sistemas Consolidados (Análise Documental)}
 
-\subsection{Registros das Observações}
+A análise documental foi conduzida em 05/12/2026 com base na documentação e páginas oficiais de quatro sistemas consolidados: três amplamente adotados no Brasil (\textbf{SimplesVet}~\cite{simplesvet}, \textbf{VetSoft Web}~\cite{vetsoft} e \textbf{Vetus}~\cite{vetus}) e uma referência internacional (\textbf{ezyVet}~\cite{ezyvet}). A Tabela~\ref{tab:benchmarking} sintetiza as funcionalidades verificadas em cada produto, indicando se o recurso aparece no enunciado e qual decisão de escopo foi adotada pelo grupo.
 
-\preencher{Anotações feitas com o formulário da Seção 4.}
+\noindent\textbf{Legenda:} $\checkmark$ = recurso nativo ou módulo oficial; $\circ$ = parcial ou via personalização/integração; -- = não possui no contexto analisado.
 
-\subsection{Sessão de Brainstorming}
+{\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{L{4.5cm} C{1.15cm} C{1.05cm} C{0.95cm} C{1.0cm} C{1.65cm} L{2.65cm}}
+\caption{Benchmarking de sistemas consolidados para clínicas veterinárias}\label{tab:benchmarking}\\
+\toprule
+\textbf{Funcionalidade / Recurso} & \textbf{Simples\-Vet} & \textbf{Vet\-Soft} & \textbf{Vetus} & \textbf{ezy\-Vet} & \textbf{No enunciado?} & \textbf{Decisão} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Funcionalidade / Recurso} & \textbf{Simples\-Vet} & \textbf{Vet\-Soft} & \textbf{Vetus} & \textbf{ezy\-Vet} & \textbf{No enunciado?} & \textbf{Decisão} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
 
-\preencher{Lista de todas as ideias levantadas, sem filtro.}
+Cadastro de animais e tutores
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Sim & \textbf{v1} \\
+\midrule
+Agendamento, remarcação e cancelamento de consultas
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Sim & \textbf{v1} \\
+\midrule
+Prontuário digital em linha do tempo (busca rápida)
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Sim & \textbf{v1} \\
+\midrule
+Registro clínico estruturado no padrão SOAP
+& $\circ$ & $\circ$ & $\circ$ & $\checkmark$ & Sim (implícito) & \textbf{v1} (adotar SOAP) \\
+\midrule
+Prescrição / receituário de medicamentos
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Sim & \textbf{v1} \\
+\midrule
+Controle de vacinas e protocolos de próximas doses
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Sim & \textbf{v1} \\
+\midrule
+Lembretes de vacinação (e-mail, SMS ou WhatsApp)
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Sim & \textbf{v1} (e-mail) / v2 (SMS/WhatsApp) \\
+\midrule
+Controle de acesso e permissões por perfil (RBAC)
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Sim (RNF) & \textbf{v1} \\
+\midrule
+Operação multiusuário simultânea na clínica
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Sim (RNF) & \textbf{v1} \\
+\midrule
+Trilha de atividades / log de auditoria
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Implícito & \textbf{v1 (básico)} \\
+\midrule
+Anexo e armazenamento de laudos e imagens de exames
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Não (só solicitação) & v2 (futuro) \\
+\midrule
+Aplicativo ou portal web para o tutor
+& $\checkmark$ & -- & -- & $\checkmark$ & Não & v2 (futuro) \\
+\midrule
+Controle de internação hospitalar (leitos, plantão, fluidos)
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Não & Fora do escopo \\
+\midrule
+Financeiro, frente de caixa (PDV) e emissão fiscal (NFC-e/NFS-e)
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Não & Fora do escopo \\
+\midrule
+Banho e tosa, hospedagem (\textit{boarding}/hotel) e estoque
+& $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & Não & Fora do escopo \\
+\end{longtable}
+}
 
-\subsection{Documentos Consultados}
-
-\preencher{Documentos e fontes de informação, com o que foi extraído de cada um.}
+\noindent\textbf{Principais achados da análise documental:}
+\begin{itemize}
+  \item \textbf{Estruturação do registro clínico (SOAP e linha do tempo):} Os sistemas brasileiros consolidados (SimplesVet, VetSoft Web e Vetus) organizam o histórico do paciente em \textit{linha do tempo cronológica}, favorecendo a consulta rápida durante o atendimento. Já o ezyVet formaliza nativamente o padrão \textbf{SOAP} (\textit{Subjetivo, Objetivo, Avaliação e Plano}), que se alinha diretamente aos elementos exigidos no enunciado: \textit{Subjetivo} (queixa e sintomas relatados), \textit{Objetivo} (exame físico e achados clínicos), \textit{Avaliação} (diagnósticos) e \textit{Plano} (medicamentos prescritos, exames solicitados e retorno).
+  \item \textbf{Protocolos vacinais e lembretes:} SimplesVet, VetSoft e Vetus utilizam protocolos vacinais (quantidade de doses e intervalo em dias) para calcular automaticamente a próxima data de aplicação e disparar lembretes aos tutores. Como o envio por SMS/WhatsApp costuma depender de pacotes pagos ou APIs externas, decidiu-se priorizar o lembrete por e-mail na v1 e deixar canais pagos para uma versão futura.
+  \item \textbf{Segurança, permissões e concorrência:} Todos os sistemas analisados exigem login individual por colaborador, aplicam controle de acesso por perfil (RBAC) e registram logs de auditoria (quem criou ou alterou registros e quando). Esse padrão apoia diretamente os requisitos não funcionais do enunciado referentes a acesso por função e operação simultânea em múltiplos computadores.
+  \item \textbf{Delimitação de escopo:} Embora os softwares comerciais brasileiros evoluam para ERPs completos (faturamento, emissão de NFC-e, estoque, banho e tosa, hotelzinho e internação), esses módulos extrapolam o problema central descrito no enunciado e foram mantidos fora do escopo da primeira versão.
+\end{itemize}
 
 \subsection{Contribuição dos Dados para os Requisitos}
 
-\begin{longtable}{L{4.2cm} L{4.5cm} L{3.8cm}}
+\begin{longtable}{L{4.2cm} L{5.1cm} L{3.2cm}}
 \caption{Do dado bruto ao requisito}\label{tab:dado-requisito}\\
 \toprule
 \textbf{Dado bruto (fonte)} & \textbf{O que revelou sobre o problema} &
@@ -42,5 +98,24 @@
 \endhead
 \bottomrule
 \endlastfoot
-\preencher{ex.: Entrevista 1, resposta 3} & \preencher{...} & \preencher{RF01} \\
+
+Benchmarking (ezyVet, SimplesVet, VetSoft, Vetus -- prontuário)
+& Consultas rápidas exigem histórico em linha do tempo cronológica, e o registro de sintomas, diagnósticos, prescrições e exames fica mais claro e padronizado no formato SOAP.
+& \preencher{RF de prontuário/SOAP e RNF de desempenho} \\
+\midrule
+Benchmarking (SimplesVet, VetSoft, Vetus -- vacinas e lembretes)
+& O controle manual de retornos gera falhas; protocolos vacinais com cálculo automático da próxima dose e disparo de lembrete garantem continuidade preventiva.
+& \preencher{RF de vacinas e lembretes} \\
+\midrule
+Benchmarking (todos os sistemas -- perfis, contas individuais e log)
+& Uso simultâneo em diferentes computadores exige contas individuais, controle de acesso baseado em papéis (RBAC) e trilha básica de alterações para evitar conflitos e acessos indevidos.
+& \preencher{RNF de acesso/RBAC, concorrência e auditoria} \\
+\midrule
+Benchmarking (módulos comerciais: NFC-e, PDV, estoque, estética, hotel, internação)
+& Evidenciou a fronteira entre o núcleo de atendimento clínico pedido no enunciado e funcionalidades comerciais/hospitalares complexas que devem ficar fora da v1.
+& \preencher{Delimitação de escopo (Seção 6.3)} \\
+\midrule
+\preencher{Questionário (Google Forms)}
+& \preencher{Preencher após consolidação das respostas do Forms}
+& \preencher{RFxx, RNFxx} \\
 \end{longtable}

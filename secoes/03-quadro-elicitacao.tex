@@ -4,8 +4,10 @@
 
 \subsection{Técnicas de Elicitação}
 
-\begin{longtable}{L{2.6cm} L{3.9cm} L{3.9cm} L{2.2cm}}
-\caption{Quadro de elicitação}\label{tab:quadro-elicitacao}\\
+Para a elicitação de requisitos do sistema de gestão de clínica veterinária, o grupo combinou duas técnicas complementares: o \textbf{questionário} (para coletar percepções e dores de diferentes perfis de stakeholders de forma ágil) e a \textbf{análise documental por meio de benchmarking de sistemas consolidados} (para suprir a limitação de profundidade clínica do questionário, trazendo padrões de domínio e critérios objetivos de escopo).
+
+\begin{longtable}{L{2.5cm} L{4.0cm} L{4.0cm} L{2.3cm}}
+\caption{Quadro de elicitação de requisitos}\label{tab:quadro-elicitacao}\\
 \toprule
 \textbf{Técnica} & \textbf{Definição / entendimento} &
 \textbf{Justificativa da escolha} & \textbf{Stakeholders envolvidos} \\
@@ -19,35 +21,20 @@
 \bottomrule
 \endlastfoot
 
-Entrevista
-& \preencher{o que é e como será aplicada}
-& \preencher{por que é adequada à clínica}
-& \preencher{ex.: veterinários, recepção} \\
-\midrule
 Questionário
-& \preencher{definição}
-& \preencher{justificativa}
-& \preencher{ex.: tutores} \\
+& Aplicação de um formulário estruturado (Google Forms) com questões abertas e fechadas, previamente elaboradas, encaminhado a diferentes perfis ligados à clínica para identificar padrões, dificuldades e prioridades em comum.
+& Permite coletar informações de diversas pessoas e papéis distintos de modo agilizado e com baixo custo. Como limitação, o teor mais generalizado das perguntas impede aprofundar detalhes operacionais específicos da rotina clínica.
+& Médicos veterinários, funcionários da clínica, gestores, equipe de desenvolvimento/suporte e tutores. \\
 \midrule
-Observação
-& \preencher{definição}
-& \preencher{justificativa}
-& \preencher{ex.: rotina de atendimento} \\
-\midrule
-Brainstorming
-& \preencher{definição}
-& \preencher{justificativa}
-& \preencher{ex.: grupo, equipe da clínica} \\
-\midrule
-Análise documental
-& \preencher{definição}
-& \preencher{justificativa}
-& \preencher{ex.: fichas, carteirinhas de vacina} \\
+Análise documental (benchmarking de sistemas consolidados)
+& Levantamento estruturado das funcionalidades, fluxos clínicos e controles de acesso documentados em sistemas veterinários consolidados no mercado brasileiro e internacional (SimplesVet, VetSoft Web, Vetus e ezyVet).
+& Complementa diretamente a limitação do questionário ao fornecer vocabulário técnico de domínio (como prontuário em linha do tempo e padrão SOAP), boas práticas de segurança/concorrência e base objetiva para delimitar o que compõe a v1 e o que fica fora do escopo.
+& Equipe de desenvolvimento (análise técnica) e reflexo das necessidades de veterinários, recepção, gestores e tutores. \\
 \end{longtable}
 
 \subsection{Stakeholders}
 
-\begin{longtable}{L{3.2cm} L{5.0cm} L{4.4cm}}
+\begin{longtable}{L{3.2cm} L{5.4cm} L{4.0cm}}
 \caption{Stakeholders do sistema}\label{tab:stakeholders}\\
 \toprule
 \textbf{Stakeholder} & \textbf{Papel / interesse no sistema} &
@@ -62,13 +49,23 @@ Análise documental
 \bottomrule
 \endlastfoot
 
-\preencher{Veterinário} & \preencher{registra consultas, prescrições e exames} & \preencher{técnica(s)} \\
+Médicos veterinários
+& Realizam atendimentos clínicos; precisam consultar rapidamente o histórico dos animais e registrar sintomas, diagnósticos, prescrições, exames solicitados e vacinas aplicadas.
+& Questionário (Google Forms) e análise de fluxos clínicos via benchmarking. \\
 \midrule
-\preencher{Recepcionista} & \preencher{cadastros e agendamentos} & \preencher{técnica(s)} \\
+Funcionários da clínica (recepção, assistência e administrativo)
+& Efetuam cadastro e atualização de animais e tutores, gerenciam agendamentos, remarcações e cancelamentos, e apoiam a rotina operacional sem acesso indevido a dados clínicos restritos.
+& Questionário (Google Forms) e benchmarking de módulos de agenda e permissões. \\
 \midrule
-\preencher{Tutor} & \preencher{recebe lembretes de vacinas} & \preencher{técnica(s)} \\
+Gestores da clínica
+& Supervisionam a operação, definem permissões de acesso por função, acompanham a confiabilidade das informações e priorizam entregas com foco na rotina principal da clínica.
+& Questionário (Google Forms) e benchmarking de controle de acesso e escopo. \\
 \midrule
-\preencher{Gerência / proprietário} & \preencher{controle e acesso às informações} & \preencher{técnica(s)} \\
+Tutores (clientes da clínica)
+& Responsáveis pelos animais; têm interesse em agendamentos organizados, continuidade segura do histórico clínico e recebimento de lembretes úteis sobre próximas doses de vacina.
+& Questionário (Google Forms) e benchmarking de comunicação/lembretes. \\
 \midrule
-\preencher{Outros} & \preencher{...} & \preencher{...} \\
+Equipe de desenvolvimento e suporte
+& Responsável por especificar, construir, implantar e manter o sistema, garantindo desempenho nas consultas, operação simultânea sem conflitos e viabilidade técnica da primeira versão.
+& Questionário (Google Forms) e análise documental (benchmarking). \\
 \end{longtable}
