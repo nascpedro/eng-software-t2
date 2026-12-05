@@ -4,7 +4,9 @@
 
 \subsection{Conflitos Detectados e Resolvidos}
 
-\begin{longtable}{L{1.0cm} L{3.4cm} L{3.4cm} L{3.8cm}}
+Ao cruzar as 10 respostas do questionário com o enunciado do produto e com o benchmarking de sistemas consolidados, foram identificadas seis divergências entre necessidades e expectativas dos stakeholders, consolidadas na Tabela~\ref{tab:conflitos}.
+
+\begin{longtable}{L{0.8cm} L{3.5cm} L{3.1cm} L{5.1cm}}
 \caption{Conflitos entre necessidades dos stakeholders}\label{tab:conflitos}\\
 \toprule
 \textbf{Nº} & \textbf{Conflito / inconsistência} & \textbf{Stakeholders envolvidos} &
@@ -18,16 +20,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-C1 & \preencher{descrição} & \preencher{quem diverge} & \preencher{alternativa adotada} \\
+
+C1
+& Inclusão de controle financeiro, caixa, cobrança e fornecedores vs.\ escopo exclusivamente clínico do enunciado.
+& Gestores e recepção vs.\ enunciado e equipe de desenvolvimento.
+& Manter módulo financeiro, PDV, estoque e emissão fiscal (NFC-e/NFS-e) fora do escopo da v1 (RF13), conforme delimitado no benchmarking; o prontuário registrará apenas os procedimentos executados para conferência externa. \\
+\midrule
+C2
+& Envio automático de lembretes de vacina na v1 vs.\ adiamento para versão futura (8 de 10 respondentes sugeriram adiar em Q11).
+& Tutores e enunciado vs.\ desenvolvedores, recepção, gestores e veterinárias.
+& Manter na v1 o lembrete automático básico por e-mail (RF07), atendendo ao enunciado e aos tutores sem gerar tarefa manual no balcão, limitado a 1--2 avisos por dose e sem propaganda; canais pagos (WhatsApp/SMS) ficam para v2 (RF10). \\
+\midrule
+C3
+& Controle rigoroso de permissões e campos completos vs.\ agilidade operacional sem burocracia durante consultas e balcão.
+& Desenvolvedores vs.\ veterinárias, recepção e gestores.
+& Adotar RBAC enxuto com três perfis claros (Veterinário, Recepção e Gestor -- RF08), prontuário SOAP com poucos campos obrigatórios (RF04, RNF04) e auditoria automática transparente ao usuário (RF09). \\
+\midrule
+C4
+& Prioridade número~1 divergente (Q10): cadastro (devs), agenda sem conflito (recepção, gestores e tutores) e histórico/prontuário (veterinárias).
+& Todos os cinco perfis de stakeholders.
+& Estruturar a v1 como núcleo mínimo integrado entregando os três pilares em sequência de dependência técnica (Cadastro $\rightarrow$ Agenda $\rightarrow$ Prontuário/Histórico $\rightarrow$ Vacinas/Lembretes), atendendo a dor central de cada perfil. \\
+\midrule
+C5
+& Adoção de aplicativo ou portal do tutor (presente em SimplesVet e ezyVet) vs.\ rejeição explícita dos clientes a instalar app ou criar conta/senha (Q4 e Q11).
+& Benchmark de mercado vs.\ tutores.
+& Classificar aplicativo/portal do tutor como fora do escopo (RF14) e priorizar confirmações e lembretes diretos sem login (RF03, RF07), preservando atendimento humano para urgências. \\
+\midrule
+C6
+& Facilidade para corrigir/desfazer erros no balcão (Q11) vs.\ integridade e imutabilidade dos registros clínicos (Q5, Q7 e Q11).
+& Recepção vs.\ médicas veterinárias e desenvolvedores.
+& Permitir edição, remarcação e cancelamento ágeis de cadastros e agendamentos pela recepção (RF01, RF02), mas impedir exclusão física de registros clínicos, exigindo adendos com trilha de auditoria de autor e data/hora (RF09). \\
 \end{longtable}
 
 \subsection{Classificação dos Requisitos}
 
 \instrucao{Classifique cada requisito em: tipo (funcional ou não funcional); prioridade (alta, média ou baixa), considerando valor de negócio, urgência, risco, dependências e custo/esforço; obrigatoriedade (obrigatório, importante, desejável ou fora do escopo atual); estabilidade (estável ou sujeito a mudanças).}
 
-\noindent\textbf{Critérios de prioridade adotados:} \preencher{explique como valor de negócio, urgência, risco, dependências e custo/esforço foram ponderados.}
+\noindent\textbf{Critérios de prioridade adotados:} A prioridade de cada requisito (\textbf{Alta}, \textbf{Média} ou \textbf{Baixa}) foi definida pela combinação de cinco fatores: \textit{valor de negócio} (alinhamento direto ao enunciado e às dores mais citadas na Q3/Q10), \textit{urgência} (impacto imediato no atendimento diário), \textit{risco} (consequência operacional, clínica ou de perda de dados caso o requisito falhe ou fique ausente), \textit{dependências} (pré-requisito estrutural para outros módulos, como cadastro e RBAC) e \textit{custo/esforço} (viabilidade técnica e financeira na v1, evitando integrações pagas ou módulos de ERP). Quanto à obrigatoriedade, adotaram-se as categorias \textit{Obrig.} (obrigatório), \textit{Import.} (importante), \textit{Desej.} (desejável) e \textit{Fora esc.} (fora do escopo atual); quanto à estabilidade, \textit{Estável} ou \textit{Mutável} (sujeito a mudanças).
 
-\begin{longtable}{L{1.3cm} L{6.2cm} C{1.1cm} C{1.6cm} C{1.3cm} C{0.9cm}}
+\begin{longtable}{L{1.15cm} L{6.25cm} C{1.1cm} C{1.6cm} C{1.35cm} C{0.95cm}}
 \caption{Requisitos funcionais classificados}\label{tab:class-rf}\\
 \cabecalhoreq
 \endfirsthead
@@ -35,11 +66,37 @@ C1 & \preencher{descrição} & \preencher{quem diverge} & \preencher{alternativa
 \endhead
 \bottomrule
 \endlastfoot
-RF01 & \preencher{descrição} & \preencher{Alta} & \preencher{Obrig.} & \preencher{Estável} & \preencher{Sim} \\
-RF02 & \preencher{descrição} & \preencher{Média} & \preencher{Import.} & \preencher{Mutável} & \preencher{Não} \\
+
+RF01 & O sistema deve permitir cadastrar, consultar, atualizar e inativar dados de tutores e de seus animais (suportando múltiplos animais por tutor), prevenindo cadastros duplicados. & Alta & Obrig. & Estável & Sim \\
+\midrule
+RF02 & O sistema deve permitir agendar, remarcar e cancelar consultas por profissional e horário, bloqueando automaticamente conflitos de horário. & Alta & Obrig. & Estável & Sim \\
+\midrule
+RF03 & O sistema deve enviar confirmação de agendamento, remarcação e cancelamento ao tutor sem exigir criação de conta ou instalação de aplicativo. & Alta & Import. & Mutável & Sim \\
+\midrule
+RF04 & O sistema deve permitir registrar a consulta no formato SOAP enxuto (sintomas/queixa, achados do exame, diagnósticos, medicamentos prescritos, exames solicitados e retorno) e alertas clínicos (alergias/temperamento). & Alta & Obrig. & Estável & Sim \\
+\midrule
+RF05 & O sistema deve exibir o histórico unificado do animal em linha do tempo cronológica (consultas, prescrições, exames solicitados, vacinas e alertas), com busca por tutor ou animal. & Alta & Obrig. & Estável & Sim \\
+\midrule
+RF06 & O sistema deve controlar vacinas aplicadas e calcular automaticamente a data da próxima dose conforme protocolo vacinal configurado. & Alta & Obrig. & Estável & Sim \\
+\midrule
+RF07 & O sistema deve enviar lembretes automáticos de vacinação por e-mail aos tutores contendo nome do animal, vacina, data prevista e orientação de contato, limitados a 1--2 avisos por dose. & Média & Obrig. & Mutável & Sim \\
+\midrule
+RF08 & O sistema deve gerenciar contas individuais e perfis de acesso (Veterinário, Recepção e Gestor), restringindo visualização e edição de dados conforme a função. & Alta & Obrig. & Estável & Sim \\
+\midrule
+RF09 & O sistema deve registrar automaticamente trilha básica de auditoria (autor, data e hora) nas criações e alterações de registros clínicos, impedindo exclusão física. & Média & Import. & Estável & Sim \\
+\midrule
+RF10 & O sistema deve integrar o envio automático de lembretes e confirmações via WhatsApp e SMS. & Média & Desej. & Mutável & Não \\
+\midrule
+RF11 & O sistema deve permitir anexar e armazenar laudos em PDF e imagens de exames ao prontuário do animal. & Baixa & Desej. & Estável & Não \\
+\midrule
+RF12 & O sistema deve gerar relatórios gerenciais de atendimentos, faltas e taxa de retorno após lembretes de vacina. & Baixa & Desej. & Mutável & Não \\
+\midrule
+RF13 & O sistema deve oferecer gestão financeira, controle de caixa, fornecedores, estoque e emissão de NFC-e/NFS-e. & Baixa & Fora esc. & Mutável & Não \\
+\midrule
+RF14 & O sistema deve oferecer controle de internação hospitalar, banho e tosa, hospedagem (\textit{boarding}) e aplicativo/portal do tutor. & Baixa & Fora esc. & Mutável & Não \\
 \end{longtable}
 
-\begin{longtable}{L{1.3cm} L{6.2cm} C{1.1cm} C{1.6cm} C{1.3cm} C{0.9cm}}
+\begin{longtable}{L{1.25cm} L{6.15cm} C{1.1cm} C{1.6cm} C{1.35cm} C{0.95cm}}
 \caption{Requisitos não funcionais classificados}\label{tab:class-rnf}\\
 \cabecalhoreq
 \endfirsthead
@@ -47,14 +104,27 @@ RF02 & \preencher{descrição} & \preencher{Média} & \preencher{Import.} & \pre
 \endhead
 \bottomrule
 \endlastfoot
-RNF01 & \preencher{descrição mensurável} & \preencher{Alta} & \preencher{Obrig.} & \preencher{Estável} & \preencher{Sim} \\
+
+RNF01 & \textbf{Desempenho:} As consultas ao histórico unificado do animal devem responder em até 2~segundos para 95\% das requisições, exibindo alertas e atendimentos recentes na primeira tela. & Alta & Obrig. & Estável & Sim \\
+\midrule
+RNF02 & \textbf{Concorrência:} O sistema deve operar simultaneamente em diferentes computadores da clínica, garantindo transações atômicas na agenda e detecção de edição concorrente para evitar sobrescrita de dados. & Alta & Obrig. & Estável & Sim \\
+\midrule
+RNF03 & \textbf{Segurança e privacidade (LGPD):} O acesso deve exigir login individual com senha armazenada em hash seguro, autorização por perfil (RBAC) e registro de consentimento do tutor para contato. & Alta & Obrig. & Estável & Sim \\
+\midrule
+RNF04 & \textbf{Usabilidade:} Os fluxos de agendamento e registro de consulta devem minimizar campos obrigatórios e permitir correção rápida de erros operacionais na recepção, sem atrasar o atendimento. & Alta & Import. & Estável & Sim \\
+\midrule
+RNF05 & \textbf{Confiabilidade:} A base de dados deve contar com rotina de backup automático diário e procedimento documentado de recuperação de falhas, preservando o histórico clínico. & Média & Import. & Estável & Sim \\
+\midrule
+RNF06 & \textbf{Disponibilidade e acesso:} O sistema deve operar via navegador web com disponibilidade mínima de 99\% em horário comercial, dispensando instalação local complexa nas estações da clínica. & Média & Import. & Estável & Sim \\
 \end{longtable}
 
 \subsection{Escopo e Priorização da Primeira Versão}
 
-\noindent\textbf{Requisitos da versão 1:} \preencher{lista de IDs e justificativa com base na classificação acima.}
+\noindent\textbf{Requisitos da versão 1:} A primeira versão (v1) será composta pelos requisitos funcionais \textbf{RF01 a RF09} e pelos requisitos não funcionais \textbf{RNF01 a RNF06}. Essa seleção cobre integralmente todas as funcionalidades e restrições exigidas no enunciado (cadastro, agenda sem conflito, prontuário SOAP com histórico rápido, controle de vacinas com lembretes, acesso por perfil e uso simultâneo) e atende às dores prioritárias relatadas pelos cinco perfis de stakeholders, mantendo baixo custo de implantação e arquitetura preparada para evolução.
 
-\begin{longtable}{L{1.6cm} L{6.0cm} L{4.9cm}}
+A Tabela~\ref{tab:fora-v1} apresenta os requisitos não contemplados na primeira versão e a justificativa para adiamento ou exclusão do escopo.
+
+\begin{longtable}{L{1.4cm} L{5.4cm} L{5.7cm}}
 \caption{Requisitos fora da primeira versão}\label{tab:fora-v1}\\
 \toprule
 \textbf{ID} & \textbf{Requisito} & \textbf{Justificativa / versão futura} \\
@@ -66,5 +136,24 @@ RNF01 & \preencher{descrição mensurável} & \preencher{Alta} & \preencher{Obri
 \endhead
 \bottomrule
 \endlastfoot
-\preencher{RFxx} & \preencher{...} & \preencher{...} \\
+
+RF10
+& Integração de lembretes e confirmações via WhatsApp e SMS.
+& Envolve contratação de APIs/pacotes pagos de mensageria e maior esforço de integração; a necessidade essencial já é atendida por e-mail na v1 (RF03, RF07). Previsto para \textbf{v2}. \\
+\midrule
+RF11
+& Anexo e armazenamento de laudos em PDF e imagens de exames.
+& O enunciado exige o registro de exames solicitados (coberto em RF04), mas não armazenamento de arquivos/DICOM, que aumenta custo de infraestrutura. Previsto para \textbf{v2}. \\
+\midrule
+RF12
+& Relatórios gerenciais de atendimentos, faltas e retorno de lembretes.
+& Desejável para gestores, porém não essencial para estabilizar o atendimento clínico inicial e apontado como adiável em Q11. Previsto para \textbf{v2}. \\
+\midrule
+RF13
+& Módulo financeiro, caixa, fornecedores, estoque e emissão fiscal (NFC-e/NFS-e).
+& \textbf{Fora do escopo atual:} exige integrações fiscais complexas (certificado digital, tributação municipal/estadual) e extrapola o foco de atendimento clínico do enunciado. \\
+\midrule
+RF14
+& Internação hospitalar, banho e tosa, hospedagem (\textit{boarding}) e aplicativo/portal do tutor.
+& \textbf{Fora do escopo atual:} módulos de ERP/pet shop não constam no enunciado, e o aplicativo/portal com login foi explicitamente rejeitado pelos tutores no questionário (Q4 e Q11). \\
 \end{longtable}
