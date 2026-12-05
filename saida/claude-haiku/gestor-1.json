@@ -1,0 +1,64 @@
+{
+  "respostas": [
+    {
+      "id": "Q1",
+      "resposta": "Sou gestor da clínica há cerca de seis anos, cuidando de finanças, equipe e contratação de fornecedores. Não atuo na parte clínica veterinária.",
+      "valor": "Gestor(a) da clínica"
+    },
+    {
+      "id": "Q2",
+      "resposta": "A recepção atende ligações e pessoas no balcão, consulta a agenda compartilhada (uma planilha, com alguns recados em papel) e cadastra tutor e animal em outra planilha quando são clientes novos. Depois o veterinário atende e registra a consulta em fichas separadas, e a cobrança sai da recepção no fim do dia. Eu só enxergo tudo isso no fechamento, quando junto as anotações e conferimos o que foi pago.",
+      "valor": null
+    },
+    {
+      "id": "Q3",
+      "resposta": "Os dados ficam espalhados entre agenda, planilha de cadastro, fichas e caixa, então para entender como a clínica está preciso juntar tudo na mão. Isso faz cancelamentos passarem despercebidos, horários ficarem vazios sem que eu perceba e gera dúvida sobre quem deveria ter avisado o tutor de uma vacina. Não quero dezenas de indicadores; quero saber rápido se a agenda está cheia e se há algo atrasado.",
+      "valor": null
+    },
+    {
+      "id": "Q4",
+      "resposta": "O cadastro é feito pela recepção na planilha, e às vezes o mesmo tutor aparece duas vezes, com o nome escrito de outro jeito ou com telefone desatualizado. Marcações, remarcações e cancelamentos chegam por telefone ou WhatsApp e são anotados na agenda compartilhada, muitas vezes sem indicar quem fez a alteração. O cancelamento é o que mais se perde, porque não existe um jeito padrão de registrá-lo.",
+      "valor": null
+    },
+    {
+      "id": "Q5",
+      "resposta": "Pelo que chega até mim, o veterinário registra o motivo da consulta, o que foi examinado, peso, procedimentos, medicamentos prescritos e o retorno combinado. O que precisa ser encontrado rápido é o histórico de vacinas, cirurgias anteriores, alergias conhecidas e a evolução do peso. Não sei quais campos clínicos são obrigatórios; isso cabe ao veterinário definir.",
+      "valor": null
+    },
+    {
+      "id": "Q6",
+      "resposta": "Hoje as próximas doses ficam na memória da recepção ou num caderno, e os lembretes são mandados manualmente pelo WhatsApp quando alguém se lembra, o que nem sempre acontece. Um lembrete seria útil se chegasse alguns dias antes, dissesse o nome do animal, a vacina e a data, e permitisse confirmar ou pedir remarcação. Não sei estimar o custo de envio automático, então precisaria de uma previsão antes de decidir.",
+      "valor": null
+    },
+    {
+      "id": "Q7",
+      "resposta": "A recepção precisa consultar e alterar a agenda, o cadastro de tutores e animais e registrar pagamentos. O veterinário precisa do histórico clínico e da agenda do próprio dia, mas não de dados financeiros. Eu, como gestor, preciso ver o financeiro, os fornecedores e a escala da equipe. Restringiria o financeiro e a contratação de fornecedores a quem administra, mas a divisão exata de perfis eu preciso alinhar com a equipe.",
+      "valor": null
+    },
+    {
+      "id": "Q8",
+      "resposta": "Acontece na recepção, quando duas pessoas remarcam o mesmo horário pela planilha, e quando o veterinário está com a ficha aberta enquanto a recepção precisa do mesmo cadastro. O problema é agendar duas vezes no mesmo horário ou sobrescrever uma informação sem saber quem mudou. Não sei como isso deveria ser resolvido tecnicamente.",
+      "valor": null
+    },
+    {
+      "id": "Q9",
+      "resposta": "Escolhi as entregas que resolvem a rotina da recepção e do atendimento. Lembretes de vacina e controle de acesso podem esperar, e o uso simultâneo só se torna prioridade enquanto a agenda continuar compartilhada por várias pessoas.",
+      "valor": [
+        "Cadastrar e atualizar dados de animais e tutores",
+        "Agendar, remarcar e cancelar consultas",
+        "Consultar o histórico dos animais",
+        "Controlar vacinas aplicadas e próximas doses"
+      ]
+    },
+    {
+      "id": "Q10",
+      "resposta": "Escolheria o agendamento com o cadastro integrado. É onde mais perco dinheiro com horários vazios e cancelamentos não avisados, e todo o resto depende de saber quem é o tutor e qual animal está marcado.",
+      "valor": null
+    },
+    {
+      "id": "Q11",
+      "resposta": "Lembretes automáticos de vacina, controle detalhado de acesso por função e relatórios financeiros podem ficar para depois, desde que eu tenha um resumo simples e mensal. Não identifico outra regra crítica fora da lista, mas espero que cancelamentos fiquem registrados desde a primeira versão, mesmo que o restante demore.",
+      "valor": null
+    }
+  ]
+}

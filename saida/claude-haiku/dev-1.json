@@ -1,0 +1,66 @@
+{
+  "respostas": [
+    {
+      "id": "Q1",
+      "resposta": "Sou profissional de desenvolvimento, com cerca de cinco anos em sistemas de gestão. Participo da análise e da implementação, mas conheço pouco a rotina específica de clínicas veterinárias, então prefiro validar cada regra com quem vive essa rotina.",
+      "valor": "Profissional de desenvolvimento ou suporte"
+    },
+    {
+      "id": "Q2",
+      "resposta": "Não acompanho o atendimento no dia a dia, então tenho só uma visão indireta, vinda de levantamentos e conversas com a equipe. Pelo que me foi passado, o fluxo começa no cadastro do tutor e do animal, passa pela consulta e pode envolver vacinas. Ainda não sei em detalhe como cada etapa acontece hoje, e isso precisa ser confirmado com a equipe clínica e com a gestão.",
+      "valor": null
+    },
+    {
+      "id": "Q3",
+      "resposta": "Minha maior dificuldade é que ainda não tenho as regras de negócio claras. Por exemplo: quais dados são obrigatórios no cadastro, quem pode cancelar ou remarcar uma consulta e com que antecedência, e o que conta como um registro válido de consulta. Sem essas respostas, qualquer modelo que eu propusesse seria uma suposição.",
+      "valor": null
+    },
+    {
+      "id": "Q4",
+      "resposta": "Não sei como isso é feito hoje: não tenho informação se o processo é em papel, planilha ou algum sistema atual. Para entender a necessidade, eu precisaria saber se um animal pode ter mais de um tutor, quais campos são indispensáveis no cadastro e como a recepção trata cancelamentos e remarcações, por exemplo se há prazo mínimo ou motivo obrigatório. Essas decisões dependem da recepção e da gestão.",
+      "valor": null
+    },
+    {
+      "id": "Q5",
+      "resposta": "Não sei dizer com segurança o que os veterinários consideram obrigatório registrar em cada consulta; esse conteúdo clínico deve ser definido por eles. Do lado do sistema, o que me preocupa é conseguir buscar o histórico por animal, por data e por profissional, e garantir que uma correção não apague o registro anterior. Um exemplo seria poder ver todas as aplicações de vacina de um animal em ordem cronológica, com quem atendeu.",
+      "valor": null
+    },
+    {
+      "id": "Q6",
+      "resposta": "Não sei como o acompanhamento é feito hoje. Imagino que um lembrete útil precise trazer o nome do animal, a vacina, a data prevista e um contato atualizado do tutor, mas o intervalo entre doses e o texto da mensagem precisam vir da equipe veterinária, não de mim. Um lembrete enviado para o contato errado seria um problema sério, então eu precisaria de uma regra clara sobre como o contato é atualizado.",
+      "valor": null
+    },
+    {
+      "id": "Q7",
+      "resposta": "Ainda não tenho a lista de funções da clínica, então não consigo afirmar quem precisa de quê. Minha preocupação é separar quem consulta dados clínicos, quem altera cadastros e quem pode corrigir um registro já salvo, além de manter rastreável quem fez cada alteração. Restringir o acesso ao histórico clínico e aos dados pessoais dos tutores me parece importante, mas os perfis precisam ser definidos pela gestão.",
+      "valor": null
+    },
+    {
+      "id": "Q8",
+      "resposta": "Não sei com precisão, porque não sei quantos postos de trabalho a clínica usa ao mesmo tempo. Imagino a recepção e um veterinário mexendo na mesma agenda ou no mesmo cadastro, e o problema típico seria dois agendamentos no mesmo horário ou uma alteração sobrescrevendo outra sem aviso. Preciso confirmar isso na prática antes de decidir como tratar.",
+      "valor": null
+    },
+    {
+      "id": "Q9",
+      "resposta": "Para a primeira versão, eu priorizaria o núcleo que sustenta os outros: cadastro, agenda, registro de consultas, histórico, controle de vacinas e controle de acesso por função. Deixei de fora o envio de lembretes e o uso simultâneo em vários computadores, não porque sejam irrelevantes, mas porque dependem de canais e de uma estrutura de equipamentos que ainda não conheço. A ordem final depende da gestão.",
+      "valor": [
+        "Cadastrar e atualizar dados de animais e tutores",
+        "Agendar, remarcar e cancelar consultas",
+        "Registrar informações das consultas",
+        "Consultar o histórico dos animais",
+        "Controlar vacinas aplicadas e próximas doses",
+        "Controlar o acesso às informações de acordo com a função"
+      ]
+    },
+    {
+      "id": "Q10",
+      "resposta": "Eu escolheria o cadastro de animais e tutores com regras claras, incluindo identificação única do animal e do tutor. Quase tudo depende disso: a agenda, o histórico e os lembretes. Se esses dados nascerem com erro ou duplicados, as outras funções herdam o problema e fica difícil corrigir depois.",
+      "valor": null
+    },
+    {
+      "id": "Q11",
+      "resposta": "Acho que o envio automático de lembretes por canais como SMS, e-mail ou WhatsApp, a integração com outros sistemas e os relatórios gerenciais podem ficar para uma versão futura, desde que a gestão confirme que isso não é urgente. Também não considero indispensável o uso simultâneo se a clínica trabalhar com um único computador. Não quero deixar de fora o controle de acesso e o registro de quem alterou cada informação, que considero necessários desde o início.",
+      "valor": null
+    }
+  ]
+}
