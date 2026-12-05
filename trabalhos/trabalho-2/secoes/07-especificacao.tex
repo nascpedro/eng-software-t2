@@ -1,0 +1,91 @@
+\section{Documento de Especificação de Requisitos de Software}
+
+\instrucao{Etapa 3.5. Os requisitos devem ser claros, objetivos, consistentes, verificáveis e sem ambiguidade. Evite termos vagos como ``rápido'' ou ``simultâneo'' sem número (ex.: ``consulta ao histórico em até 2 s para 95\% das requisições'').}
+
+\subsection{Introdução e Objetivo do Sistema}
+
+\preencher{Finalidade do sistema e do documento.}
+
+\subsection{Escopo e Descrição Geral da Solução}
+
+\preencher{O que o sistema faz e o que não faz; visão geral dos módulos (cadastros, agenda, prontuário, vacinas, acessos).}
+
+\subsection{Stakeholders e Perfis de Usuário}
+
+\begin{longtable}{L{3.2cm} L{5.3cm} L{4.0cm}}
+\toprule
+\textbf{Perfil} & \textbf{Descrição e permissões de acesso} & \textbf{Stakeholder(s)} \\
+\midrule
+\preencher{...} & \preencher{...} & \preencher{...} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Necessidades dos Stakeholders}
+
+\begin{longtable}{L{1.3cm} L{8.0cm} L{3.2cm}}
+\toprule
+\textbf{ID} & \textbf{Necessidade} & \textbf{Origem (stakeholder)} \\
+\midrule
+N01 & \preencher{...} & \preencher{...} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Requisitos Funcionais}
+
+\begin{longtable}{L{1.3cm} L{8.2cm} L{3.0cm}}
+\toprule
+\textbf{ID} & \textbf{Descrição} & \textbf{Critério de verificação} \\
+\midrule
+RF01 & \preencher{O sistema deve ...} & \preencher{como testar} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Requisitos Não Funcionais}
+
+\noindent\preencher{Agrupe por categoria: desempenho, segurança/LGPD, usabilidade, disponibilidade, concorrência, etc.}
+
+\begin{longtable}{L{1.5cm} L{2.4cm} L{5.0cm} L{3.6cm}}
+\toprule
+\textbf{ID} & \textbf{Categoria} & \textbf{Descrição} & \textbf{Critério de verificação} \\
+\midrule
+RNF01 & \preencher{Desempenho} & \preencher{...} & \preencher{métrica} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Matriz de Rastreabilidade: Stakeholders, Necessidades e Requisitos}
+
+\begin{longtable}{L{3.2cm} L{2.2cm} L{3.4cm} L{3.7cm}}
+\caption{Rastreabilidade stakeholder $\rightarrow$ necessidade $\rightarrow$ requisito}\label{tab:rastreabilidade}\\
+\toprule
+\textbf{Stakeholder} & \textbf{Necessidade} & \textbf{Requisitos funcionais} & \textbf{Requisitos não funcionais} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Stakeholder} & \textbf{Necessidade} & \textbf{Requisitos funcionais} & \textbf{Requisitos não funcionais} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\preencher{...} & N01 & \preencher{RF01, RF02} & \preencher{RNF01} \\
+\end{longtable}
+
+\subsection{Matriz de Rastreabilidade das Dependências entre Requisitos}
+
+\noindent Marque com \texttt{X} quando a linha depende da coluna.
+
+\begin{table}[H]
+\centering
+\caption{Dependências entre requisitos}\label{tab:dependencias}
+\begin{tabular}{c|cccc}
+ & \textbf{RF01} & \textbf{RF02} & \textbf{RF03} & \textbf{RF04} \\
+\hline
+\textbf{RF01} & -- & & & \\
+\textbf{RF02} & \preencher{X} & -- & & \\
+\textbf{RF03} & & & -- & \\
+\textbf{RF04} & & & & -- \\
+\end{tabular}
+\end{table}
+
+\subsection{Priorização e Composição da Primeira Versão}
+
+\noindent\preencher{Resumo final: requisitos da V1, em ordem de prioridade, consistente com a Seção 6.3.}
