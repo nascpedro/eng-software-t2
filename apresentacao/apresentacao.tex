@@ -1,0 +1,82 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{graphicx}
+
+\graphicspath{{recortes/}}
+
+% Visual simples: fundo branco, uma cor de destaque
+\definecolor{destaque}{RGB}{37,99,235}
+\usetheme{default}
+\setbeamercolor{structure}{fg=destaque}
+\setbeamercolor{frametitle}{fg=destaque}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\footnotesize\insertframenumber/5\hspace{1em}\vspace{0.5em}}
+\setbeamertemplate{itemize items}[circle]
+\setbeamersize{text margin left=0.6cm,text margin right=0.6cm}
+
+% Slide de tela: imagem grande à esquerda; requisito e pergunta à direita
+\newcommand{\slidetela}[4]{% titulo, imagem, requisitos, pergunta
+  \begin{frame}{#1}
+    \begin{minipage}[c]{0.68\textwidth}
+      \fbox{\includegraphics[width=\linewidth]{#2}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.28\textwidth}
+      {\small Requisitos}\\[-1pt]
+      {\large\bfseries\color{destaque}#3}\\[1.4em]
+      {\small Para validar}\\[-1pt]
+      {\large #4}
+    \end{minipage}
+  \end{frame}}
+
+\title{Gestão de Clínica Veterinária}
+\subtitle{Requisitos e protótipo da versão 1}
+\author{Grupo 2: Eduardo, Pedro Eugênio e Renan}
+\date{Validação com o Grupo 5}
+
+\begin{document}
+
+% ------------------------------------------------------------------ 1
+\begin{frame}{Versão 1 do sistema}
+\begin{columns}[T]
+  \begin{column}{0.53\textwidth}
+    \textbf{Como levantamos}
+    \begin{itemize}\setlength{\itemsep}{2pt}
+      \item Análise de sistemas existentes
+      \item Questionário com 11 perguntas, enviado a veterinários: \textbf{nenhuma resposta} no prazo
+      \item Para suprir a falta, o mesmo questionário foi respondido por \textbf{LLMs}, em 5 personas (veterinário, recepção, gestor, desenvolvimento e tutor) e 5 modelos: 35 execuções válidas
+    \end{itemize}
+    \vspace{0.3em}
+    {\small\alert{Essas respostas são simuladas, não de pessoas reais.} Requisitos que vêm só delas ficam como \textbf{sujeitos a mudanças}, e é isso que queremos validar com vocês.}
+  \end{column}
+  \begin{column}{0.43\textwidth}
+    \textbf{Escopo da v1}
+    \begin{itemize}\setlength{\itemsep}{0pt}
+      \item RF01 Cadastro
+      \item RF02 Agenda
+      \item RF03 Confirmação por e-mail
+      \item RF04 Consulta (SOAP)
+      \item RF05 Histórico
+      \item RF06 Vacinas
+      \item RF07 Lembrete por e-mail
+      \item RF08 Perfis de acesso
+      \item RF09 Auditoria
+    \end{itemize}
+    {\small + 6 requisitos não funcionais}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 2 a 5
+\slidetela{Agenda}{agenda.png}{RF02}{Falta algo para a recepção?}
+
+\slidetela{Cadastro}{tutores_animais.png}{RF01}{Os campos bastam?}
+
+\slidetela{Consulta}{consulta.png}{RF04, RF05}{Quatro campos SOAP são suficientes?}
+
+\slidetela{Vacinas}{vacinas.png}{RF06, RF07}{Lembrete por e-mail fica na v1?}
+
+\end{document}
