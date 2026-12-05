@@ -3,7 +3,7 @@ Execução inválida: Q9 sem opção marcada, ou 3+ respostas abertas vazias/cur
 Idempotente: pode rodar de novo."""
 import csv, json, pathlib, collections
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-q = {p["id"]: p for p in json.loads((RAIZ / "src/questionario.json").read_text(encoding="utf-8"))}
+q = {p["id"]: p for p in json.loads((RAIZ / "questionario.json").read_text(encoding="utf-8"))}
 caminho = RAIZ / "saida/respostas.csv"
 rows = list(csv.DictReader(open(caminho, encoding="utf-8")))
 motivos = collections.defaultdict(list)

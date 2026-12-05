@@ -4,7 +4,7 @@ import csv, json, pathlib
 from datetime import datetime, timezone
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-perguntas = json.loads((RAIZ / "src/questionario.json").read_text(encoding="utf-8"))
+perguntas = json.loads((RAIZ / "questionario.json").read_text(encoding="utf-8"))
 info = {p["id"]: p for p in perguntas}
 Q1_ESPERADA = {"veterinario": 0, "funcionario": 1, "gestor": 2, "dev": 3, "tutor": 4}
 # pasta em saida/  ->  (provedor no ID, descrição do modelo)

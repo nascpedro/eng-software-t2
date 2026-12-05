@@ -1,0 +1,216 @@
+% --------------------------------------------------------------------- %
+% Apresentação final -- Trabalho 2 de Engenharia de Software (ICSE30)    %
+% Baseada no modelo de apresentações da UTFPR Curitiba (if-beamer).      %
+% Versão enxuta: ~12 slides de conteúdo para até 10 minutos.             %
+% --------------------------------------------------------------------- %
+
+\documentclass{if-beamer}
+
+% --------------------------------------------------- %
+%                  Presentation info                  %
+% --------------------------------------------------- %
+\title[Gestão de Clínica Veterinária]{\textbf{Gestão de Clínica Veterinária}}
+\subtitle{Trabalho 2 -- Engenharia de Requisitos}
+\author[Grupo 2]{\large \negrito{Eduardo Vinicius Dias, Pedro Eugênio Marin do Nascimento e Renan Oliveira}}
+\institute[UTFPR]{
+    \small \textit{Universidade Tecnológica Federal do Paraná} \\
+    \textit{Engenharia de Software (ICSE30-S71) -- Grupo avaliador: Grupo 5}
+}
+\date{\today}
+\logo{
+\includegraphics[width=1.3cm]{figuras/logoUTFPR.png}
+}
+\subject{Engenharia de Requisitos -- Gestão de Clínica Veterinária}
+\graphicspath{{figuras/}}
+
+% Sem slides divisórios de seção (economiza tempo); a barra de navegação do topo continua.
+\AtBeginSection[]{}
+
+% Coluna com texto alinhado à esquerda (evita espaços grandes do texto justificado)
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Marcador de conteúdo pendente
+\newcommand{\pendente}[1]{\textcolor{carnelian}{\textit{[#1]}}}
+
+% Slide de tela do protótipo
+\newcommand{\tela}[3]{% titulo, imagem, legenda
+  \begin{frame}{Protótipo: #1}
+    \centering
+    \fbox{\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{#2}}\\[4pt]
+    {\small #3}
+  \end{frame}}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Produto}
+
+\begin{frame}{O produto}
+  Sistema para a clínica gerenciar o atendimento dos animais:
+  \begin{itemize}
+    \item Cadastro de animais e tutores, e agenda de consultas
+    \item Registro da consulta e histórico do animal
+    \item Vacinas, com lembretes aos tutores
+    \item Acesso por função e uso em vários computadores
+  \end{itemize}
+
+  \vspace{0.6em}
+  \begin{block}{Objetivo do trabalho}
+    Percorrer a Engenharia de Requisitos: elicitação, análise, especificação, verificação e validação.
+  \end{block}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Elicitação}
+
+\begin{frame}{Como levantamos os requisitos}
+  \begin{block}{Benchmarking}
+    SimplesVet, VetSoft, Vetus e ezyVet: funcionalidades, padrão SOAP e limites de escopo.
+  \end{block}
+
+  \begin{alertblock}{Questionário}
+    11 perguntas, enviado a um grupo de veterinários: \textbf{nenhuma resposta}.
+  \end{alertblock}
+
+  \begin{exampleblock}{Simulação com LLMs}
+    O mesmo questionário respondido por 5 personas (veterinária, recepção, gestão, desenvolvimento e tutor) em 5 modelos: \textbf{35 execuções válidas}.\\
+    Não são pessoas reais: requisitos que vêm só daqui ficam \textbf{sujeitos a mudanças}.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Entregas mais úteis na v1 (Q9, respostas simuladas)}
+  \centering
+  \begin{tikzpicture}[x=0.16cm,y=0.62cm]
+    \foreach \v/\l [count=\i] in {
+      33/{Consultar o histórico},
+      29/{Agendar, remarcar e cancelar},
+      24/{Cadastrar animais e tutores},
+      19/{Registrar a consulta},
+      16/{Uso simultâneo},
+      16/{Controlar vacinas},
+      14/{Acesso por função},
+      11/{Lembretes de vacina}} {
+      \fill[mainColor1] (0,-\i) rectangle (\v,-\i+0.65);
+      \node[left,font=\small] at (0,-\i+0.32) {\l};
+      \node[right,font=\small] at (\v,-\i+0.32) {\v};
+    }
+    \draw[ashgrey] (0,0.2) -- (0,-8.2);
+  \end{tikzpicture}
+
+  \vspace{0.6em}
+  {\small n = 35. Lembretes: 7 de 7 na persona de tutor, mas só 4 de 28 nas demais.}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Análise e especificação}
+
+\begin{frame}{Conflitos e resoluções}
+  \small
+  \begin{tabular}{R{0.44\textwidth}R{0.48\textwidth}}
+    \hline
+    \textbf{Conflito} & \textbf{Resolução} \\
+    \hline
+    Gestão pede financeiro e caixa; o enunciado é clínico
+      & Financeiro e fiscal fora do escopo \\
+    Lembretes na v1 ou depois? A maioria das personas internas sugeriu adiar
+      & Lembrete por e-mail na v1; WhatsApp e SMS na v2 \\
+    Cada perfil escolheu uma prioridade diferente (Q10)
+      & Núcleo integrado em incrementos: cadastro, agenda, consulta e vacinas \\
+    O benchmarking tem portal do tutor; a persona de tutor rejeita criar conta
+      & Portal fora do escopo; confirmações sem login \\
+    \hline
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Requisitos da versão 1}
+  \centering
+  \small
+  \begin{tabular}{llcc}
+    \hline
+    \textbf{ID} & \textbf{Requisito funcional} & \textbf{Prioridade} & \textbf{Estabilidade} \\
+    \hline
+    RF01 & Cadastro de tutores e animais, sem CPF duplicado & Alta & Estável \\
+    RF02 & Agenda com bloqueio de conflito de horário & Alta & Estável \\
+    RF03 & Confirmação ao tutor por e-mail, sem conta & Alta & Mutável \\
+    RF04 & Registro da consulta no formato SOAP enxuto & Alta & Estável \\
+    RF05 & Histórico do animal em linha do tempo & Alta & Estável \\
+    RF06 & Vacinas e cálculo da próxima dose & Alta & Estável \\
+    RF07 & Lembrete de vacina por e-mail & Média & Mutável \\
+    RF08 & Perfis: Veterinário, Recepção e Gestor & Alta & Estável \\
+    RF09 & Trilha de auditoria nos registros clínicos & Média & Estável \\
+    \hline
+  \end{tabular}
+
+  \vspace{0.5em}
+  \raggedright
+  {\small \textbf{Não funcionais:} histórico em até 2 s, uso simultâneo sem sobrescrita, login individual e LGPD, consulta registrada em até 2 min, backup diário, 99\% de disponibilidade.\\
+  \textbf{Depois da v1:} WhatsApp e SMS, laudos e relatórios (v2); financeiro, internação e portal do tutor (fora do escopo).}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Verificação e validação}
+
+\begin{frame}{Revisão dos requisitos}
+  \small
+  \begin{tabular}{lR{0.36\textwidth}R{0.36\textwidth}}
+    \hline
+    \textbf{Req.} & \textbf{Problema} & \textbf{Correção} \\
+    \hline
+    RF04 & ``Resumo clínico'' não é campo do SOAP & Obrigatórios: animal, data e Subjetivo \\
+    RF06 & Ninguém cadastrava o protocolo vacinal & Gestor cadastra vacina e intervalo \\
+    RF07 & Seções 6 e 7 divergiam & Consentimento e \textit{opt-out} nas duas \\
+    RNF01 & ``Sem rolagem excessiva'' não é mensurável & Critério em tela de 1366$\times$768 \\
+    \hline
+  \end{tabular}
+\end{frame}
+
+\tela{agenda}{agenda.png}{RF02: semana por veterinário, remarcar e cancelar, aviso de horário ocupado}
+
+\tela{consulta}{consulta.png}{RF04 e RF05: registro SOAP, alerta de alergia e histórico ao lado}
+
+\tela{vacinas}{vacinas.png}{RF06 e RF07: próxima dose e lembrete por e-mail}
+
+\begin{frame}{Validação com o Grupo 5}
+  \begin{block}{O que perguntamos}
+    \begin{itemize}
+      \item Falta algo na agenda? Os campos do cadastro bastam?
+      \item Quatro campos SOAP são suficientes?
+      \item O lembrete por e-mail fica na v1?
+    \end{itemize}
+  \end{block}
+
+  \begin{exampleblock}{Retorno do grupo avaliador}
+    \pendente{preencher com as observações do Grupo 5 e o que foi aceito ou rejeitado}
+  \end{exampleblock}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusão}
+
+\begin{frame}{Uso de IA e lições}
+  \begin{block}{Ferramentas de IA}
+    Claude, Gemini e Qwen nas respostas simuladas; Claude Code nos scripts; Claude no apoio à redação.
+  \end{block}
+
+  \begin{alertblock}{Lições}
+    \begin{itemize}
+      \item A simulação organiza hipóteses, mas não substitui a validação com pessoas reais
+      \item O benchmarking deu vocabulário do domínio e limites claros de escopo
+      \item A revisão achou problemas de completude e verificabilidade antes da validação
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \centering
+  \vfill
+  {\Large \negrito{Obrigado!}}\\[1em]
+  Perguntas?
+  \vfill
+\end{frame}
+
+\end{document}

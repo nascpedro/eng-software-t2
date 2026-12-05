@@ -15,8 +15,8 @@ Estrutura esperada:
 Uso:
   pip install openai --break-system-packages
   export GROQ_API_KEY=...  OPENROUTER_API_KEY=...  GEMINI_API_KEY=...   (todas gratuitas)
-  python src/simular_questionario.py --runs 2
-  python src/simular_questionario.py --so ollama   (só o modelo local)
+  python simulacao/scripts/simular_questionario.py --runs 2
+  python simulacao/scripts/simular_questionario.py --so ollama   (só o modelo local)
 
 Saídas:
   saida/respostas_brutas.jsonl   uma linha por (modelo, persona, rodada), com metadados
@@ -122,7 +122,7 @@ def chamar(cliente, modelo, system, user, temperatura, tentativas=3):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--personas", default=str(RAIZ / "personas"))
-    ap.add_argument("--questionario", default=str(RAIZ / "src" / "questionario.json"))
+    ap.add_argument("--questionario", default=str(RAIZ / "questionario.json"))
     ap.add_argument("--saida", default=str(RAIZ / "saida"))
     ap.add_argument("--runs", type=int, default=1, help="rodadas por modelo e persona")
     ap.add_argument("--temperatura", type=float, default=0.9)
