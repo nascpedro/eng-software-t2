@@ -3,7 +3,7 @@
 | Pasta | O que é | Arquivo principal |
 |---|---|---|
 | `validacao/` | Apresentação curta (5 slides) enviada ao Grupo 5 para validação. **Não recompile o PDF**: ele é a versão que foi enviada. | `apresentacao.tex` / `apresentacao.pdf` |
-| `final/` | Apresentação final (até 10 minutos), no modelo da UTFPR, sem referências ao PPGCA. | `main.tex` / `main.pdf` |
+| `final/` | Apresentação final (até 10 minutos, 13 slides), no modelo da UTFPR, sem referências ao PPGCA. | `main.tex` / `main.pdf` |
 | `modelo-utfpr/` | Modelo original de apresentações da UTFPR Curitiba (if-beamer), sem alterações. Só referência. | `main.tex` |
 
 ## Compilar
