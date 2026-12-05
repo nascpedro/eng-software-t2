@@ -2,7 +2,7 @@
 
 \subsection{Técnicas de Elicitação}
 
-Para a elicitação de requisitos do sistema de gestão de clínica veterinária, o grupo combinou duas técnicas complementares: o \textbf{questionário} (para coletar percepções e dores de diferentes perfis de stakeholders de forma ágil) e a \textbf{análise documental por meio de benchmarking de sistemas consolidados} (para suprir a limitação de profundidade clínica do questionário, trazendo padrões de domínio e critérios objetivos de escopo).
+Para a elicitação de requisitos do sistema de gestão de clínica veterinária, o grupo planejou três técnicas complementares: o \textbf{questionário}, a \textbf{análise documental por meio de benchmarking de sistemas consolidados} (para trazer padrões de domínio e critérios objetivos de escopo) e a \textbf{simulação de respostas com LLMs}. O questionário foi elaborado no Google Forms e encaminhado a um grupo de médicos veterinários, mas \textbf{não obteve nenhuma resposta} no prazo disponível. Por isso, as respostas ao questionário usadas neste trabalho são \textbf{simuladas} e não representam stakeholders reais (Seção~9); os requisitos que dependem apenas delas são classificados como sujeitos a mudanças e submetidos à validação com o grupo avaliador.
 
 \begin{longtable}{L{2.5cm} L{4.0cm} L{4.0cm} L{2.3cm}}
 \caption{Quadro de elicitação de requisitos}\label{tab:quadro-elicitacao}\\
@@ -20,14 +20,19 @@ Para a elicitação de requisitos do sistema de gestão de clínica veterinária
 \endlastfoot
 
 Questionário
-& Aplicação de um formulário estruturado (Google Forms) com questões abertas e fechadas, previamente elaboradas, encaminhado a diferentes perfis ligados à clínica para identificar padrões, dificuldades e prioridades em comum.
-& Permite coletar informações de diversas pessoas e papéis distintos de modo agilizado e com baixo custo. Como limitação, o teor mais generalizado das perguntas impede aprofundar detalhes operacionais específicos da rotina clínica.
-& Médicos veterinários, funcionários da clínica, gestores, equipe de desenvolvimento/suporte e tutores. \\
+& Formulário estruturado (Google Forms) com questões abertas e fechadas, elaborado para identificar padrões, dificuldades e prioridades dos perfis ligados à clínica. Foi encaminhado a um grupo de médicos veterinários e \textbf{não obteve respostas}; permaneceu como o instrumento aplicado na simulação.
+& Foi escolhido por permitir coletar informações de papéis distintos de modo ágil e com baixo custo. Na prática, a falta de respostas impediu esse uso, e o questionário passou a ser a base comum das respostas simuladas.
+& Médicos veterinários (destinatários do envio, sem retorno). Os demais perfis só aparecem na simulação. \\
 \midrule
 Análise documental (benchmarking de sistemas consolidados)
 & Levantamento estruturado das funcionalidades, fluxos clínicos e controles de acesso documentados em sistemas veterinários consolidados no mercado brasileiro e internacional (SimplesVet, VetSoft Web, Vetus e ezyVet).
 & Complementa diretamente a limitação do questionário ao fornecer vocabulário técnico de domínio (como prontuário em linha do tempo e padrão SOAP), boas práticas de segurança/concorrência e base objetiva para delimitar o que compõe a v1 e o que fica fora do escopo.
 & Equipe de desenvolvimento (análise técnica) e reflexo das necessidades de veterinários, recepção, gestores e tutores. \\
+\midrule
+Simulação de respostas com LLMs (personas)
+& O mesmo questionário respondido por modelos de linguagem no papel de cinco personas fictícias, uma para cada perfil de stakeholder. As respostas são sempre identificadas como simuladas.
+& Foi adotada pela ausência de respostas reais e pelo prazo curto. Serve para organizar hipóteses de prioridade e de divergência entre papéis, mas não valida necessidades, pois reflete o que os modelos consideram plausível e o que foi descrito nas personas.
+& Nenhum stakeholder real: personas fictícias de veterinário, recepção, gestor, desenvolvimento e tutor. \\
 \end{longtable}
 
 \subsection{Stakeholders}
@@ -49,21 +54,21 @@ Análise documental (benchmarking de sistemas consolidados)
 
 Médicos veterinários
 & Realizam atendimentos clínicos; precisam consultar rapidamente o histórico dos animais e registrar sintomas, diagnósticos, prescrições, exames solicitados e vacinas aplicadas.
-& Questionário (Google Forms) e análise de fluxos clínicos via benchmarking. \\
+& Questionário (sem retorno), simulação com personas e análise de fluxos clínicos via benchmarking. \\
 \midrule
 Funcionários da clínica (recepção, assistência e administrativo)
 & Efetuam cadastro e atualização de animais e tutores, gerenciam agendamentos, remarcações e cancelamentos, e apoiam a rotina operacional sem acesso indevido a dados clínicos restritos.
-& Questionário (Google Forms) e benchmarking de módulos de agenda e permissões. \\
+& Questionário (sem retorno), simulação com personas e benchmarking de módulos de agenda e permissões. \\
 \midrule
 Gestores da clínica
 & Supervisionam a operação, definem permissões de acesso por função, acompanham a confiabilidade das informações e priorizam entregas com foco na rotina principal da clínica.
-& Questionário (Google Forms) e benchmarking de controle de acesso e escopo. \\
+& Questionário (sem retorno), simulação com personas e benchmarking de controle de acesso e escopo. \\
 \midrule
 Tutores (clientes da clínica)
 & Responsáveis pelos animais; têm interesse em agendamentos organizados, continuidade segura do histórico clínico e recebimento de lembretes úteis sobre próximas doses de vacina.
-& Questionário (Google Forms) e benchmarking de comunicação/lembretes. \\
+& Questionário (sem retorno), simulação com personas e benchmarking de comunicação/lembretes. \\
 \midrule
 Equipe de desenvolvimento e suporte
 & Responsável por especificar, construir, implantar e manter o sistema, garantindo desempenho nas consultas, operação simultânea sem conflitos e viabilidade técnica da primeira versão.
-& Questionário (Google Forms) e análise documental (benchmarking). \\
+& Questionário (sem retorno), simulação com personas e análise documental (benchmarking). \\
 \end{longtable}
