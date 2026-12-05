@@ -50,7 +50,7 @@ MODELOS = [
     {"nome": "groq-gptoss", "modelo": "openai/gpt-oss-120b", "base_url": "https://api.groq.com/openai/v1", "env": "GROQ_API_KEY"},
     # Troque pelo ID de um modelo :free listado em openrouter.ai/models (filtro "free")
     {"nome": "openrouter", "modelo": "TROQUE-AQUI:free", "base_url": "https://openrouter.ai/api/v1", "env": "OPENROUTER_API_KEY"},
-    {"nome": "gemini", "modelo": "gemini-2.5-flash", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/", "env": "GEMINI_API_KEY"},
+    {"nome": "gemini", "modelo": "gemini-3.5-flash", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/", "env": "GEMINI_API_KEY"},
     {"nome": "ollama", "modelo": "qwen2.5:7b", "base_url": "http://localhost:11434/v1", "env": None},
 ]
 
@@ -142,6 +142,14 @@ def main():
 
     saida = pathlib.Path(args.saida)
     saida.mkdir(exist_ok=True)
+    # retomada: pula execuções já gravadas com sucesso (evita duplicar linhas)
+    feitas = set()
+    if (saida / "respostas_brutas.jsonl").exists():
+        for linha in (saida / "respostas_brutas.jsonl").read_text(encoding="utf-8").splitlines():
+            if linha.strip():
+                d = json.loads(linha)
+                if d.get("ok"):
+                    feitas.add(d["id"])
     jsonl = open(saida / "respostas_brutas.jsonl", "a", encoding="utf-8")
     novo_csv = not (saida / "respostas.csv").exists()
     csv_f = open(saida / "respostas.csv", "a", encoding="utf-8", newline="")
@@ -160,10 +168,14 @@ def main():
         if not chave:
             print(f"pulando {m['nome']} (sem {m['env']})")
             continue
-        cliente = OpenAI(api_key=chave, base_url=m["base_url"])
+        cliente = OpenAI(api_key=chave, base_url=m["base_url"], timeout=90, max_retries=0)
         for persona in personas:
             system = persona.read_text(encoding="utf-8").strip() + "\n\n" + INSTRUCOES
             for rodada in range(1, args.runs + 1):
+                rid = f"SIM-{m['nome']}-{persona.stem}-{rodada}"
+                if rid in feitas:
+                    print(f"{rid} já existe, pulando")
+                    continue
                 print(f"{m['nome']} | {persona.stem} | rodada {rodada}")
                 bruto, dados = chamar(cliente, m["modelo"], system, user_msg, args.temperatura)
                 time.sleep(args.pausa)
