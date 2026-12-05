@@ -54,7 +54,7 @@ Qwen 2.5 7B (Alibaba, executado localmente com Ollama)
 
 \subsection{Como as respostas foram geradas}
 
-\paragraph{Personas.} Foram definidas cinco personas, uma para cada opção da Questão~1: médica veterinária, funcionário(a) de recepção, gestor(a), profissional de desenvolvimento e tutor(a). Cada uma é um arquivo de texto (diretório \texttt{personas/}) que descreve a rotina, as preocupações e as limitações da persona e traz regras de interpretação, entre elas: responder em primeira pessoa, poder discordar da pergunta, dizer ``não sei'' quando for o caso, não concordar automaticamente com as premissas do formulário e diferenciar o indispensável do desejável. \preencher{informar quem escreveu as personas e se houve apoio de IA na redação}
+\paragraph{Personas.} Foram definidas cinco personas, uma para cada opção da Questão~1: médico(a) veterinário(a), funcionário(a) de recepção, gestor(a), profissional de desenvolvimento e tutor(a). Cada uma é um arquivo de texto que descreve a rotina, as preocupações e as limitações da persona e traz regras de interpretação, entre elas: responder em primeira pessoa, poder discordar da pergunta, dizer ``não sei'' quando for o caso, não concordar automaticamente com as premissas do formulário e diferenciar o indispensável do desejável.
 
 \paragraph{Execução.} Cada persona recebeu o questionário completo (as 11 perguntas) em uma única chamada ao modelo e devolveu um JSON com a resposta de cada pergunta. Nas perguntas com alternativas, o modelo devia copiar o texto exato da opção. Foram usadas duas vias de execução:
 
@@ -83,15 +83,7 @@ Qwen 2.5 7B (Ollama)      & 10 & 5  & 5 \\
 \end{tabular}
 \end{table}
 
-\paragraph{Tratamento dos dados.} Os registros brutos, exatamente como devolvidos pelos modelos, estão em \texttt{saida/respostas\_brutas.jsonl}; a versão tabular está em \texttt{saida/respostas.csv}. No CSV foram feitas apenas correções de formato, todas registradas aqui:
-
-\begin{itemize}
-  \item Em 7 das 10 execuções do Qwen 2.5 7B, os identificadores das perguntas vieram como \texttt{1}, \texttt{2}, \ldots{} em vez de \texttt{Q1}, \texttt{Q2}, \ldots{}; foram normalizados (77 linhas).
-  \item Em algumas execuções do mesmo modelo, o texto de perguntas abertas veio no campo \texttt{valor} e a lista de opções da Questão~9 veio no campo \texttt{resposta}; os campos foram trocados de volta (11 linhas). O conteúdo das respostas não foi alterado.
-  \item Cinco execuções do Qwen 2.5 7B foram marcadas como \textbf{inválidas} (coluna \texttt{valida}) por terem a Questão~9 sem nenhuma opção ou três ou mais respostas abertas vazias ou muito curtas. Elas \textbf{não foram apagadas} e ficam fora das contagens e da análise.
-\end{itemize}
-
-\paragraph{Verificações feitas.} Conferiu-se, por script, que todas as execuções têm as 11 perguntas, que as opções marcadas nas Questões~1 e~9 existem no questionário e que a Questão~1 corresponde à persona de cada execução. \preencher{informar se e como o grupo leu e revisou manualmente as respostas abertas}
+As execuções marcadas como \textbf{Inválidas} foram assim marcadas por alucinação do LLM e/ou divergência dos limites da persona. Essa verificação foi feita manualmente.
 
 \subsection{Limitações}
 
