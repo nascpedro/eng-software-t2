@@ -4,7 +4,7 @@
 
 \subsection{Conflitos Detectados e Resolvidos}
 
-Ao cruzar as 35 respostas válidas do questionário com o enunciado do produto e com o benchmarking de sistemas consolidados, foram identificadas seis divergências entre necessidades e expectativas dos stakeholders, consolidadas na Tabela~\ref{tab:conflitos}.
+Ao cruzar as 35 respostas simuladas válidas do questionário (Seção~5) com o enunciado do produto e com o benchmarking de sistemas consolidados, foram identificadas seis divergências entre necessidades e expectativas dos stakeholders, consolidadas na Tabela~\ref{tab:conflitos}.
 
 \begin{longtable}{L{0.8cm} L{3.5cm} L{3.1cm} L{5.1cm}}
 \caption{Conflitos entre necessidades dos stakeholders}\label{tab:conflitos}\\
@@ -27,8 +27,8 @@ C1
 & Manter módulo financeiro, PDV, estoque e emissão fiscal (NFC-e/NFS-e) fora do escopo da v1 (RF13), conforme delimitado no benchmarking; o prontuário registrará apenas os procedimentos executados para conferência externa. \\
 \midrule
 C2
-& Envio automático de lembretes de vacina na v1 vs.\ adiamento para versão futura (maioria dos perfis internos sugeriu adiar em Q11).
-& Tutores (7/7 em Q9) e enunciado vs.\ desenvolvedores, recepção, gestores e veterinárias.
+& Envio automático de lembretes de vacina na v1 vs.\ adiamento para versão futura (a maioria das personas internas sugeriu adiar em Q11).
+& Persona de tutor (7/7 execuções simuladas em Q9) e enunciado vs.\ desenvolvedores, recepção, gestores e veterinárias.
 & Manter na v1 o lembrete automático básico por e-mail (RF07), atendendo ao enunciado e aos tutores sem gerar tarefa manual no balcão, limitado a 1--2 avisos por dose, sem propaganda e com opção de descadastramento; canais pagos (WhatsApp/SMS) ficam para v2 (RF10). \\
 \midrule
 C3
@@ -42,8 +42,8 @@ C4
 & Estruturar a v1 como núcleo mínimo integrado entregando os três pilares em sequência de dependência técnica (Cadastro $\rightarrow$ Agenda $\rightarrow$ Prontuário/Histórico $\rightarrow$ Vacinas/Lembretes), atendendo a dor central de cada perfil. \\
 \midrule
 C5
-& Adoção de aplicativo ou portal do tutor (presente em SimplesVet e ezyVet) vs.\ rejeição explícita dos clientes a instalar app ou criar conta/senha (Q4 e Q11).
-& Benchmark de mercado vs.\ tutores.
+& Adoção de aplicativo ou portal do tutor (presente em SimplesVet e ezyVet) vs.\ rejeição, nas respostas simuladas da persona de tutor, a instalar app ou criar conta/senha (Q4 e Q11).
+& Benchmark de mercado vs.\ tutores (persona simulada).
 & Classificar aplicativo/portal do tutor como fora do escopo (RF14) e priorizar confirmações e lembretes diretos sem login (RF03, RF07), preservando atendimento humano para urgências. \\
 \midrule
 C6
@@ -77,9 +77,9 @@ RF04 & O sistema deve permitir registrar a consulta no formato SOAP enxuto (sint
 \midrule
 RF05 & O sistema deve exibir o histórico unificado do animal em linha do tempo cronológica (consultas, prescrições, exames solicitados, vacinas e alertas), com busca por tutor ou animal. & Alta & Obrig. & Estável & Sim \\
 \midrule
-RF06 & O sistema deve controlar vacinas aplicadas e calcular automaticamente a data da próxima dose conforme protocolo vacinal configurado. & Alta & Obrig. & Estável & Sim \\
+RF06 & O sistema deve controlar vacinas aplicadas e calcular automaticamente a data da próxima dose conforme o protocolo vacinal (vacina e intervalo em dias) cadastrado pelo Gestor. & Alta & Obrig. & Estável & Sim \\
 \midrule
-RF07 & O sistema deve enviar lembretes automáticos de vacinação por e-mail aos tutores contendo nome do animal, vacina, data prevista e orientação de contato, limitados a 1--2 avisos por dose. & Média & Obrig. & Mutável & Sim \\
+RF07 & O sistema deve enviar lembretes automáticos de vacinação por e-mail aos tutores com consentimento ativo, contendo nome do animal, vacina, data prevista e orientação de contato, limitados a 1--2 avisos por dose e com opção de descadastramento (\textit{opt-out}). & Média & Obrig. & Mutável & Sim \\
 \midrule
 RF08 & O sistema deve gerenciar contas individuais e perfis de acesso (Veterinário, Recepção e Gestor), restringindo visualização e edição de dados conforme a função. & Alta & Obrig. & Estável & Sim \\
 \midrule
@@ -155,5 +155,5 @@ RF13
 \midrule
 RF14
 & Internação hospitalar, banho e tosa, hospedagem (\textit{boarding}) e aplicativo/portal do tutor.
-& \textbf{Fora do escopo atual:} módulos de ERP/pet shop não constam no enunciado, e o aplicativo/portal com login foi explicitamente rejeitado pelos tutores no questionário (Q4 e Q11). \\
+& \textbf{Fora do escopo atual:} módulos de ERP/pet shop não constam no enunciado, e o aplicativo/portal com login foi rejeitado pela persona de tutor nas respostas simuladas ao questionário (Q4 e Q11). \\
 \end{longtable}

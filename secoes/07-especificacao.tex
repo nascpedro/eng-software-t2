@@ -119,7 +119,7 @@ RF03
 & Criar, remarcar e cancelar uma consulta para tutor com e-mail válido e verificar o recebimento das mensagens com os dados corretos, sem exigir login do tutor. \\
 \midrule
 RF04
-& O sistema deve permitir ao perfil Veterinário registrar atendimentos no formato SOAP enxuto -- \textit{Subjetivo} (queixa/sintomas), \textit{Objetivo} (achados do exame físico), \textit{Avaliação} (diagnóstico) e \textit{Plano} (medicamentos prescritos, exames solicitados e retorno) -- além de alertas fixos do animal (alergias/temperamento), exigindo apenas animal, data e resumo clínico para salvamento e permitindo adendos posteriores.
+& O sistema deve permitir ao perfil Veterinário registrar atendimentos no formato SOAP enxuto -- \textit{Subjetivo} (queixa/sintomas), \textit{Objetivo} (achados do exame físico), \textit{Avaliação} (diagnóstico) e \textit{Plano} (medicamentos prescritos, exames solicitados e retorno) -- além de alertas fixos do animal (alergias/temperamento), exigindo apenas animal, data e o campo \textit{Subjetivo} (queixa/sintomas) para salvamento e permitindo adendos posteriores.
 & Salvar uma consulta preenchendo apenas os campos mínimos obrigatórios e confirmar sucesso; registrar todos os blocos SOAP + alerta de alergia; adicionar um adendo posterior e validar que o texto original é preservado. \\
 \midrule
 RF05
@@ -127,7 +127,7 @@ RF05
 & Buscar um animal por CPF do tutor e por nome; confirmar exibição dos alertas no topo e da linha do tempo ordenada com todos os atendimentos e vacinas previamente cadastrados. \\
 \midrule
 RF06
-& O sistema deve permitir registrar vacinas aplicadas (nome da vacina, data da aplicação, lote opcional e veterinário responsável) e calcular automaticamente a data prevista da próxima dose com base no intervalo em dias definido no protocolo vacinal, permitindo ajuste manual pelo veterinário.
+& O sistema deve permitir registrar vacinas aplicadas (nome da vacina, data da aplicação, lote opcional e veterinário responsável) e calcular automaticamente a data prevista da próxima dose com base no intervalo em dias definido no protocolo vacinal, permitindo ajuste manual pelo veterinário. Os protocolos vacinais (nome da vacina e intervalo em dias) são cadastrados e mantidos pelo perfil Gestor.
 & Cadastrar protocolo de vacina com intervalo de 365 dias, registrar aplicação em data conhecida e verificar cálculo exato da próxima dose; testar sobrescrita manual da data pelo veterinário. \\
 \midrule
 RF07
@@ -162,8 +162,8 @@ Os requisitos não funcionais da v1 foram agrupados por categoria na Tabela~\ref
 
 RNF01
 & Desempenho
-& A consulta ao histórico unificado do animal (RF05) deve responder em até 2~segundos para 95\% das requisições sob carga simultânea de até 10~usuários da clínica, exibindo alertas e as 3~últimas consultas sem rolagem excessiva.
-& Executar teste de carga com 10~sessões simultâneas consultando prontuários com 50+ registros e verificar percentil~95 (p95) $\le$ 2,0~s. \\
+& A consulta ao histórico unificado do animal (RF05) deve responder em até 2~segundos para 95\% das requisições sob carga simultânea de até 10~usuários da clínica, exibindo os alertas e as 3~últimas consultas na primeira tela, sem rolagem, em resolução de 1366$\times$768~pixels.
+& Executar teste de carga com 10~sessões simultâneas consultando prontuários com 50+ registros e verificar percentil~95 (p95) $\le$ 2,0~s; conferir em tela de 1366$\times$768 que alertas e as 3~últimas consultas aparecem sem rolagem. \\
 \midrule
 RNF02
 & Concorrência
@@ -193,36 +193,38 @@ RNF06
 
 \subsection{Matriz de Rastreabilidade: Stakeholders, Necessidades e Requisitos}
 
-\begin{longtable}{L{3.1cm} C{1.7cm} L{4.0cm} L{3.7cm}}
+\noindent\textbf{Origem:} E = enunciado do produto; B = benchmarking de sistemas consolidados; S = respostas simuladas por LLMs (Seção~9). Necessidades com origem apenas em S não foram confirmadas por stakeholders reais, e os requisitos que as atendem são classificados como sujeitos a mudanças.
+
+\begin{longtable}{L{3.0cm} C{1.5cm} L{2.6cm} L{3.4cm} C{2.0cm}}
 \caption{Rastreabilidade stakeholder $\rightarrow$ necessidade $\rightarrow$ requisito}\label{tab:rastreabilidade}\\
 \toprule
-\textbf{Stakeholder} & \textbf{Necessidade} & \textbf{Requisitos funcionais} & \textbf{Requisitos não funcionais} \\
+\textbf{Stakeholder} & \textbf{Necessidade} & \textbf{Requisitos funcionais} & \textbf{Requisitos não funcionais} & \textbf{Origem} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Stakeholder} & \textbf{Necessidade} & \textbf{Requisitos funcionais} & \textbf{Requisitos não funcionais} \\
+\textbf{Stakeholder} & \textbf{Necessidade} & \textbf{Requisitos funcionais} & \textbf{Requisitos não funcionais} & \textbf{Origem} \\
 \midrule
 \endhead
 \bottomrule
 \endlastfoot
 
-Recepção, Gestores, Desenvolvedores & N01 & RF01 & RNF02, RNF04 \\
+Recepção, Gestores, Desenvolvedores & N01 & RF01 & RNF02, RNF04 & E, S \\
 \midrule
-Recepção, Gestores, Tutores & N02 & RF02 & RNF02, RNF04, RNF06 \\
+Recepção, Gestores, Tutores & N02 & RF02 & RNF02, RNF04, RNF06 & E, B, S \\
 \midrule
-Tutores & N03 & RF02, RF03 & RNF03, RNF06 \\
+Tutores & N03 & RF02, RF03 & RNF03, RNF06 & S \\
 \midrule
-Médicos veterinários & N04 & RF04, RF09 & RNF02, RNF04 \\
+Médicos veterinários & N04 & RF04, RF09 & RNF02, RNF04 & E, B, S \\
 \midrule
-Médicos veterinários, Tutores & N05 & RF05 & RNF01, RNF04 \\
+Médicos veterinários, Tutores & N05 & RF05 & RNF01, RNF04 & E, B \\
 \midrule
-Médicos veterinários, Gestores & N06 & RF06 & RNF05 \\
+Médicos veterinários, Gestores & N06 & RF06 & RNF05 & E, B \\
 \midrule
-Tutores, Gestores, Recepção & N07 & RF06, RF07 & RNF03 \\
+Tutores, Gestores, Recepção & N07 & RF06, RF07 & RNF03 & E, B, S \\
 \midrule
-Gestores, Veterinários, Tutores, Desenvolvedores & N08 & RF08, RF09 & RNF03 \\
+Gestores, Veterinários, Tutores, Desenvolvedores & N08 & RF08, RF09 & RNF03 & E, B, S \\
 \midrule
-Recepção, Veterinários, Gestores, Desenvolvedores & N09 & RF02, RF08 & RNF02, RNF05, RNF06 \\
+Recepção, Veterinários, Gestores, Desenvolvedores & N09 & RF02, RF08 & RNF02, RNF05, RNF06 & E, S \\
 \end{longtable}
 
 \subsection{Matriz de Rastreabilidade das Dependências entre Requisitos}
