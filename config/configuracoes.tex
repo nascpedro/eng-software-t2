@@ -1,0 +1,41 @@
+% ======================================================================
+%  Configurações, comandos e ambientes
+% ======================================================================
+\onehalfspacing
+\setlength{\parskip}{6pt}   % 6 pt antes de cada parágrafo (enunciado)
+\pagestyle{empty}           % sem cabeçalhos nem rodapés (enunciado)
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\captionsetup[table]{position=top}
+\setlist{itemsep=2pt,topsep=4pt}
+\sisetup{group-separator={.},output-decimal-marker={,},group-minimum-digits=4}
+% Tabelas em fonte menor (cabem melhor na largura da página)
+\AtBeginEnvironment{longtable}{\small}
+\AtBeginEnvironment{tabular}{\small}
+\AtBeginEnvironment{tabularx}{\small}
+
+% Colunas de largura fixa com alinhamento
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Moeda
+\newcommand{\real}[1]{R\$~\num{#1}}
+
+% Marcador de conteúdo a preencher (troque a cor para "black" ou remova
+% os \preencher{} antes da entrega final)
+\newcommand{\preencher}[1]{\textcolor{red!70!black}{\textit{[#1]}}}
+
+% ----------------------------------------------------------------------
+%  Comandos auxiliares do template
+% ----------------------------------------------------------------------
+% Tabela de requisitos (funcionais ou não funcionais). Cada linha:
+%   ID & Descrição & Prioridade & Obrigatoriedade & Estabilidade & V1? \\
+\newcommand{\cabecalhoreq}{%
+  \toprule
+  \textbf{ID} & \textbf{Descrição} & \textbf{Prior.} &
+  \textbf{Obrig.} & \textbf{Estab.} & \textbf{V1?} \\
+  \midrule}
+
+% Linha de aviso no início de cada seção do template
+\newcommand{\instrucao}[1]{%
+  \begin{quote}\small\textcolor{blue!50!black}{\textbf{Como preencher:} #1}\end{quote}}
