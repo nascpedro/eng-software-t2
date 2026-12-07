@@ -11,8 +11,8 @@ O objetivo do sistema é substituir controles dispersos (fichas em papel, planil
 A solução será disponibilizada como aplicação web multiusuário acessível pelos navegadores das estações da clínica, organizada em cinco módulos principais na v1:
 \begin{itemize}
   \item \textbf{Cadastros:} registro único de tutores (com dados de contato e consentimento para notificações) vinculados a um ou mais animais;
-  \item \textbf{Agenda:} marcação, remarcação e cancelamento de consultas por profissional e horário, com prevenção automática de conflitos, histórico de cancelamentos e envio de confirmação ao tutor;
-  \item \textbf{Prontuário e Histórico Clínico:} registro enxuto de consultas no formato SOAP (\textit{Subjetivo, Objetivo, Avaliação e Plano}), alertas clínicos (alergias e temperamento) e consulta ao histórico unificado em linha do tempo cronológica;
+  \item \textbf{Agenda:} marcação, remarcação e cancelamento de consultas por profissional e horário, com duração por tipo de atendimento configurável, prevenção automática de conflitos, histórico de cancelamentos e envio de confirmação ao tutor;
+  \item \textbf{Prontuário e Histórico Clínico:} registro enxuto de consultas no formato SOAP (\textit{Subjetivo, Objetivo, Avaliação e Plano}), alertas clínicos (alergias, doenças preexistentes e temperamento) e consulta ao histórico unificado em linha do tempo cronológica;
   \item \textbf{Vacinas e Lembretes:} registro de vacinas aplicadas, cálculo automático de próximas doses por protocolo vacinal e disparo automático de lembretes por e-mail;
   \item \textbf{Acessos e Auditoria:} autenticação individual por colaborador, controle de acesso baseado em papéis (RBAC) e trilha básica de alterações em registros clínicos.
 \end{itemize}
@@ -45,7 +45,7 @@ Recepção
 & Funcionários da clínica (recepção e assistência) \\
 \midrule
 Gestor
-& Gerencia contas e perfis de usuários (RBAC), configura protocolos vacinais e consulta visão operacional de cadastros, agenda, cancelamentos e trilha de auditoria. Não altera conteúdo clínico de prontuários.
+& Gerencia contas e perfis de usuários (RBAC), configura protocolos vacinais e tipos de atendimento com suas durações, e consulta visão operacional de cadastros, agenda, cancelamentos e trilha de auditoria. Não altera conteúdo clínico de prontuários.
 & Gestores da clínica \\
 \midrule
 Tutor (sem login)
@@ -70,7 +70,7 @@ Tutor (sem login)
 
 N01 & Manter cadastro único e confiável de tutores e múltiplos animais sem duplicidades, como base para os demais módulos. & Recepção, Gestores, Desenvolvedores \\
 \midrule
-N02 & Agendar, remarcar e cancelar consultas de forma compartilhada, impedindo horários duplicados e registrando cancelamentos. & Recepção, Gestores, Tutores \\
+N02 & Agendar, remarcar e cancelar consultas de forma compartilhada, impedindo horários duplicados, com duração ajustada ao tipo de atendimento (ex.: vacinação e consulta rápida mais curtas que uma consulta completa) e registrando cancelamentos. & Recepção, Gestores, Tutores \\
 \midrule
 N03 & Receber confirmação clara de agendamento, remarcação e cancelamento sem precisar instalar aplicativo ou criar conta. & Tutores \\
 \midrule
@@ -105,12 +105,12 @@ A Tabela~\ref{tab:rf-espec} detalha os nove requisitos funcionais que compõem a
 \endlastfoot
 
 RF01
-& O sistema deve permitir cadastrar, consultar, editar e inativar tutores (nome, CPF, telefone, e-mail e consentimento de contato) e vincular um ou mais animais (nome, espécie, raça, sexo, data de nascimento/idade aproximada e peso), impedindo duplicidade de tutor pelo CPF.
-& Testar inclusão de tutor com 2 animais; tentar recadastrar o mesmo CPF e verificar bloqueio com alerta de duplicidade; validar edição e inativação preservando o histórico. \\
+& O sistema deve permitir cadastrar, consultar, editar e inativar tutores (nome, CPF, telefone, e-mail e consentimento de contato) e vincular um ou mais animais (nome, espécie, raça, sexo, data de nascimento/idade aproximada, peso, alergias, doenças preexistentes e temperamento), impedindo duplicidade de tutor pelo CPF. Alergias, doenças preexistentes e temperamento são opcionais, com a opção explícita ``nenhuma conhecida'', e são exibidos como alertas na agenda, na consulta e no histórico.
+& Testar inclusão de tutor com 2 animais; tentar recadastrar o mesmo CPF e verificar bloqueio com alerta de duplicidade; validar edição e inativação preservando o histórico; cadastrar um animal com alergia e doença preexistente e confirmar que ambas aparecem como alerta no topo do histórico (RF05) e na tela de consulta (RF04); confirmar que o cadastro é salvo sem esses campos. \\
 \midrule
 RF02
-& O sistema deve permitir agendar, remarcar e cancelar consultas informando animal, veterinário, data, hora e motivo, bloqueando automaticamente conflitos no mesmo horário para o mesmo profissional e mantendo o histórico de status (agendada, remarcada, cancelada, concluída).
-& Tentar agendar duas consultas para o mesmo veterinário no mesmo horário e verificar bloqueio; remarcar e cancelar uma consulta e confirmar atualização imediata na agenda e registro do status. \\
+& O sistema deve permitir agendar, remarcar e cancelar consultas informando animal, veterinário, tipo de atendimento, data, hora de início e motivo. Os tipos de atendimento e suas durações não são fixos no sistema: o Gestor cadastra, edita e inativa os tipos (nome e duração padrão em minutos) conforme a necessidade da clínica, e nenhum tipo ou duração vem pré-definido no código. A Recepção pode ajustar a duração de um agendamento específico. O sistema deve bloquear automaticamente agendamentos cujo intervalo (início + duração) se sobreponha a outro do mesmo profissional, e manter o histórico de status (agendada, remarcada, cancelada, concluída).
+& Com o Gestor, cadastrar dois tipos de atendimento com durações diferentes e depois alterar a duração de um deles; confirmar que um agendamento já feito mantém sua duração e que os novos usam a duração atualizada; agendar cada tipo e verificar que a agenda ocupa o intervalo correspondente e que o horário livre seguinte fica disponível; tentar agendar um atendimento que se sobreponha parcialmente a outro do mesmo veterinário e verificar bloqueio; ajustar a duração de um agendamento e confirmar a revalidação de conflito; remarcar e cancelar uma consulta e confirmar atualização imediata na agenda e registro do status. \\
 \midrule
 RF03
 & O sistema deve disparar automaticamente um e-mail de confirmação ao tutor sempre que uma consulta for agendada, remarcada ou cancelada (quando houver e-mail cadastrado e consentimento), informando animal, data, hora, situação e telefone da clínica para urgências.
@@ -165,8 +165,8 @@ RNF01
 \midrule
 RNF02
 & Concorrência
-& O sistema deve suportar operação simultânea em múltiplos computadores da clínica utilizando transações atômicas na agenda (bloqueio de horário duplicado) e controle de concorrência otimista em cadastros/prontuários, alertando o usuário caso o registro tenha sido alterado por outra sessão antes do salvamento.
-& Simular 2~sessões tentando agendar o mesmo horário (apenas 1~deve concluir) e 2~sessões editando o mesmo tutor simultaneamente (a segunda deve receber aviso de conflito sem sobrescrever silenciosamente). \\
+& O sistema deve suportar operação simultânea em múltiplos computadores da clínica utilizando transações atômicas na agenda (bloqueio de intervalos sobrepostos) e controle de concorrência otimista em cadastros/prontuários, alertando o usuário caso o registro tenha sido alterado por outra sessão antes do salvamento.
+& Simular 2~sessões tentando agendar horários com intervalos sobrepostos para o mesmo veterinário (apenas 1~deve concluir) e 2~sessões editando o mesmo tutor simultaneamente (a segunda deve receber aviso de conflito sem sobrescrever silenciosamente). \\
 \midrule
 RNF03
 & Segurança e LGPD

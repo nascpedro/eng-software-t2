@@ -133,8 +133,8 @@
     \hline
     \textbf{ID} & \textbf{Requisito funcional} & \textbf{Prioridade} & \textbf{Estabilidade} \\
     \hline
-    RF01 & Cadastro de tutores e animais, sem CPF duplicado & Alta & Estável \\
-    RF02 & Agenda com bloqueio de conflito de horário & Alta & Estável \\
+    RF01 & Cadastro de tutores e animais (idade, alergias, doenças), sem CPF duplicado & Alta & Estável \\
+    RF02 & Agenda com duração por tipo de atendimento e bloqueio de conflito & Alta & Estável \\
     RF03 & Confirmação ao tutor por e-mail, sem conta & Alta & Mutável \\
     RF04 & Registro da consulta no formato SOAP enxuto & Alta & Estável \\
     RF05 & Histórico do animal em linha do tempo & Alta & Estável \\
@@ -168,7 +168,7 @@
   \end{tabular}
 \end{frame}
 
-\tela{agenda}{agenda.png}{RF02: semana por veterinário, remarcar e cancelar, aviso de horário ocupado}
+\tela{agenda}{agenda.png}{RF02: semana por veterinário, remarcar e cancelar, aviso de horário ocupado \pendente{atualizar tela: tipos e durações}}
 
 \tela{consulta}{consulta.png}{RF04 e RF05: registro SOAP, alerta de alergia e histórico ao lado}
 
@@ -183,9 +183,11 @@
     \end{itemize}
   \end{block}
 
-  \begin{exampleblock}{Retorno do grupo avaliador}
-  
-    \pendente{preencher com as observações do Grupo 5 e o que foi aceito ou rejeitado}
+  \begin{exampleblock}{Retorno do grupo avaliador (as duas foram aceitas)}
+    \begin{itemize}
+      \item \textbf{Pet com mais detalhes} $\rightarrow$ RF01: idade, alergias, doenças preexistentes e temperamento, exibidos como alertas
+      \item \textbf{Agenda sem blocos fixos de 1\,h} $\rightarrow$ RF02: tipos de atendimento e durações cadastrados pela própria clínica, sem valores fixos no sistema
+    \end{itemize}
   \end{exampleblock}
 \end{frame}
 
