@@ -50,7 +50,7 @@
 \section{Produto}
 
 \begin{frame}{O produto}
-  Sistema para a clínica gerenciar o atendimento dos animais:
+  Um sistema para a clínica organizar o atendimento dos animais:
   \begin{itemize}
     \item Cadastro de animais e tutores, e agenda de consultas
     \item Registro da consulta e histórico do animal
@@ -60,7 +60,7 @@
 
   \vspace{0.6em}
   \begin{block}{Objetivo do trabalho}
-    Percorrer a Engenharia de Requisitos: elicitação, análise, especificação, verificação e validação.
+    Passar por todas as etapas da Engenharia de Requisitos: elicitação, análise, especificação, verificação e validação.
   \end{block}
 \end{frame}
 
@@ -69,20 +69,20 @@
 
 \begin{frame}{Como levantamos os requisitos}
   \begin{block}{Benchmarking}
-    SimplesVet, VetSoft, Vetus e ezyVet: funcionalidades, padrão SOAP e limites de escopo.
+    Estudamos SimplesVet, VetSoft, Vetus e ezyVet: o que oferecem, como registram a consulta (SOAP) e onde parar o escopo.
   \end{block}
 
   \begin{alertblock}{Questionário}
-    11 perguntas, enviado a um grupo de veterinários: \textbf{nenhuma resposta}.
+    11 perguntas, enviado a um grupo de veterinários. \textbf{Ninguém respondeu.}
   \end{alertblock}
 
   \begin{exampleblock}{Simulação com LLMs}
-    O mesmo questionário respondido por 5 personas (veterinária, recepção, gestão, desenvolvimento e tutor) em 5 modelos: \textbf{35 execuções válidas}.\\
-    Não são pessoas reais: requisitos que vêm só daqui ficam \textbf{sujeitos a mudanças}.
+    Pedimos a 5 modelos que respondessem o mesmo questionário no papel de 5 personas (veterinária, recepção, gestão, desenvolvimento e tutor): \textbf{35 respostas válidas}.\\
+    Não são pessoas reais: o que vem só daqui fica marcado como \textbf{sujeito a mudanças}.
   \end{exampleblock}
 \end{frame}
 
-\begin{frame}{Entregas mais úteis na v1 (Q9, respostas simuladas)}
+\begin{frame}{O que as personas querem na v1 (Q9, respostas simuladas)}
   \centering
   \begin{tikzpicture}[x=0.16cm,y=0.62cm]
     \foreach \v/\l [count=\i] in {
@@ -102,7 +102,7 @@
   \end{tikzpicture}
 
   \vspace{0.6em}
-  {\small n = 35. Lembretes: 7 de 7 na persona de tutor, mas só 4 de 28 nas demais.}
+  {\small n = 35. Todas as 7 respostas de tutor pediram lembretes; nas outras 28, só 4.}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -114,14 +114,14 @@
     \hline
     \textbf{Conflito} & \textbf{Resolução} \\
     \hline
-    Gestão pede financeiro e caixa; o enunciado é clínico
-      & Financeiro e fiscal fora do escopo \\
-    Lembretes na v1 ou depois? A maioria das personas internas sugeriu adiar
-      & Lembrete por e-mail na v1; WhatsApp e SMS na v2 \\
+    A gestão quer financeiro e caixa, mas o enunciado é clínico
+      & Financeiro e fiscal ficam fora \\
+    Lembrete na v1 ou depois? A maioria das personas internas preferia adiar
+      & E-mail já na v1; WhatsApp e SMS na v2 \\
     Cada perfil escolheu uma prioridade diferente (Q10)
-      & Núcleo integrado em incrementos: cadastro, agenda, consulta e vacinas \\
-    O benchmarking tem portal do tutor; a persona de tutor rejeita criar conta
-      & Portal fora do escopo; confirmações sem login \\
+      & Um núcleo integrado, entregue em partes: cadastro, agenda, consulta e vacinas \\
+    Os concorrentes têm portal do tutor, mas a persona de tutor não quer criar conta
+      & Sem portal; confirmações chegam sem login \\
     \hline
   \end{tabular}
 \end{frame}
@@ -148,7 +148,7 @@
   \vspace{0.5em}
   \raggedright
   {\small \textbf{Não funcionais:} histórico em até 2 s, uso simultâneo sem sobrescrita, login individual e LGPD, consulta registrada em até 2 min, backup diário, 99\% de disponibilidade.\\
-  \textbf{Depois da v1:} WhatsApp e SMS, laudos e relatórios (v2); financeiro, internação e portal do tutor (fora do escopo).}
+  \textbf{Ficam para depois:} WhatsApp e SMS, laudos e relatórios (v2); financeiro, internação e portal do tutor (fora do escopo).}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -161,16 +161,20 @@
     \textbf{Req.} & \textbf{Problema} & \textbf{Correção} \\
     \hline
     RF04 & ``Resumo clínico'' não é campo do SOAP & Obrigatórios: animal, data e Subjetivo \\
-    RF06 & Ninguém cadastrava o protocolo vacinal & Gestor cadastra vacina e intervalo \\
-    RF07 & Seções 6 e 7 divergiam & Consentimento e \textit{opt-out} nas duas \\
+    RF06 & Nenhum perfil cadastrava o protocolo vacinal & O Gestor cadastra vacina e intervalo \\
+    RF07 & As seções 6 e 7 não batiam & Consentimento e \textit{opt-out} nas duas \\
     RNF01 & ``Sem rolagem excessiva'' não é mensurável & Critério em tela de 1366$\times$768 \\
     \hline
   \end{tabular}
 \end{frame}
 
-\tela{agenda}{agenda.png}{RF02: semana por veterinário, remarcar e cancelar, aviso de horário ocupado \pendente{atualizar tela: tipos e durações}}
+\tela{cadastro do animal}{tutores_animais.png}{RF01: idade, alergias, doenças preexistentes e temperamento (opcionais, com ``nenhuma conhecida'')}
 
-\tela{consulta}{consulta.png}{RF04 e RF05: registro SOAP, alerta de alergia e histórico ao lado}
+\tela{agenda}{agenda.png}{RF02: blocos proporcionais à duração, duração ajustável e aviso de sobreposição}
+
+\tela{tipos de atendimento}{tipos_atendimento.png}{RF02: o Gestor cadastra tipos e durações, nada é fixo no sistema}
+
+\tela{consulta}{consulta.png}{RF04 e RF05: registro SOAP, alertas de alergia, doença e temperamento, e histórico ao lado}
 
 \tela{vacinas}{vacinas.png}{RF06 e RF07: próxima dose e lembrete por e-mail}
 
@@ -183,10 +187,10 @@
     \end{itemize}
   \end{block}
 
-  \begin{exampleblock}{Retorno do grupo avaliador (as duas foram aceitas)}
+  \begin{exampleblock}{O que o Grupo 5 sugeriu (aceitamos as duas)}
     \begin{itemize}
-      \item \textbf{Pet com mais detalhes} $\rightarrow$ RF01: idade, alergias, doenças preexistentes e temperamento, exibidos como alertas
-      \item \textbf{Agenda sem blocos fixos de 1\,h} $\rightarrow$ RF02: tipos de atendimento e durações cadastrados pela própria clínica, sem valores fixos no sistema
+      \item \textbf{Mais detalhes sobre o pet} $\rightarrow$ RF01: idade, alergias, doenças preexistentes e temperamento, que aparecem como alertas
+      \item \textbf{Agenda sem blocos fixos de 1\,h} $\rightarrow$ RF02: a clínica cadastra seus tipos de atendimento e as durações; nada fica fixo no sistema
     \end{itemize}
   \end{exampleblock}
 \end{frame}
@@ -196,14 +200,14 @@
 
 \begin{frame}{Uso de IA e lições}
   \begin{block}{Ferramentas de IA}
-    Claude, Gemini e Qwen nas respostas simuladas; Claude Code nos scripts; Claude no apoio à redação.
+    Claude, Gemini e Qwen geraram as respostas simuladas; o Claude Code ajudou nos scripts e o Claude, na redação.
   \end{block}
 
   \begin{alertblock}{Lições}
     \begin{itemize}
-      \item A simulação organiza hipóteses, mas não substitui a validação com pessoas reais
-      \item O benchmarking deu vocabulário do domínio e limites claros de escopo
-      \item A revisão achou problemas de completude e verificabilidade antes da validação
+      \item A simulação ajuda a organizar hipóteses, mas não substitui conversar com pessoas reais
+      \item O benchmarking nos deu o vocabulário do domínio e ajudou a fechar o escopo
+      \item A revisão pegou problemas de completude e de verificabilidade antes da validação
     \end{itemize}
   \end{alertblock}
 \end{frame}

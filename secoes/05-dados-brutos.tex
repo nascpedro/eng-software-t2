@@ -2,11 +2,11 @@
 
 \subsection{Respostas dos Questionários}
 
-\noindent\textbf{Total de respostas:} 40 execuções simuladas, das quais \textbf{35 foram consideradas válidas} após triagem automática.\par
+\noindent\textbf{Total de respostas:} 40 execuções simuladas, das quais \textbf{35} foram consideradas válidas depois da triagem (script e leitura manual).\par
 \noindent\textbf{Data da coleta:} 05/12/2026.\par
-\noindent\textbf{Observação metodológica:} Conforme documentado na Seção~9, as respostas do formulário \textit{Pesquisa sobre a rotina de clínicas veterinárias} foram obtidas por simulação estruturada com personas representativas em cinco modelos de linguagem (10~via Claude Sonnet, 5~via Claude Haiku, 5~via Claude Opus, 10~via Gemini~3.5~Flash e 10~via Qwen~2.5~7B em Ollama local). Para controle de qualidade, foram descartadas 5~execuções do modelo local \texttt{qwen2.5:7b} (4~por apresentarem 3~ou mais respostas abertas excessivamente curtas, com menos de 15~caracteres, e 1~por deixar a questão~9 vazia), restando \textbf{35~respostas válidas} (8~da persona de desenvolvimento, 6~da de recepção, 7~da de gestão, 7~da de tutor e 7~da de médica veterinária). Os registros integrais, sem tratamento, foram preservados pelo grupo, e as execuções descartadas não foram apagadas, apenas marcadas como inválidas.
+\noindent\textbf{Observação sobre o método:} Como explicado na Seção~9, as respostas ao formulário \textit{Pesquisa sobre a rotina de clínicas veterinárias} foram simuladas com personas em cinco modelos de linguagem: 10~execuções no Claude Sonnet, 5 no Claude Haiku, 5 no Claude Opus, 10 no Gemini~3.5~Flash e 10 no Qwen~2.5~7B, rodando localmente no Ollama. Descartamos 5~execuções do \texttt{qwen2.5:7b}. Um script marcou 4 delas por terem três ou mais respostas abertas com menos de 15~caracteres e 1 por deixar a questão~9 em branco; depois lemos essas respostas e confirmamos que destoavam das personas. Sobraram 35~respostas válidas (8 da persona de desenvolvimento, 6 de recepção, 7 de gestão, 7 de tutor e 7 de médica veterinária). Guardamos todos os registros como vieram dos modelos; as execuções descartadas não foram apagadas, só marcadas como inválidas.
 
-A Tabela~\ref{tab:q9-respostas} apresenta o consolidado quantitativo da questão~9 (\textit{``Quais entregas seriam mais úteis para você na primeira versão do sistema?''}) sobre as 35~respostas válidas, e a Tabela~\ref{tab:respostas-abertas} sintetiza os principais relatos coletados nas questões abertas (Q2 a Q8, Q10 e Q11) agrupados por perfil.
+A Tabela~\ref{tab:q9-respostas} mostra os votos da questão~9 (\textit{``Quais entregas seriam mais úteis para você na primeira versão do sistema?''}) nas 35~respostas válidas, e a Tabela~\ref{tab:respostas-abertas} resume, por perfil, o que apareceu nas questões abertas (Q2 a Q8, Q10 e Q11).
 
 \begin{longtable}{L{6.2cm} C{2.2cm} L{4.1cm}}
 \caption{Consolidado das respostas simuladas da Questão 9 (entregas mais úteis na v1)}\label{tab:q9-respostas}\\
@@ -52,29 +52,29 @@ Enviar lembretes de vacinação aos tutores & 11 / 35 (31,4\%) & Dev (1), Rec. (
 \endlastfoot
 
 Médica veterinária (persona; 7 execuções)
-& Informação espalhada entre ficha, anotações soltas e recados por mensagem; retrabalho de redigitação com o tutor esperando. Na consulta (Q5), precisam registrar queixa, exame físico, conduta/medicações, vacinas e retorno, consultar histórico + alertas (alergias, temperamento) em poucos segundos e poder complementar o registro depois. Exigem rastro de quem alterou registro clínico (Q7) e temem sobrescrita em uso simultâneo (Q8).
-& \textbf{Q10:} Prontuário e histórico unificado com busca rápida. \textbf{Q11:} Lembretes automáticos, relatórios e financeiro podem esperar; não aceitam excesso de campos obrigatórios que atrasem a consulta. \\
+& A informação fica espalhada entre ficha, anotações soltas e recados por mensagem, e é preciso redigitar dados com o tutor esperando. Na consulta (Q5), precisam registrar queixa, exame físico, conduta e medicações, vacinas e retorno, ver o histórico e os alertas (alergias, temperamento) em poucos segundos e poder completar o registro depois. Querem saber quem alterou um registro clínico (Q7) e temem que, no uso simultâneo, um registro sobrescreva outro (Q8).
+& \textbf{Q10:} prontuário e histórico num só lugar, com busca rápida. \textbf{Q11:} lembretes automáticos, relatórios e financeiro podem esperar; não querem campos obrigatórios demais atrasando a consulta. \\
 \midrule
 Recepção (persona; 6 execuções)
-& Interrupções constantes entre balcão, telefone e WhatsApp; cadastros incompletos/duplicados; horários duplicados quando duas pessoas agendam ao mesmo tempo (Q8) e cancelamentos/pendências que não chegam à equipe. Não devem alterar registros clínicos (Q7), mas precisam ver pendências de retorno e cobrança.
-& \textbf{Q10:} Agenda compartilhada sem conflito de horário (marcação, remarcação e cancelamento). \textbf{Q11:} Lembretes automáticos, relatórios e controle de acesso detalhado podem esperar; exigem simplicidade e facilidade para corrigir/desfazer erros. \\
+& São interrompidos o tempo todo entre balcão, telefone e WhatsApp. Relatam cadastros incompletos ou duplicados, horários marcados duas vezes quando duas pessoas agendam ao mesmo tempo (Q8) e cancelamentos e pendências que não chegam ao resto da equipe. Não devem mexer em registros clínicos (Q7), mas precisam ver pendências de retorno e de cobrança.
+& \textbf{Q10:} agenda compartilhada sem choque de horário (marcar, remarcar e cancelar). \textbf{Q11:} lembretes automáticos, relatórios e controle de acesso detalhado podem esperar; pedem um sistema simples, em que seja fácil corrigir ou desfazer erros. \\
 \midrule
 Gestor(a) da clínica (persona; 7 execuções)
-& Informações espalhadas entre caderno, WhatsApp e planilha de caixa; gasto de horas cruzando números manualmente; cadastros duplicados e horários conflitantes (Q4/Q8). Querem proteger dados financeiros e alterações clínicas, registrar cancelamentos e evitar burocracia ou treinamentos longos (Q7/Q11).
-& \textbf{Q10:} Agenda e cadastro confiáveis em um só lugar. \textbf{Q11:} Lembretes automáticos, relatórios elaborados e integrações podem esperar; levantam preocupação com módulo financeiro (caixa/fornecedores), resumos mensais e custo de implantação. \\
+& As informações ficam divididas entre caderno, WhatsApp e planilha de caixa, e perdem horas conferindo números à mão. Citam cadastros duplicados e horários em conflito (Q4/Q8). Querem proteger os dados financeiros e as alterações clínicas, registrar cancelamentos e evitar burocracia ou treinamentos longos (Q7/Q11).
+& \textbf{Q10:} agenda e cadastro confiáveis em um só lugar. \textbf{Q11:} lembretes automáticos, relatórios elaborados e integrações podem esperar; mostram preocupação com o financeiro (caixa e fornecedores), com resumos mensais e com o custo de implantação. \\
 \midrule
 Tutor(a) (persona; 7 execuções)
-& Insegurança sobre confirmação de horário marcado por mensagem; dificuldade de lembrar receitas, doses, orientações e datas de vacina (Q3/Q5). Querem lembrete direto no celular com vacina, data e forma de marcar, limitado a 1--2 avisos sem propaganda e com opção de descadastramento (Q6/Q11), além de privacidade de dados pessoais (Q7).
-& \textbf{Q10:} Agendamento com confirmação clara (dia, horário e situação). \textbf{Q11:} Rejeitam instalar aplicativo ou criar conta/senha para uma clínica usada poucas vezes ao ano; exigem canal humano direto em casos de urgência. \\
+& Não têm certeza se o horário marcado por mensagem foi mesmo confirmado e esquecem receitas, doses, orientações e datas de vacina (Q3/Q5). Querem o lembrete direto no celular, com a vacina, a data e como marcar, no máximo 1--2 avisos, sem propaganda e com opção de sair da lista (Q6/Q11). Também se preocupam com a privacidade dos dados pessoais (Q7).
+& \textbf{Q10:} agendamento com confirmação clara (dia, horário e situação). \textbf{Q11:} não querem instalar aplicativo nem criar conta e senha para uma clínica que usam poucas vezes por ano; querem falar com uma pessoa em caso de urgência. \\
 \midrule
 Desenvolvimento (persona; 8 execuções)
-& Falta de clareza sobre regras de negócio (identificação única/duplicidade de tutor, múltiplos animais, regras de cancelamento, matriz de permissões e guarda legal de registros). Alertam para risco de sobrescrita e agendamento duplicado (Q8) e defendem RBAC e rastro de autor/data desde o início (Q5/Q7/Q9/Q11).
-& \textbf{Q10:} Cadastro de animais e tutores (base de dependência dos demais módulos). \textbf{Q11:} Lembretes automáticos e relatórios podem esperar; apontam necessidade de definir backup, disponibilidade, migração de dados e critérios de verificação. \\
+& As regras de negócio não estão claras: como identificar o tutor sem duplicar, tutores com vários animais, regras de cancelamento, quem pode fazer o quê e por quanto tempo guardar os registros. Alertam para sobrescrita e agendamento duplicado (Q8) e defendem RBAC e registro de autor e data desde o início (Q5/Q7/Q9/Q11).
+& \textbf{Q10:} cadastro de animais e tutores, do qual os outros módulos dependem. \textbf{Q11:} lembretes automáticos e relatórios podem esperar; lembram que é preciso definir backup, disponibilidade, migração de dados e critérios de verificação. \\
 \end{longtable}
 
 \subsection{Benchmarking de Sistemas Consolidados (Análise Documental)}
 
-A análise documental foi conduzida em 05/12/2026 com base na documentação e páginas oficiais de quatro sistemas consolidados: três amplamente adotados no Brasil (\textbf{SimplesVet}~\cite{simplesvet}, \textbf{VetSoft Web}~\cite{vetsoft} e \textbf{Vetus}~\cite{vetus}) e uma referência internacional (\textbf{ezyVet}~\cite{ezyvet}). A Tabela~\ref{tab:benchmarking} sintetiza as funcionalidades verificadas em cada produto, indicando se o recurso aparece no enunciado e qual decisão de escopo foi adotada pelo grupo.
+Fizemos a análise documental em 05/12/2026, a partir da documentação e das páginas oficiais de quatro sistemas: três muito usados no Brasil (SimplesVet~\cite{simplesvet}, VetSoft Web~\cite{vetsoft} e Vetus~\cite{vetus}) e um internacional (ezyVet~\cite{ezyvet}). A Tabela~\ref{tab:benchmarking} mostra o que encontramos em cada um, se o recurso aparece no enunciado e o que decidimos sobre o escopo.
 
 \noindent\textbf{Legenda:} $\checkmark$ = recurso nativo ou módulo oficial; $\circ$ = parcial ou via personalização/integração; -- = não possui no contexto analisado.
 
@@ -141,10 +141,10 @@ Banho e tosa, hospedagem (\textit{boarding}/hotel) e estoque
 
 \noindent\textbf{Principais achados da análise documental:}
 \begin{itemize}
-  \item \textbf{Estruturação do registro clínico (SOAP e linha do tempo):} Os sistemas brasileiros consolidados (SimplesVet, VetSoft Web e Vetus) organizam o histórico do paciente em \textit{linha do tempo cronológica}, favorecendo a consulta rápida durante o atendimento. Já o ezyVet formaliza nativamente o padrão \textbf{SOAP}~\cite{weed1968} (\textit{Subjetivo, Objetivo, Avaliação e Plano}), que se alinha diretamente aos elementos exigidos no enunciado: \textit{Subjetivo} (queixa e sintomas relatados), \textit{Objetivo} (exame físico e achados clínicos), \textit{Avaliação} (diagnósticos) e \textit{Plano} (medicamentos prescritos, exames solicitados e retorno).
-  \item \textbf{Protocolos vacinais e lembretes:} SimplesVet, VetSoft e Vetus utilizam protocolos vacinais (quantidade de doses e intervalo em dias) para calcular automaticamente a próxima data de aplicação e disparar lembretes aos tutores. Como o envio por SMS/WhatsApp costuma depender de pacotes pagos ou APIs externas, decidiu-se priorizar o lembrete por e-mail na v1 e deixar canais pagos para uma versão futura.
-  \item \textbf{Segurança, permissões e concorrência:} Todos os sistemas analisados exigem login individual por colaborador, aplicam controle de acesso por perfil (RBAC) e registram logs de auditoria (quem criou ou alterou registros e quando). Esse padrão apoia diretamente os requisitos não funcionais do enunciado referentes a acesso por função e operação simultânea em múltiplos computadores.
-  \item \textbf{Delimitação de escopo:} Embora os softwares comerciais brasileiros evoluam para ERPs completos (faturamento, emissão de NFC-e, estoque, banho e tosa, hotelzinho e internação), esses módulos extrapolam o problema central descrito no enunciado e foram mantidos fora do escopo da primeira versão.
+  \item \textbf{Registro clínico (SOAP e linha do tempo):} SimplesVet, VetSoft Web e Vetus mostram o histórico do paciente em linha do tempo, o que facilita a consulta durante o atendimento. O ezyVet usa nativamente o padrão SOAP~\cite{weed1968} (\textit{Subjetivo, Objetivo, Avaliação e Plano}), que casa bem com o que o enunciado pede: \textit{Subjetivo} (queixa e sintomas), \textit{Objetivo} (exame físico e achados), \textit{Avaliação} (diagnósticos) e \textit{Plano} (medicamentos, exames solicitados e retorno).
+  \item \textbf{Vacinas e lembretes:} SimplesVet, VetSoft e Vetus calculam a próxima dose a partir do protocolo vacinal (número de doses e intervalo em dias) e avisam o tutor. Como SMS e WhatsApp normalmente dependem de pacotes pagos ou de APIs externas, decidimos começar pelo e-mail na v1 e deixar os outros canais para depois.
+  \item \textbf{Segurança, permissões e uso simultâneo:} todos os sistemas pedem login individual, controlam o acesso por perfil (RBAC) e guardam logs de quem criou ou alterou cada registro, e quando. Isso dá base aos requisitos não funcionais de acesso por função e de uso em vários computadores ao mesmo tempo.
+  \item \textbf{Escopo:} os sistemas brasileiros cresceram até virar ERPs completos, com faturamento, NFC-e, estoque, banho e tosa, hotelzinho e internação. Esses módulos vão além do problema do enunciado e ficaram fora da primeira versão.
 \end{itemize}
 
 \subsection{Contribuição dos Dados para os Requisitos}
@@ -165,30 +165,30 @@ Banho e tosa, hospedagem (\textit{boarding}/hotel) e estoque
 \endlastfoot
 
 Questionário simulado (Q4, Q9, Q10 -- recepção, gestores e devs)
-& Cadastros incompletos e duplicados de tutores e animais geram retrabalho em todo o fluxo; cadastro confiável é a base dos demais módulos.
+& Cadastros incompletos ou duplicados de tutores e animais causam retrabalho em todo o fluxo; um cadastro confiável é a base dos outros módulos.
 & RF01, RNF04 \\
 \midrule
 Questionário simulado (Q3, Q4, Q8, Q10 -- recepção, gestores e tutores)
-& Agendamentos duplicados entre balcão/telefone e falta de confirmação geram perda de tempo, faltas e insatisfação dos tutores.
+& Horários marcados duas vezes (balcão e telefone) e a falta de confirmação fazem a clínica perder tempo, aumentam as faltas e irritam os tutores.
 & RF02, RF03, RNF02 \\
 \midrule
 Questionário simulado (Q3, Q5, Q10, Q11 -- veterinárias) + Benchmarking (ezyVet, SimplesVet, VetSoft, Vetus)
-& Informação espalhada atrasa a consulta; o histórico precisa aparecer em linha do tempo rápida com alertas (alergias/temperamento), e o registro clínico deve seguir o padrão SOAP de forma enxuta.
+& Com a informação espalhada, a consulta demora. O histórico precisa aparecer rápido, em linha do tempo e com alertas (alergias, temperamento), e o registro clínico deve seguir o SOAP sem campos demais.
 & RF04, RF05, RNF01, RNF04 \\
 \midrule
 Questionário simulado (Q6, Q9 -- veterinárias, tutores e gestores) + Benchmarking (protocolos vacinais)
-& O acompanhamento manual de vacinas falha; é necessário calcular próximas doses por protocolo e disparar lembretes automáticos objetivos (1--2 avisos, sem propaganda) sem sobrecarregar a recepção.
+& O controle manual de vacinas falha. É preciso calcular a próxima dose pelo protocolo e mandar lembretes automáticos e diretos (1--2 avisos, sem propaganda), sem dar trabalho à recepção.
 & RF06, RF07, RF10 \\
 \midrule
 Questionário simulado (Q5, Q7, Q8, Q11 -- devs, veterinárias, recepção, gestores e tutores) + Benchmarking (RBAC e logs)
-& Uso simultâneo exige contas individuais, controle de acesso por perfil (separando clínico, recepção e gestão), proteção de dados pessoais (LGPD), prevenção de sobrescrita e trilha básica de alterações clínicas.
+& O uso simultâneo pede contas individuais, acesso por perfil (separando clínica, recepção e gestão), proteção dos dados pessoais (LGPD), proteção contra sobrescrita e um registro básico das alterações clínicas.
 & RF08, RF09, RNF02, RNF03 \\
 \midrule
 Questionário simulado (Q11 -- devs)
-& Risco de perda de registros clínicos e histórico em caso de falha técnica exige rotina de backup e recuperação.
+& Perder registros clínicos e o histórico numa falha técnica seria grave; por isso, backup e recuperação.
 & RNF05, RNF06 \\
 \midrule
 Questionário simulado (Q11 -- gestores, tutores e devs) + Benchmarking (módulos comerciais)
-& Evidenciou a fronteira entre o núcleo clínico da v1 e recursos fora do escopo (financeiro/NFC-e, internação, estética/hotel e app do tutor, rejeitado pela persona de tutor) ou futuros (anexos de exames, WhatsApp/SMS e relatórios).
+& Mostrou onde termina o núcleo clínico da v1: financeiro e NFC-e, internação, estética, hotel e app do tutor (rejeitado pela persona de tutor) ficam fora do escopo; anexos de exames, WhatsApp/SMS e relatórios ficam para depois.
 & RF10--RF14 (fora da v1 / Seção~6.3) \\
 \end{longtable}

@@ -2,26 +2,26 @@
 
 \subsection{Introdução e Objetivo do Sistema}
 
-Este documento especifica os requisitos funcionais e não funcionais da primeira versão (v1) do \textbf{Sistema de Gestão de Clínica Veterinária}, destinado a centralizar e organizar o fluxo de atendimento clínico de animais em clínicas de pequeno e médio porte.
+Este documento especifica os requisitos funcionais e não funcionais da primeira versão (v1) do \textbf{Sistema de Gestão de Clínica Veterinária}, pensado para organizar o atendimento em clínicas de pequeno e médio porte.
 
-O objetivo do sistema é substituir controles dispersos (fichas em papel, planilhas e recados em mensagens) por uma plataforma web única que permita cadastrar animais e tutores sem duplicidade, gerenciar agendamentos sem conflitos de horário, registrar atendimentos clínicos de forma estruturada (padrão SOAP), consultar rapidamente o histórico do paciente, controlar protocolos vacinais com envio automático de lembretes aos tutores e operar simultaneamente em diferentes computadores da clínica com acesso controlado por perfil.
+O sistema deve substituir controles espalhados (fichas em papel, planilhas e recados por mensagem) por uma única aplicação web. Nela, a equipe cadastra animais e tutores sem duplicidade, agenda consultas sem choque de horário, registra os atendimentos no padrão SOAP, consulta rapidamente o histórico do paciente e acompanha as vacinas, com lembretes automáticos aos tutores. O sistema funciona em vários computadores da clínica ao mesmo tempo, e cada pessoa só acessa o que o seu perfil permite.
 
 \subsection{Escopo e Descrição Geral da Solução}
 
-A solução será disponibilizada como aplicação web multiusuário acessível pelos navegadores das estações da clínica, organizada em cinco módulos principais na v1:
+A solução é uma aplicação web multiusuário, usada pelo navegador nos computadores da clínica. Na v1 ela tem cinco módulos:
 \begin{itemize}
-  \item \textbf{Cadastros:} registro único de tutores (com dados de contato e consentimento para notificações) vinculados a um ou mais animais;
-  \item \textbf{Agenda:} marcação, remarcação e cancelamento de consultas por profissional e horário, com duração por tipo de atendimento configurável, prevenção automática de conflitos, histórico de cancelamentos e envio de confirmação ao tutor;
-  \item \textbf{Prontuário e Histórico Clínico:} registro enxuto de consultas no formato SOAP (\textit{Subjetivo, Objetivo, Avaliação e Plano}), alertas clínicos (alergias, doenças preexistentes e temperamento) e consulta ao histórico unificado em linha do tempo cronológica;
-  \item \textbf{Vacinas e Lembretes:} registro de vacinas aplicadas, cálculo automático de próximas doses por protocolo vacinal e disparo automático de lembretes por e-mail;
-  \item \textbf{Acessos e Auditoria:} autenticação individual por colaborador, controle de acesso baseado em papéis (RBAC) e trilha básica de alterações em registros clínicos.
+  \item \textbf{Cadastros:} um registro por tutor (com contatos e consentimento para receber avisos), ligado a um ou mais animais;
+  \item \textbf{Agenda:} marcação, remarcação e cancelamento de consultas por profissional e horário, com duração configurável por tipo de atendimento, bloqueio automático de conflitos, histórico de cancelamentos e confirmação ao tutor;
+  \item \textbf{Prontuário e histórico clínico:} registro curto das consultas no formato SOAP (\textit{Subjetivo, Objetivo, Avaliação e Plano}), alertas clínicos (alergias, doenças preexistentes e temperamento) e histórico do animal em linha do tempo;
+  \item \textbf{Vacinas e lembretes:} registro das vacinas aplicadas, cálculo da próxima dose pelo protocolo vacinal e envio automático de lembretes por e-mail;
+  \item \textbf{Acessos e auditoria:} login individual para cada funcionário, controle de acesso por papel (RBAC) e registro básico das alterações em registros clínicos.
 \end{itemize}
 
-\noindent\textbf{Fora do escopo da v1:} integrações pagas de WhatsApp/SMS (RF10), armazenamento de laudos/imagens de exames (RF11) e relatórios gerenciais avançados (RF12) ficam planejados para a v2. Módulos financeiros/fiscais (caixa, fornecedores, estoque, NFC-e/NFS-e -- RF13), internação hospitalar, banho e tosa, hospedagem (\textit{boarding}) e aplicativo/portal com login para o tutor (RF14) permanecem fora do escopo atual.
+\noindent\textbf{Fora do escopo da v1:} ficam para a v2 a integração paga com WhatsApp e SMS (RF10), o armazenamento de laudos e imagens de exames (RF11) e os relatórios gerenciais (RF12). Ficam fora do escopo atual os módulos financeiros e fiscais (caixa, fornecedores, estoque, NFC-e/NFS-e -- RF13), a internação, banho e tosa, a hospedagem (\textit{boarding}) e o aplicativo ou portal com login para o tutor (RF14).
 
 \subsection{Stakeholders e Perfis de Usuário}
 
-A Tabela~\ref{tab:perfis} define os perfis operacionais com login no sistema e o papel externo do tutor (que interage por notificações diretas, sem necessidade de conta ou aplicativo).
+A Tabela~\ref{tab:perfis} mostra os perfis que fazem login no sistema e o papel do tutor, que não tem conta e só recebe avisos.
 
 \begin{longtable}{L{2.8cm} L{6.5cm} L{3.2cm}}
 \caption{Perfis de usuário e permissões de acesso}\label{tab:perfis}\\
@@ -49,7 +49,7 @@ Gestor
 & Gestores da clínica \\
 \midrule
 Tutor (sem login)
-& Não possui conta no sistema; recebe confirmações de agendamento/remarcação/cancelamento e lembretes de vacinação por e-mail, com opção de descadastramento, mantendo atendimento humano para urgências.
+& Não tem conta no sistema. Recebe por e-mail as confirmações de agendamento, remarcação e cancelamento e os lembretes de vacina, com opção de descadastramento. Em urgências, fala direto com a equipe da clínica.
 & Tutores / clientes da clínica \\
 \end{longtable}
 
@@ -89,7 +89,7 @@ N09 & Permitir uso simultâneo em diferentes computadores da clínica sem sobres
 
 \subsection{Requisitos Funcionais}
 
-A Tabela~\ref{tab:rf-espec} detalha os nove requisitos funcionais que compõem a primeira versão (\textbf{RF01 a RF09}). Os requisitos adiados ou fora de escopo (\textbf{RF10 a RF14}) encontram-se justificados na Seção~6.3 (Tabela~\ref{tab:fora-v1}).
+A Tabela~\ref{tab:rf-espec} detalha os nove requisitos funcionais da primeira versão (\textbf{RF01 a RF09}). Os requisitos adiados ou fora do escopo (\textbf{RF10 a RF14}) e o motivo de cada um estão na Seção~6.3 (Tabela~\ref{tab:fora-v1}).
 
 \begin{longtable}{L{1.15cm} L{7.45cm} L{3.9cm}}
 \caption{Especificação dos requisitos funcionais da v1}\label{tab:rf-espec}\\
@@ -143,7 +143,7 @@ RF09
 
 \subsection{Requisitos Não Funcionais}
 
-Os requisitos não funcionais da v1 foram agrupados por categoria na Tabela~\ref{tab:rnf-espec}, com métricas objetivas de verificação.
+A Tabela~\ref{tab:rnf-espec} agrupa os requisitos não funcionais da v1 por categoria, cada um com uma métrica que permite verificá-lo.
 
 \begin{longtable}{L{1.3cm} L{2.25cm} L{5.35cm} L{3.6cm}}
 \caption{Especificação dos requisitos não funcionais da v1}\label{tab:rnf-espec}\\
@@ -191,7 +191,7 @@ RNF06
 
 \subsection{Matriz de Rastreabilidade: Stakeholders, Necessidades e Requisitos}
 
-\noindent\textbf{Origem:} E = enunciado do produto; B = benchmarking de sistemas consolidados; S = respostas simuladas por LLMs (Seção~9). Necessidades com origem apenas em S não foram confirmadas por stakeholders reais, e os requisitos que as atendem são classificados como sujeitos a mudanças.
+\noindent\textbf{Origem:} E = enunciado do produto; B = benchmarking de sistemas consolidados; S = respostas simuladas por LLMs (Seção~9). Necessidades que vêm só de S não foram confirmadas por stakeholders reais, e os requisitos que as atendem foram classificados como sujeitos a mudanças.
 
 \begin{longtable}{L{3.0cm} C{1.5cm} L{2.6cm} L{3.4cm} C{2.0cm}}
 \caption{Rastreabilidade stakeholder $\rightarrow$ necessidade $\rightarrow$ requisito}\label{tab:rastreabilidade}\\
@@ -227,7 +227,7 @@ Recepção, Veterinários, Gestores, Desenvolvedores & N09 & RF02, RF08 & RNF02,
 
 \subsection{Matriz de Rastreabilidade das Dependências entre Requisitos}
 
-\noindent Marque com \texttt{X} quando o requisito da \textbf{linha} depende do requisito da \textbf{coluna} para funcionar.
+\noindent Um \texttt{X} indica que o requisito da \textbf{linha} depende do requisito da \textbf{coluna} para funcionar.
 
 \begin{table}[H]
 \centering
@@ -253,10 +253,10 @@ Recepção, Veterinários, Gestores, Desenvolvedores & N09 & RF02, RF08 & RNF02,
 
 \subsection{Priorização e Composição da Primeira Versão}
 
-Consistente com a Seção~6.3 e respeitando a matriz de dependências (Tabela~\ref{tab:dependencias}), a primeira versão (\textbf{RF01 a RF09} e \textbf{RNF01 a RNF06}) deve ser implementada em quatro incrementos ordenados:
+Seguindo a Seção~6.3 e a matriz de dependências (Tabela~\ref{tab:dependencias}), a primeira versão (RF01 a RF09 e RNF01 a RNF06) deve ser construída em quatro incrementos, nesta ordem:
 \begin{enumerate}
-  \item \textbf{Base estrutural e segurança:} \textbf{RF08} (contas e perfis RBAC) e \textbf{RF01} (cadastro único de tutores e animais), apoiados por \textbf{RNF03}, \textbf{RNF05} e \textbf{RNF06}.
-  \item \textbf{Agenda sem conflito e confirmação:} \textbf{RF02} (agendamento, remarcação e cancelamento atômicos) e \textbf{RF03} (confirmação automática por e-mail ao tutor), apoiados por \textbf{RNF02} e \textbf{RNF04}.
-  \item \textbf{Núcleo clínico e auditoria:} \textbf{RF04} (prontuário SOAP enxuto e alertas), \textbf{RF05} (histórico unificado em linha do tempo rápida) e \textbf{RF09} (trilha básica de auditoria clínica), apoiados por \textbf{RNF01}, \textbf{RNF02} e \textbf{RNF04}.
-  \item \textbf{Prevenção vacinal e lembretes:} \textbf{RF06} (protocolos vacinais e cálculo de próximas doses) e \textbf{RF07} (envio automático de lembretes por e-mail com \textit{opt-out}), apoiados por \textbf{RNF03}.
+  \item \textbf{Base e segurança:} RF08 (contas e perfis) e RF01 (cadastro de tutores e animais), com RNF03, RNF05 e RNF06.
+  \item \textbf{Agenda e confirmação:} RF02 (agendar, remarcar e cancelar sem conflito) e RF03 (confirmação por e-mail ao tutor), com RNF02 e RNF04.
+  \item \textbf{Núcleo clínico e auditoria:} RF04 (prontuário SOAP e alertas), RF05 (histórico em linha do tempo) e RF09 (trilha de auditoria), com RNF01, RNF02 e RNF04.
+  \item \textbf{Vacinas e lembretes:} RF06 (protocolos vacinais e cálculo da próxima dose) e RF07 (lembretes por e-mail com \textit{opt-out}), com RNF03.
 \end{enumerate}

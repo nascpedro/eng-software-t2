@@ -27,35 +27,42 @@ RNF01 & ``Sem rolagem excessiva'' não é mensurável & Verificabilidade & Crit�
 
 \noindent\textbf{Ferramenta utilizada:} Figma
 
-As telas abaixo mostram os principais fluxos da primeira versão. Cada tela indica, no canto superior direito, os requisitos que ela cobre.
+As telas abaixo mostram os principais fluxos da primeira versão. No canto superior direito de cada uma aparecem os requisitos que ela cobre.
 
 \begin{figure}[H]
   \centering
   \fbox{\includegraphics[width=0.92\textwidth]{imagens/tutores_animais.png}}
   \caption{Tela de cadastro de tutor e animal (RF01)}\label{fig:tela-cadastro}
 \end{figure}
-\noindent\textbf{Fluxo:} a recepção preenche os dados do tutor e adiciona um ou mais animais vinculados. Ao informar um CPF já existente, o sistema bloqueia o salvamento e exibe o alerta ``CPF já cadastrado'', evitando duplicidade.
+\noindent\textbf{Fluxo:} a recepção preenche os dados do tutor e adiciona um ou mais animais vinculados. Para cada animal, informa também nascimento ou idade aproximada, alergias, doenças preexistentes e temperamento. Esses três últimos são opcionais e podem ser marcados como ``Nenhuma conhecida''. Se o CPF informado já existir, o sistema não salva e mostra o alerta ``CPF já cadastrado''.
 
 \begin{figure}[H]
   \centering
   \fbox{\includegraphics[width=0.92\textwidth]{imagens/agenda.png}}
   \caption{Tela de agenda semanal (RF02)}\label{fig:tela-agenda}
 \end{figure}
-\noindent\textbf{Fluxo:} a agenda mostra a semana por veterinário. A recepção cria um ``Novo agendamento'' e pode remarcar ou cancelar um agendamento existente. Se o horário escolhido conflitar com outro do mesmo veterinário, o sistema exibe o aviso ``Horário já ocupado para este veterinário''.
+\noindent\textbf{Fluxo:} a agenda mostra a semana de cada veterinário, e cada agendamento ocupa um bloco proporcional à sua duração. No painel ``Novo agendamento'', a recepção escolhe o animal, o veterinário e o tipo de atendimento entre os tipos ativos da clínica. A duração vem preenchida com a padrão do tipo, mas pode ser ajustada naquele agendamento, e o horário de término é calculado. A recepção também pode remarcar ou cancelar os que já existem. Se o intervalo escolhido se sobrepuser a outro atendimento do mesmo veterinário, aparece o aviso ``Esse intervalo se sobrepõe a outro atendimento deste veterinário'' e o bloco em conflito fica destacado.
 
 \begin{figure}[H]
   \centering
   \fbox{\includegraphics[width=0.92\textwidth]{imagens/consulta.png}}
   \caption{Tela de registro de consulta e histórico do animal (RF04 e RF05)}\label{fig:tela-consulta}
 \end{figure}
-\noindent\textbf{Fluxo:} ao abrir uma consulta, o veterinário vê os dados do animal e o alerta de alergia no topo. Registra a consulta nos quatro blocos do SOAP (Subjetivo, Objetivo, Avaliação e Plano, este com medicamentos, exames e retorno). Ao lado, a linha do tempo mostra consultas e vacinas anteriores, da mais recente para a mais antiga.
+\noindent\textbf{Fluxo:} ao abrir uma consulta, o veterinário vê os dados do animal, com a idade, e os alertas de alergia, doença preexistente e temperamento no topo. Ele registra a consulta nos quatro blocos do SOAP (Subjetivo, Objetivo, Avaliação e Plano, este último com medicamentos, exames e retorno). Ao lado, a linha do tempo mostra as consultas e vacinas anteriores, da mais recente para a mais antiga.
 
 \begin{figure}[H]
   \centering
   \fbox{\includegraphics[width=0.92\textwidth]{imagens/vacinas.png}}
   \caption{Tela de controle de vacinas (RF06 e RF07)}\label{fig:tela-vacinas}
 \end{figure}
-\noindent\textbf{Fluxo:} a tela lista as vacinas aplicadas ao animal com a data de aplicação e a próxima dose, calculada pelo protocolo vacinal. A coluna ``Lembrete'' indica se há lembrete por e-mail agendado para o tutor. O botão ``Registrar vacina'' inclui uma nova aplicação.
+\noindent\textbf{Fluxo:} a tela lista as vacinas que o animal já tomou, com a data de aplicação e a próxima dose, calculada pelo protocolo vacinal. A coluna ``Lembrete'' mostra se há um e-mail agendado para o tutor, e o botão ``Registrar vacina'' lança uma nova aplicação.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\includegraphics[width=0.92\textwidth]{imagens/tipos_atendimento.png}}
+  \caption{Tela de tipos de atendimento, exclusiva do Gestor (RF02)}\label{fig:tela-tipos}
+\end{figure}
+\noindent\textbf{Fluxo:} o Gestor cadastra, edita, inativa e reativa os tipos de atendimento, informando o nome e a duração padrão em minutos. Nenhum tipo nem duração é fixo no sistema. Só os tipos ativos aparecem na lista do ``Novo agendamento'', e a duração pode ser ajustada em cada agendamento.
 
 \subsection{Validação com o Grupo Avaliador}
 
@@ -75,7 +82,7 @@ As telas abaixo mostram os principais fluxos da primeira versão. Cada tela indi
 \endhead
 \bottomrule
 \endlastfoot
-Os dados do animal podem ter mais detalhes (idade, alergias e doenças preexistentes), para dar mais informação e direcionar melhor o atendimento. & RF01 (e alertas em RF04 e RF05) & \textbf{Aceita.} O cadastro do animal passou a incluir alergias, doenças preexistentes e temperamento, opcionais e com a opção ``nenhuma conhecida'', exibidos como alertas na agenda, na consulta e no histórico. A idade já constava e foi mantida. \\
+Os dados do animal podem ter mais detalhes (idade, alergias e doenças preexistentes), para dar mais informação e direcionar melhor o atendimento. & RF01 (e alertas em RF04 e RF05) & \textbf{Aceita.} Incluímos no cadastro do animal alergias, doenças preexistentes e temperamento, todos opcionais e com a opção ``nenhuma conhecida''. Eles aparecem como alertas na agenda, na consulta e no histórico. A idade já estava no cadastro. \\
 \midrule
-O agendamento deveria permitir meio horário (ex.: consulta rápida de 30~min ou vacinação de 20~min, citados pelo grupo como exemplos), pois fixar 1~h deixaria espaços vazios demais. & RF02 & \textbf{Aceita.} A agenda passou a trabalhar com tipos de atendimento cadastrados pelo Gestor, cada um com duração padrão editável, sem valores fixos no sistema. A Recepção pode ajustar a duração de um agendamento, e o conflito é verificado por sobreposição de intervalos. \\
+O agendamento deveria permitir meio horário (ex.: consulta rápida de 30~min ou vacinação de 20~min, citados pelo grupo como exemplos), pois fixar 1~h deixaria espaços vazios demais. & RF02 & \textbf{Aceita.} A agenda passou a usar tipos de atendimento cadastrados pelo Gestor, cada um com uma duração padrão que pode ser editada; nada fica fixo no sistema. A Recepção pode mudar a duração de um agendamento específico, e o conflito é verificado pela sobreposição dos intervalos. \\
 \end{longtable}

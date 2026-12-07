@@ -2,7 +2,7 @@
 
 \subsection{Técnicas de Elicitação}
 
-Para a elicitação de requisitos do sistema de gestão de clínica veterinária, o grupo planejou três técnicas complementares: o \textbf{questionário}, a \textbf{análise documental por meio de benchmarking de sistemas consolidados} (para trazer padrões de domínio e critérios objetivos de escopo) e a \textbf{simulação de respostas com LLMs}. O questionário foi elaborado no Google Forms e encaminhado a um grupo de médicos veterinários, mas \textbf{não obteve nenhuma resposta} no prazo disponível. Por isso, as respostas ao questionário usadas neste trabalho são \textbf{simuladas} e não representam stakeholders reais (Seção~9); os requisitos que dependem apenas delas são classificados como sujeitos a mudanças e submetidos à validação com o grupo avaliador.
+Planejamos três técnicas que se complementam: um \textbf{questionário}, uma \textbf{análise documental} (benchmarking de sistemas veterinários já usados no mercado, que nos deu vocabulário do domínio e ajudou a delimitar o escopo) e a \textbf{simulação de respostas com LLMs}. Montamos o questionário no Google Forms e o enviamos a um grupo de médicos veterinários, mas ninguém respondeu dentro do prazo. Por isso, as respostas usadas neste trabalho são \textbf{simuladas} e não vêm de stakeholders reais (Seção~9). Os requisitos que dependem só delas foram classificados como sujeitos a mudanças e levados à validação com o grupo avaliador.
 
 \begin{longtable}{L{2.5cm} L{4.0cm} L{4.0cm} L{2.3cm}}
 \caption{Quadro de elicitação de requisitos}\label{tab:quadro-elicitacao}\\
@@ -20,18 +20,18 @@ Para a elicitação de requisitos do sistema de gestão de clínica veterinária
 \endlastfoot
 
 Questionário
-& Formulário estruturado (Google Forms) com questões abertas e fechadas, elaborado para identificar padrões, dificuldades e prioridades dos perfis ligados à clínica. Foi encaminhado a um grupo de médicos veterinários e \textbf{não obteve respostas}; permaneceu como o instrumento aplicado na simulação.
-& Foi escolhido por permitir coletar informações de papéis distintos de modo ágil e com baixo custo. Na prática, a falta de respostas impediu esse uso, e o questionário passou a ser a base comum das respostas simuladas.
+& Formulário no Google Forms com questões abertas e fechadas, feito para entender a rotina, as dificuldades e as prioridades de cada perfil ligado à clínica. Foi enviado a um grupo de médicos veterinários e \textbf{não teve respostas}; acabou sendo o instrumento usado na simulação.
+& Permite ouvir papéis diferentes de forma rápida e barata. Como ninguém respondeu, o questionário virou a base comum das respostas simuladas.
 & Médicos veterinários (destinatários do envio, sem retorno). Os demais perfis só aparecem na simulação. \\
 \midrule
 Análise documental (benchmarking de sistemas consolidados)
-& Levantamento estruturado das funcionalidades, fluxos clínicos e controles de acesso documentados em sistemas veterinários consolidados no mercado brasileiro e internacional (SimplesVet, VetSoft Web, Vetus e ezyVet).
-& Complementa diretamente a limitação do questionário ao fornecer vocabulário técnico de domínio (como prontuário em linha do tempo e padrão SOAP), boas práticas de segurança/concorrência e base objetiva para delimitar o que compõe a v1 e o que fica fora do escopo.
-& Equipe de desenvolvimento (análise técnica) e reflexo das necessidades de veterinários, recepção, gestores e tutores. \\
+& Levantamento das funcionalidades, dos fluxos clínicos e dos controles de acesso descritos na documentação de sistemas veterinários usados no Brasil e no exterior (SimplesVet, VetSoft Web, Vetus e ezyVet).
+& Cobre parte do que faltou no questionário: traz o vocabulário do domínio (prontuário em linha do tempo, padrão SOAP), mostra como esses sistemas tratam segurança e uso simultâneo e dá uma base concreta para decidir o que entra na v1.
+& Equipe de desenvolvimento (que fez a análise) e, de forma indireta, veterinários, recepção, gestores e tutores. \\
 \midrule
 Simulação de respostas com LLMs (personas)
-& O mesmo questionário respondido por modelos de linguagem no papel de cinco personas fictícias, uma para cada perfil de stakeholder. As respostas são sempre identificadas como simuladas.
-& Foi adotada pela ausência de respostas reais e pelo prazo curto. Serve para organizar hipóteses de prioridade e de divergência entre papéis, mas não valida necessidades, pois reflete o que os modelos consideram plausível e o que foi descrito nas personas.
+& Modelos de linguagem responderam o mesmo questionário no papel de cinco personas fictícias, uma por perfil de stakeholder. Essas respostas são sempre marcadas como simuladas.
+& Usada porque não houve respostas reais e o prazo era curto. Ajuda a levantar hipóteses sobre prioridades e divergências entre papéis, mas não valida necessidades: reflete o que os modelos acham plausível e o que nós mesmos escrevemos nas personas.
 & Nenhum stakeholder real: personas fictícias de veterinário, recepção, gestor, desenvolvimento e tutor. \\
 \end{longtable}
 
@@ -53,22 +53,22 @@ Simulação de respostas com LLMs (personas)
 \endlastfoot
 
 Médicos veterinários
-& Realizam atendimentos clínicos; precisam consultar rapidamente o histórico dos animais e registrar sintomas, diagnósticos, prescrições, exames solicitados e vacinas aplicadas.
+& Atendem os animais. Precisam ver o histórico rapidamente e registrar sintomas, diagnósticos, prescrições, exames solicitados e vacinas aplicadas.
 & Questionário (sem retorno), simulação com personas e análise de fluxos clínicos via benchmarking. \\
 \midrule
 Funcionários da clínica (recepção, assistência e administrativo)
-& Efetuam cadastro e atualização de animais e tutores, gerenciam agendamentos, remarcações e cancelamentos, e apoiam a rotina operacional sem acesso indevido a dados clínicos restritos.
+& Cadastram e atualizam animais e tutores, marcam, remarcam e cancelam consultas e cuidam da rotina do balcão, sem acesso aos dados clínicos restritos.
 & Questionário (sem retorno), simulação com personas e benchmarking de módulos de agenda e permissões. \\
 \midrule
 Gestores da clínica
-& Supervisionam a operação, definem permissões de acesso por função, acompanham a confiabilidade das informações e priorizam entregas com foco na rotina principal da clínica.
+& Acompanham a operação, definem quem pode acessar o quê, cobram informações confiáveis e decidem o que é prioridade na rotina da clínica.
 & Questionário (sem retorno), simulação com personas e benchmarking de controle de acesso e escopo. \\
 \midrule
 Tutores (clientes da clínica)
-& Responsáveis pelos animais; têm interesse em agendamentos organizados, continuidade segura do histórico clínico e recebimento de lembretes úteis sobre próximas doses de vacina.
-& Questionário (sem retorno), simulação com personas e benchmarking de comunicação/lembretes. \\
+& Donos dos animais. Querem agendamentos organizados, o histórico do animal bem guardado e lembretes úteis das próximas vacinas.
+& Questionário (sem retorno), simulação com personas e benchmarking dos lembretes. \\
 \midrule
 Equipe de desenvolvimento e suporte
-& Responsável por especificar, construir, implantar e manter o sistema, garantindo desempenho nas consultas, operação simultânea sem conflitos e viabilidade técnica da primeira versão.
+& Especifica, constrói, implanta e mantém o sistema. Preocupa-se com a velocidade das consultas, com o uso simultâneo sem conflitos e com o que é viável fazer na primeira versão.
 & Questionário (sem retorno), simulação com personas e análise documental (benchmarking). \\
 \end{longtable}
